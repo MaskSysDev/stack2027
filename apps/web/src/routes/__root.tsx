@@ -1,13 +1,12 @@
-// src/routes/__root.tsx
-
+import { ThemeProvider } from "@stack2027/ui/components/providers/theme-provider";
 import {
   createRootRoute,
   HeadContent,
   Outlet,
   Scripts,
-} from "@tanstack/react-router"
-import type { ReactNode } from "react"
-import appCss from "@/styles/globals.css?url"
+} from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import appCss from "@/styles/globals.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -31,19 +30,21 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootComponent,
-})
+});
 
 function RootComponent() {
   return (
     <RootDocument>
-      <Outlet />
+      <ThemeProvider>
+        <Outlet />
+      </ThemeProvider>
     </RootDocument>
-  )
+  );
 }
 
 function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
@@ -52,5 +53,5 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
         <Scripts />
       </body>
     </html>
-  )
+  );
 }

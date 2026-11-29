@@ -1,119 +1,114 @@
 # stack2027
 
-This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Start, Self, TRPC, and more.
+Boilerplate em monorepo criado para iniciar novos projetos com **TypeScript**, **React**, **TanStack Start**, **Tailwind CSS v4**, **shadcn/ui (Base UI)**, **Vite+** e **Ultracite / Biome**.
 
-## Features
+> A implementação está sendo feita de forma gradual: os diretórios `apps-examples/` e `packages-examples/` permanecem apenas como referência fora do `pnpm-workspace.yaml` enquanto os módulos principais são estruturados.
 
-- **TypeScript** - For type safety and improved developer experience
-- **TanStack Start** - SSR framework with TanStack Router
-- **TailwindCSS** - Utility-first CSS for rapid UI development
-- **Shared UI package** - shadcn/ui primitives live in `packages/ui`
-- **tRPC** - End-to-end type-safe APIs
-- **Drizzle** - TypeScript-first ORM
-- **PostgreSQL** - Database engine
-- **Authentication** - Better-Auth
-- **Biome** - Linting and formatting
-- **Husky** - Git hooks for code quality
-- **Vite+** - Unified Vite toolchain, workspace task runner, linting, and formatting
+---
 
-## Getting Started
+## Estrutura Atual
 
-First, install the dependencies:
+```text
+stack2027/
+├── apps/
+│   └── web/                  # Aplicação starter em TanStack Start + React
+├── packages/
+│   ├── config/               # Presets compartilhados de TypeScript (base, react, node)
+│   └── ui/                   # Design System compartilhado (shadcn/ui sobre Base UI)
+├── apps-examples/            # Referências de apps para migração gradual
+└── packages-examples/        # Referências de pacotes (api, auth, db) para migração gradual
+```
+
+### Documentação por Workspace
+
+- **[apps/web/README.md](./apps/web/README.md)** — starter web em TanStack Start (`http://localhost:3001`)
+- **[packages/config/README.md](./packages/config/README.md)** — presets de TypeScript (`base`, `react`, `node`)
+- **[packages/ui/README.md](./packages/ui/README.md)** — design system `@stack2027/ui`, camadas e importações
+
+### Evolução Planejada
+
+À medida que o boilerplate avançar, os seguintes módulos serão adicionados gradualmente (conforme [plan-stack2027.md](../plan-stack2027.md)):
+
+- **Packages:** `contracts`, `db` (Drizzle + PostgreSQL), `auth` (Better Auth + RBAC), `api` (tRPC).
+- **Apps:** `server` (host dedicado da API/Auth), `admin` (painel administrativo) e `docs` (Fumadocs).
+- **Variáveis de ambiente:** integração com **Varlock** (`.env.schema`) ativada assim que o primeiro módulo precisar de variáveis de ambiente.
+
+---
+
+## Primeiros Passos
+
+Instale as dependências a partir da raiz:
 
 ```bash
 pnpm install
 ```
 
-## Database Setup
-
-This project uses PostgreSQL with Drizzle ORM.
-
-1. Make sure you have a PostgreSQL database set up.
-2. Update your `apps/web/.env` file with your PostgreSQL connection details.
-
-3. Apply the schema to your database:
+Inicie o servidor de desenvolvimento da aplicação web (`http://localhost:3001`):
 
 ```bash
-pnpm run db:push
+pnpm run dev:web
 ```
 
-Then, run the development server:
+---
 
-```bash
-pnpm run dev
+## Design System (`@stack2027/ui`)
+
+O pacote `@stack2027/ui` organiza os componentes por **camada e responsabilidade**, mantendo no máximo 1 a 2 níveis abaixo de `src/components/` e **sem barrel files (`index.ts`)**, em conformidade com a regra `noBarrelFile` do Ultracite.
+
+```text
+packages/ui/src/
+├── styles/
+│   └── globals.css           # Tokens de design, tema claro/escuro e diretivas Tailwind v4
+├── lib/
+│   └── utils.ts              # Utilitário `cn`
+├── hooks/                    # Hooks reutilizáveis de UI
+└── components/
+    ├── ui/                   # Primitivas puras do shadcn CLI (Base UI) — ex.: button.tsx
+    ├── providers/            # Contextos globais de UI — ex.: theme-provider.tsx
+    ├── controls/             # Controles reutilizáveis independentes de layout — ex.: theme-toggle.tsx
+    ├── layouts/              # Peças estruturais de página (navbars, sidebars, footers, shells)
+    ├── forms/                # Wrappers integrados ao TanStack Form
+    ├── data-table/           # Componentes de tabela com TanStack Table
+    └── blocks/               # Blocos compostos compartilhados (formulários de auth, estados vazios)
 ```
 
-Open [http://localhost:3001](http://localhost:3001) in your browser to see the fullstack application.
+### Regras de organização
 
-## UI Customization
+1. **`ui/` é exclusivo do `shadcn` CLI:** adicione novas primitivas a partir da raiz do monorepo com:
+   ```bash
+   npx shadcn@latest add dialog input table -c packages/ui
+   ```
+2. **Controles independentes vão para `controls/`:** componentes como `ThemeToggle`, futuros seletores de tema ou idioma (`locale-switcher`) ficam em `controls/` em vez de serem divididos pelo tipo visual (*toggle* vs. *dropdown*).
+3. **Estrutura de página vai para `layouts/`:** navbars, headers, footers, sidebars e shells ficam em `layouts/`. Só crie subpastas internas quando um bloco crescer (ex.: `layouts/sidebar/` com vários arquivos auxiliares).
+4. **Blocos específicos de um único produto** devem ficar dentro do próprio app consumidor (ex.: `apps/web/src/components`), nunca em `packages/ui`.
 
-React web apps in this stack share shadcn/ui primitives through `packages/ui`.
-
-- Change design tokens and global styles in `packages/ui/src/styles/globals.css`
-- Update shared primitives in `packages/ui/src/components/*`
-- Adjust shadcn aliases or style config in `packages/ui/components.json` and `apps/web/components.json`
-
-### Add more shared components
-
-Run this from the project root to add more primitives to the shared UI package:
-
-```bash
-npx shadcn@latest add accordion dialog popover sheet table -c packages/ui
-```
-
-Import shared components like this:
+### Como importar
 
 ```tsx
-import { Button } from "@stack2027/ui/components/button";
+import { ThemeProvider } from "@stack2027/ui/components/providers/theme-provider";
+import { ThemeToggle } from "@stack2027/ui/components/controls/theme-toggle";
+import { Button } from "@stack2027/ui/components/ui/button";
 ```
 
-### Add app-specific blocks
+---
 
-If you want to add app-specific blocks instead of shared primitives, run the shadcn CLI from `apps/web`.
+## Tooling, Lint e Formatação
 
-## Environment Configuration
+Para evitar conflitos entre ferramentas, o repositório adota papéis bem definidos:
 
-Each app owns its environment schema in `.env.schema`. Varlock generates `src/env.ts` during installation; run `pnpm run env:generate` after changing a schema. Commit schemas, and keep secrets in ignored env files or your deployment platform.
+- **Ultracite + Biome (`biome.json`):** única fonte de verdade para **lint e formatação** (inclusive no hook `.husky/pre-commit`).
+- **Vite+ (`vp`):** orquestrador de **dev, build e task runner** (`vp run -r ...`).
+- **Idioma do código:** identificadores e código em **inglês**; comentários e documentação em **português do Brasil**.
 
-Import the generated `ENV` accessor in application code. Shared database and auth packages receive configuration or initialized clients from the application. See [Varlock's monorepo guide](https://varlock.dev/guides/monorepos/).
+---
 
-Bun's automatic env loading is disabled in `bunfig.toml`; the framework integration or server bootstrap loads Varlock. Node deployments must include Varlock and its dependencies alongside the app schema.
+## Scripts Disponíveis
 
-Run standalone Node/Bun tools that use Varlock from the owning app directory so they load that app's schema and env files. `env:generate` only generates TypeScript files; it does not initialize environment values in a subsequent command.
-
-## Git Hooks and Formatting
-
-- Initialize hooks: `pnpm run prepare`
-- Run checks: `pnpm run check`
-
-## Project Structure
-
-```
-stack2027/
-├── apps/
-│   └── web/         # Fullstack application (React + TanStack Start)
-├── packages/
-│   ├── ui/          # Shared shadcn/ui components and styles
-│   ├── api/         # API layer / business logic
-│   ├── auth/        # Authentication configuration & logic
-│   └── db/          # Database schema & queries
-```
-
-## Available Scripts
-
-- `pnpm run dev`: Start all applications in development mode
-- `pnpm run build`: Build all applications
-- `pnpm run dev:web`: Start only the web application
-- `pnpm run check-types`: Check TypeScript types across all apps
-- `pnpm run db:push`: Push schema changes to database
-- `pnpm run db:generate`: Generate database client/types
-- `pnpm run db:migrate`: Run database migrations
-- `pnpm run db:studio`: Open database studio UI
-- `pnpm run check`: Run Vite+ format/lint checks and workspace TypeScript checks
-- `pnpm run lint`: Run Vite+ lint checks
-- `pnpm run format`: Run Vite+ formatting
-- `pnpm run staged`: Run Vite+ checks against staged files
-
-## Better Auth Schema Generation
-
-After changing auth plugins or schema options, run `pnpm run auth:generate` from the project root. The script runs the Better Auth CLI through `varlock run` from the owning app directory, loading the auth instance from `src/services.ts`. Review the schema changes, then use your ORM's migration workflow to apply them.
+- `pnpm run dev` — inicia os apps do workspace em modo desenvolvimento
+- `pnpm run dev:web` — inicia apenas o app `web`
+- `pnpm run build` — gera o build de produção de todos os apps
+- `pnpm run check` — executa `ultracite check` e `check-types` em todo o workspace
+- `pnpm run check-types` — valida tipos TypeScript em todos os pacotes e apps
+- `pnpm run lint` — executa verificações de lint/formatação (`ultracite check`)
+- `pnpm run format` / `pnpm run fix` — corrige formatação e lint (`ultracite fix`)
+- `pnpm run prepare` — inicializa os hooks do Git com Husky

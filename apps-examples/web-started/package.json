@@ -1,0 +1,38 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vp build",
+    "check-types": "vp build && tsc --noEmit",
+    "dev": "vp dev",
+    "serve": "vp preview"
+  },
+  "dependencies": {
+    "@stack2027/ui": "workspace:*",
+    "@tailwindcss/vite": "catalog:",
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-router": "catalog:",
+    "@tanstack/react-router-ssr-query": "catalog:",
+    "@tanstack/react-start": "catalog:",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@stack2027/config": "workspace:*",
+    "@tanstack/react-query-devtools": "^5.108.4",
+    "@tanstack/react-router-devtools": "catalog:",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "typescript": "catalog:",
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
+    "web-vitals": "^6.2.3"
+  }
+}

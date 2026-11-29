@@ -1,15 +1,20 @@
-import { Button } from "@stack2027/ui/components/ui/button"
-import { createFileRoute } from "@tanstack/react-router"
+import { ThemeToggle } from "@stack2027/ui/components/controls/theme-toggle";
+import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/")({
-  component: RouteComponent,
-})
+  component: HomePage,
+});
 
-function RouteComponent() {
+function HomePage() {
   return (
-    <div className="flex flex-col items-center gap-2 p-24">
-      <h1 className="font-bold text-3xl">Web</h1>
-      <Button>Button UI Library</Button>
-    </div>
-  )
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4 p-8 text-center">
+      <div className="space-y-2">
+        <h1 className="font-bold text-3xl tracking-tight">stack2027</h1>
+        <p className="text-muted-foreground text-sm">
+          Clean starter workspace ready for incremental modules.
+        </p>
+      </div>
+      <ThemeToggle />
+    </main>
+  );
 }

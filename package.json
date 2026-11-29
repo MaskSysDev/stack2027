@@ -7,27 +7,15 @@
     "packages/*"
   ],
   "scripts": {
-    "auth:generate": "cd apps/web && pnpm run auth:generate",
     "build": "vp run -r build",
-    "check": "vp check && vp run -r check-types",
+    "check": "ultracite check && vp run -r check-types",
     "check-types": "vp run -r check-types",
-    "db:down": "vp run --filter @stack2027/db db:down",
-    "db:generate": "vp run --filter @stack2027/db db:generate",
-    "db:migrate": "vp run --filter @stack2027/db db:migrate",
-    "db:push": "vp run --filter @stack2027/db db:push",
-    "db:start": "vp run --filter @stack2027/db db:start",
-    "db:stop": "vp run --filter @stack2027/db db:stop",
-    "db:studio": "vp run --filter @stack2027/db db:studio",
-    "db:watch": "vp run --filter @stack2027/db db:watch",
     "dev": "vp run -r dev",
     "dev:web": "vp run --filter web dev",
-    "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
     "fix": "ultracite fix",
-    "format": "vp fmt",
-    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
-    "lint": "vp lint",
-    "prepare": "husky",
-    "staged": "vp staged"
+    "format": "ultracite fix",
+    "lint": "ultracite check",
+    "prepare": "husky"
   },
   "dependencies": {
     "zod": "catalog:"

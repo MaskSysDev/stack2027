@@ -30,6 +30,8 @@
       "!**/.svelte-kit",
       "!**/wrangler.jsonc",
       "!**/.source",
+      "!**/.tanstack",
+      "!**/.vinxi",
       "!**/convex/_generated",
       "!.agents",
       "!apps-examples",
@@ -73,7 +75,7 @@
   "javascript": {
     "formatter": {
       "quoteStyle": "double",
-      "semicolons": "asNeeded"
+      "semicolons": "always"
     }
   },
   "css": {

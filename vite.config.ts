@@ -1,36 +1,4 @@
-import { defineConfig } from "vite-plus"
+import { defineConfig } from "vite-plus";
 
-export default defineConfig({
-  lint: {
-    ignorePatterns: [
-      "node_modules/**",
-      "**/node_modules/**",
-      "apps/web/dist/**",
-      "apps/web/.vinxi/**",
-      "apps/web/.tanstack/**",
-      "apps/web/src/routeTree.gen.ts",
-      "packages/db/dist/**",
-    ],
-    options: {
-      typeAware: false,
-      typeCheck: false,
-    },
-  },
-  fmt: {
-    ignorePatterns: [
-      "node_modules/**",
-      "**/node_modules/**",
-      "apps/web/dist/**",
-      "apps/web/.vinxi/**",
-      "apps/web/.tanstack/**",
-      "apps/web/src/routeTree.gen.ts",
-      "packages/db/dist/**",
-    ],
-    singleQuote: false,
-    semi: true,
-    sortPackageJson: true,
-  },
-  staged: {
-    "*.{js,ts,jsx,tsx,vue,svelte,json,jsonc,css,md}": "vp check --fix",
-  },
-})
+// Lint e formatação são gerenciados pelo Ultracite/Biome (biome.json); Vite+ atua no build, dev e task runner
+export default defineConfig({});

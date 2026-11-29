@@ -1,8 +1,6 @@
 {
-  "extends": "@stack2027/config/tsconfig.base.json",
+  "extends": "@stack2027/config/tsconfig.react.json",
   "compilerOptions": {
-    "jsx": "react-jsx",
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "types": [],
     "paths": {
       "@stack2027/ui/*": ["./src/*"]

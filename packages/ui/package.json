@@ -6,6 +6,13 @@
   "exports": {
     "./globals.css": "./src/styles/globals.css",
     "./lib/*": "./src/lib/*.ts",
+    "./components/ui/*": "./src/components/ui/*.tsx",
+    "./components/providers/*": "./src/components/providers/*.tsx",
+    "./components/controls/*": "./src/components/controls/*.tsx",
+    "./components/layouts/*": "./src/components/layouts/*.tsx",
+    "./components/forms/*": "./src/components/forms/*.tsx",
+    "./components/data-table/*": "./src/components/data-table/*.tsx",
+    "./components/blocks/*": "./src/components/blocks/*.tsx",
     "./components/*": "./src/components/*.tsx",
     "./hooks/*": "./src/hooks/*.ts",
     "./postcss.config": "./postcss.config.mjs"
@@ -16,6 +23,7 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@shadcn/react": "^0.3.1",
+    "@tanstack/react-router": "catalog:",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "catalog:",
