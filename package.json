@@ -1,33 +1,33 @@
 {
   "name": "stack2027",
   "private": true,
+  "type": "module",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
-  "type": "module",
   "scripts": {
-    "dev": "vp run -r dev",
+    "auth:generate": "cd apps/web && pnpm run auth:generate",
     "build": "vp run -r build",
-    "check-types": "vp run -r check-types",
     "check": "vp check && vp run -r check-types",
-    "lint": "vp lint",
-    "format": "vp fmt",
-    "staged": "vp staged",
-    "dev:web": "vp run --filter web dev",
-    "db:push": "vp run --filter @stack2027/db db:push",
-    "db:studio": "vp run --filter @stack2027/db db:studio",
+    "check-types": "vp run -r check-types",
+    "db:down": "vp run --filter @stack2027/db db:down",
     "db:generate": "vp run --filter @stack2027/db db:generate",
     "db:migrate": "vp run --filter @stack2027/db db:migrate",
+    "db:push": "vp run --filter @stack2027/db db:push",
     "db:start": "vp run --filter @stack2027/db db:start",
-    "db:watch": "vp run --filter @stack2027/db db:watch",
     "db:stop": "vp run --filter @stack2027/db db:stop",
-    "db:down": "vp run --filter @stack2027/db db:down",
+    "db:studio": "vp run --filter @stack2027/db db:studio",
+    "db:watch": "vp run --filter @stack2027/db db:watch",
+    "dev": "vp run -r dev",
+    "dev:web": "vp run --filter web dev",
     "env:generate": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
-    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
-    "auth:generate": "cd apps/web && pnpm run auth:generate",
     "fix": "ultracite fix",
-    "prepare": "husky"
+    "format": "vp fmt",
+    "postinstall": "varlock codegen --path ./apps/web/ && varlock codegen --path ./packages/db/",
+    "lint": "vp lint",
+    "prepare": "husky",
+    "staged": "vp staged"
   },
   "dependencies": {
     "zod": "catalog:"

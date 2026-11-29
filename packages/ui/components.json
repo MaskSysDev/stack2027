@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "base-lyra",
+  "style": "base-nova",
   "rsc": false,
   "tsx": true,
   "tailwind": {
@@ -16,7 +16,7 @@
     "utils": "@stack2027/ui/lib/utils",
     "hooks": "@stack2027/ui/hooks",
     "lib": "@stack2027/ui/lib",
-    "ui": "@stack2027/ui/components"
+    "ui": "@stack2027/ui/components/ui"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

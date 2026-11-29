@@ -1,8 +1,9 @@
-import tailwindcss from "@tailwindcss/vite";
-import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import { varlockVitePlugin } from "@varlock/vite-integration";
-import viteReact from "@vitejs/plugin-react";
-import { defineConfig } from "vite-plus";
+/** biome-ignore-all lint/correctness/noUndeclaredDependencies: Dependency vite-plus isn't specified in apps/web/package.json. */
+import tailwindcss from "@tailwindcss/vite"
+import { tanstackStart } from "@tanstack/react-start/plugin/vite"
+import { varlockVitePlugin } from "@varlock/vite-integration"
+import viteReact from "@vitejs/plugin-react"
+import { defineConfig } from "vite-plus"
 
 export default defineConfig({
   server: {
@@ -17,4 +18,4 @@ export default defineConfig({
     tanstackStart(),
     viteReact(),
   ],
-});
+})

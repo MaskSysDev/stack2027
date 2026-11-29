@@ -1,0 +1,52 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "auth:generate": "varlock run -- pnpm dlx auth@latest generate --config src/services.ts --output ../../packages/db/src/schema/auth.ts --yes",
+    "build": "vp build",
+    "check-types": "vp build && tsc --noEmit",
+    "dev": "vp dev",
+    "env:generate": "varlock codegen",
+    "serve": "vp preview"
+  },
+  "dependencies": {
+    "@stack2027/api": "workspace:*",
+    "@stack2027/auth": "workspace:*",
+    "@stack2027/db": "workspace:*",
+    "@stack2027/ui": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-query": "^5.108.4",
+    "@tanstack/react-router": "^1.170.46",
+    "@tanstack/react-router-ssr-query": "^1.167.3",
+    "@tanstack/react-start": "^1.170.0",
+    "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
+    "@trpc/tanstack-react-query": "^11.32.2",
+    "@varlock/vite-integration": "1.5.6",
+    "better-auth": "catalog:",
+    "lucide-react": "catalog:",
+    "next-themes": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sonner": "catalog:",
+    "tailwindcss": "catalog:",
+    "varlock": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@stack2027/config": "workspace:*",
+    "@tanstack/react-query-devtools": "^5.108.4",
+    "@tanstack/react-router-devtools": "^1.167.4",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "typescript": "catalog:",
+    "vite": "npm:@voidzero-dev/vite-plus-core@1.6.0",
+    "web-vitals": "^6.2.3"
+  }
+}

@@ -1,20 +1,15 @@
-import type { AppRouter } from "@stack2027/api/routers/index";
-import { Toaster } from "@stack2027/ui/components/sonner";
-import type { QueryClient } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { HeadContent, Outlet, Scripts, createRootRouteWithContext } from "@tanstack/react-router";
-import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
-import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
+// src/routes/__root.tsx
 
-import Header from "../components/header";
+import {
+  createRootRoute,
+  HeadContent,
+  Outlet,
+  Scripts,
+} from "@tanstack/react-router"
+import type { ReactNode } from "react"
+import appCss from "@/styles/globals.css?url"
 
-import appCss from "../index.css?url";
-export interface RouterAppContext {
-  trpc: TRPCOptionsProxy<AppRouter>;
-  queryClient: QueryClient;
-}
-
-export const Route = createRootRouteWithContext<RouterAppContext>()({
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       {
@@ -25,7 +20,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title: "My App",
+        title: "Web",
       },
     ],
     links: [
@@ -35,26 +30,27 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
       },
     ],
   }),
+  component: RootComponent,
+})
 
-  component: RootDocument,
-});
-
-function RootDocument() {
+function RootComponent() {
   return (
-    <html lang="en" className="dark">
+    <RootDocument>
+      <Outlet />
+    </RootDocument>
+  )
+}
+
+function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
+  return (
+    <html lang="en">
       <head>
         <HeadContent />
       </head>
       <body>
-        <div className="grid h-svh grid-rows-[auto_1fr]">
-          <Header />
-          <Outlet />
-        </div>
-        <Toaster richColors />
-        <TanStackRouterDevtools position="bottom-left" />
-        <ReactQueryDevtools position="bottom" buttonPosition="bottom-right" />
+        {children}
         <Scripts />
       </body>
     </html>
-  );
+  )
 }
