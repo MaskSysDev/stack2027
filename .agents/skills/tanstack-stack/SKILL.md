@@ -42,7 +42,30 @@ Skills oficiais vendorizadas (ocultas; carregue por `@`):
 
 - `@react-start` — bindings React do Start, `createStart`, `useServerFn`, server components.
 - `@react-router` — hooks, loaders, `Link`, `Outlet`, `CatchBoundary`, SSR/hydration.
+- `@start-core` — visão do Start: plugin Vite, `getRouter`, document shell, entry points, `routeTree.gen.ts`.
+- `@router-core` — núcleo do Router: árvore de rotas, `createRoute`, busca de params, ordenação, tipos inferidos.
 - `@start-server-core` — runtime do servidor, request/response, cookies, contexto.
+
+Cada uma traz **sub-skills em arquivo**, não como skill registrada. Depois de carregar a
+skill principal, leia o caminho indicado em vez de tentar `@`:
+
+| Tema | Arquivo |
+| --- | --- |
+| Server functions | `.agents/skills/start-core/server-functions/SKILL.md` |
+| Server routes (HTTP cru) | `.agents/skills/start-core/server-routes/SKILL.md` |
+| Middleware | `.agents/skills/start-core/middleware/SKILL.md` |
+| Execution model | `.agents/skills/start-core/execution-model/SKILL.md` |
+| Deployment | `.agents/skills/start-core/deployment/SKILL.md` |
+| Data loading (loaders) | `.agents/skills/router-core/data-loading/SKILL.md` |
+| Search params / validação | `.agents/skills/router-core/search-params/SKILL.md` |
+| Path params | `.agents/skills/router-core/path-params/SKILL.md` |
+| Auth e guards | `.agents/skills/router-core/auth-and-guards/SKILL.md` |
+| Not found / erros | `.agents/skills/router-core/not-found-and-errors/SKILL.md` |
+| Code splitting | `.agents/skills/router-core/code-splitting/SKILL.md` |
+| Type safety | `.agents/skills/router-core/type-safety/SKILL.md` |
+| Server components | `.agents/skills/react-start/server-components/SKILL.md` |
+
+Leia só a sub-skill do boundary que você está alterando.
 
 Documentação atualizada via context7 (preferir a versão instalada):
 

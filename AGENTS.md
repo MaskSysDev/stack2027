@@ -16,7 +16,7 @@
 - Mapa: rotas/SSR → Start + Router; dados de servidor/cache → `@tanstack/react-query` (+ `react-router-ssr-query`); formulários → `@tanstack/react-form` + `zod`; tabelas → `@tanstack/react-table`; server/API → server functions (`createServerFn`); estado global → router/query/store do TanStack; virtualização → `@tanstack/react-virtual`.
 - Fora do padrão (bloqueado por `noRestrictedImports` no `biome.json`): `next/*`, `react-router-dom`, `swr`, `react-hook-form`, `formik`, `@apollo/client`. Também não usar Redux, Zustand, Jotai, AG Grid ou MUI DataGrid sem pedido.
 - Dependência nova entra por `catalog:` no `pnpm-workspace.yaml`; se for compartilhada, mora em `packages/ui` ou `packages/config`, nunca duplicada nos apps.
-- Docs: context7 `/tanstack/start`, `/tanstack/router`, `/tanstack/query`, `/tanstack/table`, `/tanstack/form`. Skills oficiais vendorizadas: `@react-start`, `@react-router`, `@start-server-core`.
+- Docs: context7 `/tanstack/start`, `/tanstack/router`, `/tanstack/query`, `/tanstack/table`, `/tanstack/form`. Skills oficiais vendorizadas: `@react-start`, `@react-router`, `@start-core`, `@router-core`, `@start-server-core`.
 - O dispatcher `@tanstack-stack` resume este mapa e é a primeira parada em tarefa de rota, dados, tabela ou formulário.
 
 ## Regras do projeto
@@ -37,13 +37,17 @@
 - **Precedência:** este `AGENTS.md`, o código existente e `packages/ui` vencem qualquer skill. Skill é referência, não autoridade: se ela pedir algo que contraria uma regra daqui (ex.: trocar o Dialog de `@stack2027/ui` por `<dialog>` nativo, usar API de Next.js), siga o `AGENTS.md` e diga o que descartou.
 - **Custo:** a lista de skills (id + descrição) entra em todo step e o corpo carregado fica na sessão até a compactação. Não invoque skill para copy, rename, ajuste de classe trivial, docs, backend ou infra.
 - **`tanstack-stack`:** anunciada; primeira parada em tarefas de rota, query, tabela e formulário.
-- **`react-start`, `react-router`, `start-server-core`:** ocultas (vendorizadas do pacote instalado); carregue por `@react-start`, `@react-router`, `@start-server-core` quando a tarefa for do tema.
+- **`react-start`, `react-router`, `start-core`, `router-core`, `start-server-core`:** ocultas (vendorizadas do pacote instalado); carregue por `@react-start`, `@react-router`, `@start-core`, `@router-core`, `@start-server-core` quando a tarefa for do tema. As sub-skills dentro delas (ex.: `start-core/server-functions/`) são arquivos, não IDs: leia o caminho.
 - **`modern-web-guidance`:** não é anunciada (`opencode/autoinvoke: false`); carregue por `@modern-web-guidance` só para plataforma web que o design system não cobre (form nativo, a11y, CSS/JS de browser). É um CLI (`npx modern-web-guidance@latest search/retrieve`) e exige rede. Nunca substitua primitivas de `packages/ui`.
 - **`shadcn`:** instalação só com `-c packages/ui`, um componente por vez; nunca `shadcn add` da URL do tema.
 - **`vercel-react-best-practices`:** não é anunciada; quando carregada, ignore regras `next/*`, RSC e `next/image` (o app é TanStack Start). `vercel-composition-patterns` é genérica e pode ser usada.
 - **`better-auth-*` / `email-and-password-*`:** dormentes até a fase de auth existir.
 - **Browser support:** Baseline amplamente disponível; fallback só quando o guia exigir e sem dependência extra.
 - O frontmatter das skills é vendorizado: `npx <pkg> install`/update pode sobrescrever o `opencode/autoinvoke: false` — reaplique depois de atualizar (`skills-lock.json`).
+- **Skills do TanStack são cópia manual** (o `skills-lock.json` não as rastreia) porque a descoberta ignora `node_modules`. Para atualizar, copie de novo do pacote instalado e reaplique `opencode/autoinvoke: false`:
+  `cp -RL apps/admin/node_modules/@tanstack/react-start/skills/react-start .agents/skills/`
+  `cp -RL apps/admin/node_modules/@tanstack/react-router/skills/react-router .agents/skills/`
+  e o mesmo para `start-core` (`start-client-core`), `router-core` (`router-core`) e `start-server-core`, ajustando `library_version` no frontmatter.
 
 ## Comandos e validação
 
