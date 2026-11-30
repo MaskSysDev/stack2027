@@ -5,6 +5,8 @@ import type { WebFooter01Props } from "@stack2027/ui/components/layouts/footer/w
 import type { HeaderAuthActions01Props } from "@stack2027/ui/components/layouts/header/header-auth-actions-01";
 import type { WebHeader01Props } from "@stack2027/ui/components/layouts/header/web-header-01";
 import { Icons } from "@stack2027/ui/components/layouts/icons";
+import type { AppShell01Props } from "@stack2027/ui/components/layouts/shell/app-shell-01";
+import { LayoutDashboard, Users } from "lucide-react";
 
 interface SiteLink {
   href: string;
@@ -74,6 +76,20 @@ export const brand01Data = {
   lightSrc: "/assets/images/logo/logo-dark.svg",
   width: 159,
 } as const satisfies BrandLogo01Props["brand"];
+
+/** Navegação do shell do painel. Dados estáticos enquanto não há menu dinâmico. */
+export const appShell01Data = {
+  brand: brand01Data,
+  navGroups: [
+    {
+      title: "Geral",
+      items: [
+        { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+        { href: "/users", icon: Users, label: "Usuários" },
+      ],
+    },
+  ],
+} as const satisfies Pick<AppShell01Props, "brand" | "navGroups">;
 
 /** Props das ações de conta no header da home pública (sem auth por enquanto). */
 export const authActions01Data = {

@@ -13,7 +13,7 @@ function UsersPage() {
     <section className="space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h2 className="font-semibold text-2xl">Usuários</h2>
+          <h1 className="font-semibold text-2xl">Usuários</h1>
           <p className="text-muted-foreground text-sm">
             Gestão de usuários com dados estáticos de exemplo.
           </p>
