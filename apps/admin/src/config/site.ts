@@ -5,7 +5,7 @@ import type { WebFooter01Props } from "@stack2027/ui/components/layouts/footer/w
 import type { HeaderAuthActions01Props } from "@stack2027/ui/components/layouts/header/header-auth-actions-01";
 import type { WebHeader01Props } from "@stack2027/ui/components/layouts/header/web-header-01";
 import { Icons } from "@stack2027/ui/components/layouts/icons";
-import type { AppShell01Props } from "@stack2027/ui/components/layouts/shell/app-shell-01";
+import type { AppSidebar01Props } from "@stack2027/ui/components/layouts/sidebar/app-sidebar-01";
 import { LayoutDashboard, Users } from "lucide-react";
 
 interface SiteLink {
@@ -89,7 +89,7 @@ export const appShell01Data = {
       ],
     },
   ],
-} as const satisfies Pick<AppShell01Props, "brand" | "navGroups">;
+} as const satisfies Pick<AppSidebar01Props, "brand" | "navGroups">;
 
 /** Props das ações de conta no header da home pública (sem auth por enquanto). */
 export const authActions01Data = {
