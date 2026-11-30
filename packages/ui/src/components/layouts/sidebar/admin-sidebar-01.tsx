@@ -1,3 +1,5 @@
+import type { BrandLogo01Props } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
+import { BrandLogo01 } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import { cn } from "@stack2027/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import {
@@ -25,6 +27,8 @@ export interface AdminSidebarUser {
 export interface AdminSidebar01Props {
   /** Nome do aplicativo exibido no topo. */
   appName?: string;
+  /** Marca exibida no topo; substitui o texto quando informada. */
+  brand?: BrandLogo01Props["brand"];
   /** Controla se a sidebar está colapsada. */
   collapsed?: boolean;
   /** Rótulo acessível do botão de colapso/fechamento. */
@@ -52,6 +56,7 @@ const DEFAULT_NAV_ITEMS: readonly AdminSidebarNavItem[] = [
 /** Sidebar colapsável do painel administrativo. */
 export function AdminSidebar01({
   appName = "AdminSys",
+  brand,
   collapseLabel,
   collapsed = false,
   navItems = DEFAULT_NAV_ITEMS,
@@ -62,6 +67,17 @@ export function AdminSidebar01({
   const handleCollapse = useCallback(() => {
     onCollapse?.();
   }, [onCollapse]);
+
+  let brandContent: ReactNode = null;
+  if (brand) {
+    brandContent = <BrandLogo01 brand={brand} compact={collapsed} />;
+  } else if (!collapsed) {
+    brandContent = (
+      <span className="font-semibold text-foreground text-lg tracking-tight">
+        {appName}
+      </span>
+    );
+  }
 
   return (
     <aside
@@ -76,11 +92,7 @@ export function AdminSidebar01({
           collapsed ? "justify-center" : "justify-between"
         )}
       >
-        {collapsed ? null : (
-          <span className="font-semibold text-foreground text-lg tracking-tight">
-            {appName}
-          </span>
-        )}
+        {brandContent}
 
         <button
           aria-label={
@@ -99,7 +111,10 @@ export function AdminSidebar01({
         </button>
       </div>
 
-      <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-2">
+      <nav
+        aria-label="Navegação do painel"
+        className="flex flex-1 flex-col gap-1 overflow-y-auto p-2"
+      >
         {navItems.map((item) => (
           <Link
             activeProps={{

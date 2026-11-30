@@ -16,7 +16,10 @@ export function MainNav01({ className, links = [] }: MainNav01Props) {
   }
 
   return (
-    <nav className={cn("hidden items-center gap-6 md:flex", className)}>
+    <nav
+      aria-label="Navegação principal"
+      className={cn("hidden items-center gap-6 md:flex", className)}
+    >
       {links.map((link) => (
         <Link
           activeProps={{ className: "font-medium text-foreground" }}

@@ -43,7 +43,8 @@ packages/ui/src/
 - **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks` e monta logo, `Navbar01`, `MainNav01`, `MobileNav01` e `ThemeToggle`.
 - **`layouts/footer/web-footer-01`** — rodapé com ano, links internos e links externos.
 - **`layouts/header/admin-header-01`** e **`layouts/sidebar/admin-sidebar-01`** — barra de topo e sidebar colapsável do painel (ícones, usuário e callbacks por props).
-- **`layouts/container`** e **`layouts/icons`** — largura compartilhada e SVGs de marca das tecnologias do projeto.
+- **`layouts/header/header-auth-actions-01`** — links de entrar/cadastrar no header público, com rótulos e rotas por props.
+- **`layouts/container`**, **`layouts/icons`** e **`layouts/skip-link`** — largura compartilhada, SVGs de marca e link para pular ao conteúdo principal.
 - **`blocks/hero-01`** e **`blocks/section-features-01`** — blocos da home, com placeholders e ícones de marca.
 - **`blocks/page-placeholder`** — página simples para seções ainda sem conteúdo.
 - **`blocks/admin-stat-card`** e **`blocks/user-table`** — cards de métricas e tabela de usuários com estado vazio e placeholders.

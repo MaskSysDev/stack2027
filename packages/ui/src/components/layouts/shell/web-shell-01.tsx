@@ -1,3 +1,4 @@
+import { SkipLink } from "@stack2027/ui/components/layouts/skip-link";
 import type { ReactNode } from "react";
 
 export interface WebShell01Props {
@@ -13,8 +14,13 @@ export interface WebShell01Props {
 export function WebShell01({ children, footer, header }: WebShell01Props) {
   return (
     <div className="relative flex min-h-screen flex-col bg-background">
+      <SkipLink />
       {header}
-      <main className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col">
+      <main
+        className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col"
+        id="main-content"
+        tabIndex={-1}
+      >
         {children}
       </main>
       {footer}

@@ -25,7 +25,11 @@ apps/admin/
     │   └── users.ts          # Usuários fictícios da tabela
     └── routes/
         ├── __root.tsx        # Documento HTML e ThemeProvider
-        ├── index.tsx         # Home pública (WebShell01 + Hero01 + SectionFeatures01)
+        ├── _home.tsx         # Layout pathless das páginas públicas (WebShell01 + slots)
+        ├── _home/
+        │   └── index.tsx     # Home: Hero01 + SectionFeatures01
+        ├── login.tsx         # Placeholder da ação de entrar
+        ├── register.tsx      # Placeholder da ação de cadastrar
         └── _admin/
             ├── route.tsx     # Layout pathless: AdminShell01 com slots e estado do menu
             ├── dashboard.tsx # Indicadores (AdminStatCard)
@@ -36,9 +40,12 @@ apps/admin/
 
 ## Rotas
 
-- `/` — home com os mesmos blocos do SiteSys (`Hero01` + `SectionFeatures01`) e entrada para o painel.
+- `/` — home com os mesmos blocos do SiteSys (`Hero01` + `SectionFeatures01`), entrada para o painel e ações de entrar/cadastrar no header.
 - `/dashboard` — cards de indicadores com placeholders para valores ausentes.
 - `/users` — tabela de usuários com estado vazio e campos ausentes preenchidos por `—`.
+- `/login` e `/register` — placeholders das ações de conta exibidas no header da home; serão substituídos quando houver autenticação.
+
+As páginas públicas usam o layout pathless `_home` com `WebShell01`, o mesmo padrão do SiteSys; a home usa `HeaderAuthActions01` no header, com rotas e rótulos em `authActions01Data`. `/login` e `/register` ficam fora desse layout, sem o shell do site.
 
 As rotas do painel usam o layout pathless `_admin` com `AdminShell01`: a rota monta os slots `header`/`sidebar` e controla colapso no desktop e drawer no mobile (fechamento por `Esc`, overlay ou navegação).
 

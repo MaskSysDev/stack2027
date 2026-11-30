@@ -1,6 +1,8 @@
 import type { Hero01Props } from "@stack2027/ui/components/blocks/hero-01";
 import type { SectionFeatures01Props } from "@stack2027/ui/components/blocks/section-features-01";
+import type { BrandLogo01Props } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import type { WebFooter01Props } from "@stack2027/ui/components/layouts/footer/web-footer-01";
+import type { HeaderAuthActions01Props } from "@stack2027/ui/components/layouts/header/header-auth-actions-01";
 import type { WebHeader01Props } from "@stack2027/ui/components/layouts/header/web-header-01";
 import { Icons } from "@stack2027/ui/components/layouts/icons";
 
@@ -10,7 +12,13 @@ interface SiteLink {
 }
 
 interface SiteMetadata {
+  card: string;
+  description: string;
+  locale: string;
+  robots: string;
+  siteName: string;
   title: string;
+  type: string;
 }
 
 interface SiteConfig {
@@ -22,6 +30,18 @@ interface SiteConfig {
   navLinks: readonly SiteLink[];
 }
 
+/** Metadados públicos do painel — `noindex` evita indexação administrativa. */
+const metadata = {
+  card: "summary",
+  description:
+    "Plataforma moderna construída com stack2027. Layout responsivo, tema claro/escuro e pronto para escalar.",
+  locale: "pt-BR",
+  robots: "noindex, nofollow",
+  siteName: "AdminSys",
+  title: "AdminSys",
+  type: "website",
+} as const satisfies SiteMetadata;
+
 /**
  * Configuração pública do AdminSys.
  *
@@ -30,12 +50,11 @@ interface SiteConfig {
  * Dados do proprietário do sistema virão de API/DB quando existirem.
  */
 export const siteConfig = {
-  appName: "AdminSys",
-  description:
-    "Plataforma moderna construída com stack2027. Layout responsivo, tema claro/escuro e pronto para escalar.",
+  appName: metadata.siteName,
+  description: metadata.description,
   homeSiteName: "AdminSys",
-  locale: "pt-BR",
-  metadata: { title: "AdminSys" },
+  locale: metadata.locale,
+  metadata,
   navLinks: [
     { href: "/", label: "Início" },
     { href: "/dashboard", label: "Dashboard" },
@@ -43,8 +62,30 @@ export const siteConfig = {
   ],
 } as const satisfies SiteConfig;
 
+/**
+ * Marca do AdminSys. Os SVGs nomeados como `logo-dark` têm texto escuro (tema
+ * claro) e os `logo-light` têm texto claro (tema escuro).
+ */
+export const brand01Data = {
+  alt: siteConfig.appName,
+  darkSrc: "/assets/images/logo/logo-light.svg",
+  height: 40,
+  iconSrc: "/assets/images/icon/icon.svg",
+  lightSrc: "/assets/images/logo/logo-dark.svg",
+  width: 159,
+} as const satisfies BrandLogo01Props["brand"];
+
+/** Props das ações de conta no header da home pública (sem auth por enquanto). */
+export const authActions01Data = {
+  loginHref: "/login",
+  loginLabel: "Entrar",
+  registerHref: "/register",
+  registerLabel: "Criar conta",
+} as const satisfies HeaderAuthActions01Props;
+
 /** Props do `WebHeader01` usado na home pública do AdminSys. */
 export const header01Data = {
+  brand: brand01Data,
   navLinks: siteConfig.navLinks,
   siteName: siteConfig.appName,
 } as const satisfies WebHeader01Props;

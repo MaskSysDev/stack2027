@@ -80,7 +80,10 @@ export function MobileNav01({ links = [] }: MobileNav01Props) {
         )}
         id={MOBILE_MENU_ID}
       >
-        <nav className="mx-auto flex max-w-screen-2xl flex-col gap-1">
+        <nav
+          aria-label="Navegação mobile"
+          className="mx-auto flex max-w-screen-2xl flex-col gap-1"
+        >
           {links.map((link) => (
             <Link
               activeProps={{

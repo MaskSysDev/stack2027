@@ -1,3 +1,4 @@
+import { SkipLink } from "@stack2027/ui/components/layouts/skip-link";
 import type { ReactNode } from "react";
 
 export interface AdminShell01Props {
@@ -13,10 +14,17 @@ export interface AdminShell01Props {
 export function AdminShell01({ children, header, sidebar }: AdminShell01Props) {
   return (
     <div className="flex h-screen overflow-hidden bg-muted/40 dark:bg-background">
+      <SkipLink />
       {sidebar}
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         {header}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6">{children}</main>
+        <main
+          className="flex-1 overflow-y-auto p-4 sm:p-6"
+          id="main-content"
+          tabIndex={-1}
+        >
+          {children}
+        </main>
       </div>
     </div>
   );

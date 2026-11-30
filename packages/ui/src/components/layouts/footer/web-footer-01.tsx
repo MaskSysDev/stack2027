@@ -37,28 +37,33 @@ export function WebFooter01({
           Todos os direitos reservados.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-end">
-          {links.map((link) => (
-            <Link
-              className="text-sm transition-colors hover:text-foreground"
-              key={link.href}
-              to={link.href}
-            >
-              {link.label}
-            </Link>
-          ))}
-          {socialLinks.map((link) => (
-            <a
-              className="text-sm transition-colors hover:text-foreground"
-              href={link.href}
-              key={link.href}
-              rel="noopener"
-              target="_blank"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
+        {links.length > 0 || socialLinks.length > 0 ? (
+          <nav
+            aria-label="Navegação do rodapé"
+            className="flex flex-wrap items-center justify-center gap-4 sm:justify-end"
+          >
+            {links.map((link) => (
+              <Link
+                className="text-sm transition-colors hover:text-foreground"
+                key={link.href}
+                to={link.href}
+              >
+                {link.label}
+              </Link>
+            ))}
+            {socialLinks.map((link) => (
+              <a
+                className="text-sm transition-colors hover:text-foreground"
+                href={link.href}
+                key={link.href}
+                rel="noopener"
+                target="_blank"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
       </Container>
     </footer>
   );

@@ -1,5 +1,6 @@
 import type { Hero01Props } from "@stack2027/ui/components/blocks/hero-01";
 import type { SectionFeatures01Props } from "@stack2027/ui/components/blocks/section-features-01";
+import type { BrandLogo01Props } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import type { WebFooter01Props } from "@stack2027/ui/components/layouts/footer/web-footer-01";
 import type { WebHeader01Props } from "@stack2027/ui/components/layouts/header/web-header-01";
 import { Icons } from "@stack2027/ui/components/layouts/icons";
@@ -10,7 +11,13 @@ interface SiteLink {
 }
 
 interface SiteMetadata {
+  card: string;
+  description: string;
+  locale: string;
+  robots: string;
+  siteName: string;
   title: string;
+  type: string;
 }
 
 interface SiteConfig {
@@ -22,6 +29,18 @@ interface SiteConfig {
   siteName: string;
 }
 
+/** Metadados públicos usados no `<head>` — sem domínio/canonical (env futura). */
+const metadata = {
+  card: "summary",
+  description:
+    "Plataforma moderna construída com stack2027. Layout responsivo, tema claro/escuro e pronto para escalar.",
+  locale: "pt-BR",
+  robots: "index, follow",
+  siteName: "SiteSys",
+  title: "SiteSys",
+  type: "website",
+} as const satisfies SiteMetadata;
+
 /**
  * Configuração pública do SiteSys.
  *
@@ -30,24 +49,37 @@ interface SiteConfig {
  * Dados do proprietário do sistema virão de API/DB quando existirem.
  */
 export const siteConfig = {
-  description:
-    "Plataforma moderna construída com stack2027. Layout responsivo, tema claro/escuro e pronto para escalar.",
+  description: metadata.description,
   footerLinks: [
     { href: "/privacy", label: "Privacidade" },
     { href: "/terms", label: "Termos" },
   ],
-  locale: "pt-BR",
-  metadata: { title: "SiteSys" },
+  locale: metadata.locale,
+  metadata,
   navLinks: [
     { href: "/", label: "Início" },
     { href: "/about", label: "Sobre" },
     { href: "/contact", label: "Contato" },
   ],
-  siteName: "SiteSys",
+  siteName: metadata.siteName,
 } as const satisfies SiteConfig;
+
+/**
+ * Marca do SiteSys. Os SVGs nomeados como `logo-dark` têm texto escuro (tema
+ * claro) e os `logo-light` têm texto claro (tema escuro).
+ */
+export const brand01Data = {
+  alt: siteConfig.siteName,
+  darkSrc: "/assets/images/logo/logo-light.svg",
+  height: 40,
+  iconSrc: "/assets/images/icon/icon.svg",
+  lightSrc: "/assets/images/logo/logo-dark.svg",
+  width: 119,
+} as const satisfies BrandLogo01Props["brand"];
 
 /** Props do `WebHeader01` — a rota só faz `<WebHeader01 {...header01Data} />`. */
 export const header01Data = {
+  brand: brand01Data,
   navLinks: siteConfig.navLinks,
   siteName: siteConfig.siteName,
 } as const satisfies WebHeader01Props;
