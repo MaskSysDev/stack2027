@@ -58,7 +58,15 @@
 - Primitivas shadcn: `npx shadcn@latest add input dialog -c packages/ui` a partir da raiz.
 - Dependências compartilhadas usam `catalog:` de `pnpm-workspace.yaml`, não versões repetidas nos packages.
 - `pnpm fix`/`ultracite fix` formata SVGs em `public/`; revise o diff dos assets e adicione `<title>` quando o linter pedir.
-- Antes de declarar pronto: `pnpm check` 5/5, smoke das rotas afetadas, conferir tema claro/escuro, skip link, foco e drawer mobile.
+- Antes de declarar pronto: `pnpm check` 5/5, smoke das rotas afetadas, conferir tema claro/escuro, skip link, foco e drawer mobile. Depois, entregar o resumo e a proposta de commits (ver **Git e revisão**).
+
+## Git e revisão
+
+- **Nunca commitar sem pedido explícito.** Conclua a tarefa, deixe as mudanças no working tree e pare para revisão. `git commit`, `--amend`, `push`, `tag`, `rebase`, `reset --hard`, `checkout -- .` e `stash` só com autorização explícita do usuário.
+- **Não fazer `git add` para "deixar pronto".** Staging esconde o diff do `git diff` comum e o hook de pre-commit roda `ultracite fix` nos arquivos staged, alterando conteúdo antes da revisão. Stage só quando o commit já foi aprovado.
+- **Ao concluir, entregue:** arquivos tocados, o que mudou e por quê, resultado do `pnpm check`/smoke e uma **proposta de commits** (tipo, mensagem e arquivos por commit). Mudou mais de um assunto? Proponha a divisão, não decida sozinho.
+- **Aguarde a revisão.** "Finaliza", "termina aí" ou "pode seguir" não são permissão para commit. Só execute depois de um pedido do tipo "commita" ou "pode commitar com essa divisão".
+- **Não commitar trabalho alheio.** Arquivos já sujos na árvore antes da tarefa não entram no commit sem aviso; se ficarem de fora, diga quais.
 
 ## Padrões de código (Ultracite)
 
