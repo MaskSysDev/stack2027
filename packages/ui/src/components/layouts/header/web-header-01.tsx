@@ -24,24 +24,26 @@ export function WebHeader01({
   actions,
   brand,
   navLinks = [],
-  siteName = "SiteSys",
+  siteName,
 }: WebHeader01Props) {
-  const displayName = siteName.trim() || "SiteSys";
+  const displayName = siteName?.trim();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-border/80 border-b bg-background/95 backdrop-blur-sm transition-colors duration-200 supports-backdrop-filter:bg-background/60">
+    <header className="sticky top-0 z-50 flex h-16 w-full items-center border-border/80 border-b bg-background/95 backdrop-blur-sm transition-colors duration-200 supports-backdrop-filter:bg-background/60">
       <Navbar01
         actionsCenter={<MainNav01 links={navLinks} />}
         actionsLeft={
           brand ? (
             <BrandLogo01 brand={brand} />
           ) : (
-            <Link
-              className="font-bold text-foreground text-xl tracking-tight hover:opacity-80"
-              to="/"
-            >
-              {displayName}
-            </Link>
+            displayName && (
+              <Link
+                className="sr-only font-semibold text-3xl text-foreground tracking-tight hover:opacity-80"
+                to="/"
+              >
+                {displayName}
+              </Link>
+            )
           )
         }
         actionsRight={

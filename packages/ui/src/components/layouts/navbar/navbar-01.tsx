@@ -32,7 +32,7 @@ export function Navbar01({
         {actionsCenter}
       </div>
       {actionsRight ? (
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex w-full items-center justify-end gap-2">
           {actionsRight}
         </div>
       ) : null}

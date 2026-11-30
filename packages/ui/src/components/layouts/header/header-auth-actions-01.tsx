@@ -25,13 +25,10 @@ export function HeaderAuthActions01({
       aria-label="Ações de conta"
       className="flex items-center gap-1 sm:gap-2"
     >
-      <Link
-        className={buttonVariants({ size: "sm", variant: "outline" })}
-        to={loginHref}
-      >
+      <Link className={buttonVariants({ variant: "outline" })} to={loginHref}>
         {loginLabel}
       </Link>
-      <Link className={buttonVariants({ size: "sm" })} to={registerHref}>
+      <Link className={buttonVariants()} to={registerHref}>
         <UserPlus aria-hidden="true" className="size-3.5 sm:hidden" />
         <span className="sr-only sm:not-sr-only">{registerLabel}</span>
       </Link>
