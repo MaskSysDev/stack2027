@@ -13,6 +13,10 @@ apps/web/
 ├── components.json           # Configuração shadcn apontando primitivas para @stack2027/ui
 ├── tsconfig.json             # Estende @stack2027/config/tsconfig.react.json
 ├── vite.config.ts            # Porta 3001, Tailwind Vite, TanStack Start e React
+├── public/                   # Assets estáticos servidos na raiz
+│   ├── banner.png            # OG/Twitter (1200x630)
+│   ├── favicon.ico/.svg      # Ícone SiteSys
+│   └── assets/images/        # logo light/dark, ícone e screenshots
 └── src/
     ├── router.tsx            # Instância do TanStack Router
     ├── routeTree.gen.ts      # Árvore de rotas gerada automaticamente
@@ -21,7 +25,7 @@ apps/web/
     ├── config/
     │   └── site.ts           # Config pública + props de header, footer, hero e features
     └── routes/
-        ├── __root.tsx        # Documento HTML e ThemeProvider (sem shell)
+        ├── __root.tsx        # Documento HTML, head (OG/favicon) e ThemeProvider (sem shell)
         ├── _home.tsx         # Layout pathless: WebShell01 + WebHeader01/WebFooter01
         └── _home/
             ├── index.tsx     # Home composta por Hero01 + SectionFeatures01
@@ -54,6 +58,10 @@ A home (`_home/index.tsx`) só compõe blocos — cada um recebe suas próprias 
 ```
 
 Todos os dados ficam em `src/config/site.ts`, incluindo os ícones de marca das tecnologias exibidas nas features.
+
+## Marca e metadados
+
+`brand01Data` aponta os SVGs de `public/assets/images/logo`. O `BrandLogo01` alterna `logo-dark.svg` no tema claro e `logo-light.svg` no tema escuro; o ícone compacto vem de `assets/images/icon/icon.svg`. `__root.tsx` usa `/banner.png` em `og:image` e `twitter:image`, além de registrar os links de favicon.
 
 ---
 

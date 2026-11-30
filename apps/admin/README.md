@@ -12,6 +12,10 @@ Aplicação administrativa **AdminSys** construída com **TanStack Start**, **Ta
 apps/admin/
 ├── tsconfig.json             # Estende @stack2027/config/tsconfig.react.json
 ├── vite.config.ts            # Porta 3002, Tailwind Vite, TanStack Start e React
+├── public/                   # Assets estáticos servidos na raiz
+│   ├── banner.png            # OG/Twitter (1200x630)
+│   ├── favicon.ico/.svg      # Ícone AdminSys
+│   └── assets/images/        # logo light/dark, ícone, avatar e screenshots
 └── src/
     ├── router.tsx            # Instância do TanStack Router
     ├── routeTree.gen.ts      # Árvore de rotas gerada automaticamente
@@ -24,7 +28,7 @@ apps/admin/
     │   ├── session.ts        # Usuário fictício da sidebar
     │   └── users.ts          # Usuários fictícios da tabela
     └── routes/
-        ├── __root.tsx        # Documento HTML e ThemeProvider
+        ├── __root.tsx        # Documento HTML, head (OG/favicon) e ThemeProvider
         ├── _home.tsx         # Layout pathless das páginas públicas (WebShell01 + slots)
         ├── _home/
         │   └── index.tsx     # Home: Hero01 + SectionFeatures01
@@ -48,6 +52,10 @@ apps/admin/
 As páginas públicas usam o layout pathless `_home` com `WebShell01`, o mesmo padrão do SiteSys; a home usa `HeaderAuthActions01` no header, com rotas e rótulos em `authActions01Data`. `/login` e `/register` ficam fora desse layout, sem o shell do site.
 
 As rotas do painel usam o layout pathless `_admin` com `AdminShell01`: a rota monta os slots `header`/`sidebar` e controla colapso no desktop e drawer no mobile (fechamento por `Esc`, overlay ou navegação).
+
+## Marca e metadados
+
+`brand01Data` aponta os SVGs de `public/assets/images/logo` para o header da home e para a sidebar do painel. O `BrandLogo01` alterna `logo-dark.svg` no tema claro e `logo-light.svg` no tema escuro; na sidebar colapsada aparece só `icon.svg`. `__root.tsx` usa `/banner.png` em `og:image`/`twitter:image` e registra os favicons, mantendo `robots: noindex, nofollow`.
 
 ---
 

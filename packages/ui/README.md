@@ -2,6 +2,8 @@
 
 Design system compartilhado do `stack2027`, construído com **Tailwind CSS v4** e **shadcn/ui** (`style: "base-nova"` sobre `@base-ui/react`).
 
+> Os tokens vêm do tema tweakcn `cmgthbpp6000504ky8x9j498a`, portados manualmente. Não execute `shadcn add` da URL do tema: isso duplica variáveis. Mantenha `@theme inline` em `globals.css`.
+
 ---
 
 ## Estrutura do Pacote
@@ -20,6 +22,7 @@ packages/ui/src/
     ├── providers/            # Contextos globais de UI (ThemeProvider)
     ├── controls/             # Controles reutilizáveis independentes de layout (ThemeToggle)
     ├── layouts/
+    │   ├── brand/            # BrandLogo01 (wordmarks por tema + ícone compacto)
     │   ├── container.tsx     # Largura máxima das seções
     │   ├── icons.tsx         # Ícones de marca do stack
     │   ├── header/           # WebHeader01, AdminHeader01
@@ -40,9 +43,10 @@ packages/ui/src/
 - **`providers/theme-provider`** ([theme-provider.tsx](./src/components/providers/theme-provider.tsx)) — `ThemeProvider`, `useTheme` e tipo `Theme` com `ScriptOnce` para evitar flash de tema em SSR.
 - **`controls/theme-toggle`** ([theme-toggle.tsx](./src/components/controls/theme-toggle.tsx)) — `ThemeToggle`, botão acessível com suporte a modo compacto (`size="icon"`) ou com rótulo (`showLabel`).
 - **`layouts/shell/web-shell-01`** e **`layouts/shell/admin-shell-01`** — shells de slots (`header`, `sidebar`, `footer`, `children`); a rota escolhe o que montar.
-- **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks` e monta logo, `Navbar01`, `MainNav01`, `MobileNav01` e `ThemeToggle`.
+- **`layouts/brand/brand-logo-01`** — marca clicável com wordmarks para tema claro/escuro e ícone compacto; recebe `lightSrc`/`darkSrc`/`iconSrc` por props.
+- **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks` e, opcionalmente, `brand`; monta `Navbar01`, `MainNav01`, `MobileNav01` e `ThemeToggle`.
 - **`layouts/footer/web-footer-01`** — rodapé com ano, links internos e links externos.
-- **`layouts/header/admin-header-01`** e **`layouts/sidebar/admin-sidebar-01`** — barra de topo e sidebar colapsável do painel (ícones, usuário e callbacks por props).
+- **`layouts/header/admin-header-01`** e **`layouts/sidebar/admin-sidebar-01`** — barra de topo e sidebar colapsável do painel (ícones, usuário, `brand` opcional e callbacks por props).
 - **`layouts/header/header-auth-actions-01`** — links de entrar/cadastrar no header público, com rótulos e rotas por props.
 - **`layouts/container`**, **`layouts/icons`** e **`layouts/skip-link`** — largura compartilhada, SVGs de marca e link para pular ao conteúdo principal.
 - **`blocks/hero-01`** e **`blocks/section-features-01`** — blocos da home, com placeholders e ícones de marca.

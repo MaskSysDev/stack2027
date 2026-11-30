@@ -29,7 +29,7 @@ stack2027/
 
 ### Evolução Planejada
 
-À medida que o boilerplate avançar, os seguintes módulos serão adicionados gradualmente (conforme [plan-stack2027.md](../plan-stack2027.md)):
+À medida que o boilerplate avançar, os seguintes módulos serão adicionados gradualmente (conforme [plan-stack2027.md](./plan-stack2027.md)):
 
 - **Packages:** `contracts`, `db` (Drizzle + PostgreSQL), `auth` (Better Auth + RBAC), `api` (tRPC).
 - **Apps:** `server` (host dedicado da API/Auth) e `docs` (Fumadocs); `admin` já existe com layouts e dados estáticos, aguardando API/Auth.
@@ -107,7 +107,8 @@ Para evitar conflitos entre ferramentas, o repositório adota papéis bem defini
 ## Scripts Disponíveis
 
 - `pnpm run dev` — inicia os apps do workspace em modo desenvolvimento
-- `pnpm run dev:web` — inicia apenas o app `web`
+- `pnpm run dev:web` — inicia apenas o app `web` (3001)
+- `pnpm run dev:admin` — inicia apenas o app `admin` (3002)
 - `pnpm run build` — gera o build de produção de todos os apps
 - `pnpm run check` — executa `ultracite check` e `check-types` em todo o workspace
 - `pnpm run check-types` — valida tipos TypeScript em todos os pacotes e apps
