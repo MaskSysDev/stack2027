@@ -3,6 +3,8 @@
 /** biome-ignore-all lint/suspicious/noLeakedRender: Potential leaked value that might cause unintended rendering. */
 /** biome-ignore-all lint/performance/noJsxPropsBind: This function will be recreated on every render. Pass stable function references as props to avoid unnecessary rerenders. */
 /** biome-ignore-all lint/suspicious/noShadow: This variable shadows another variable with the same name in the outer scope. */
+"use client";
+
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { Button } from "@stack2027/ui/components/ui/button";

@@ -37,7 +37,7 @@ export function ThemeToggle({
 
   return (
     <Button
-      aria-label="Toggle theme"
+      aria-label={label}
       className={className}
       onClick={handleToggle}
       size={resolvedSize}

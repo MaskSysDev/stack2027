@@ -38,7 +38,7 @@ export function AdminHeader01({
 
       <div className="flex items-center gap-2">
         {actions}
-        <ThemeToggle ariaLabel="Alternar tema" />
+        <ThemeToggle label="Alternar tema" />
       </div>
     </header>
   );
