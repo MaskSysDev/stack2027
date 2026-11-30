@@ -3,6 +3,20 @@ packages:
   - packages/*
 allowBuilds:
   esbuild: true
+# Skills organizadas manualmente em .agents/skills (ver AGENTS.md).
+# Negar o link automático evita skills duplicadas e contexto extra.
+permissions:
+  ultracite:
+    skills: false
+  varlock:
+    skills: false
+  "@tanstack/react-router":
+    skills: false
+  "@tanstack/react-start":
+    skills: false
+skills:
+  dirs:
+    - .agents/skills
 overrides:
   vite@*: npm:@voidzero-dev/vite-plus-core@1.6.0
 catalog:
@@ -10,6 +24,7 @@ catalog:
   typescript: ^6.0.3
   varlock: 1.25.0
   lucide-react: ^1.83.0
+  motion: ^14.14.0
   next-themes: ^0.4.6
   react: ^19.3.1
   react-dom: ^19.3.1
