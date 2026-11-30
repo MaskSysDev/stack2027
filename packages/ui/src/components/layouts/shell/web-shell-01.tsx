@@ -13,17 +13,17 @@ export interface WebShell01Props {
 /** Shell do site público: apenas slots de header, conteúdo e footer. */
 export function WebShell01({ children, footer, header }: WebShell01Props) {
   return (
-    <div className="relative flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-svh w-full bg-background">
       <SkipLink />
-      {header}
       <main
-        className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col"
+        className="relative flex w-full flex-1 flex-col bg-muted dark:bg-background"
         id="main-content"
         tabIndex={-1}
       >
-        {children}
+        {header}
+        <div className="mx-auto flex w-full flex-1 flex-col">{children}</div>
+        {footer}
       </main>
-      {footer}
     </div>
   );
 }

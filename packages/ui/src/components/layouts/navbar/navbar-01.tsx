@@ -24,15 +24,15 @@ export function Navbar01({
 }: Navbar01Props) {
   return (
     <Container
-      className="flex w-full items-center justify-between gap-2"
-      size="2xl"
+      className="flex w-full items-center justify-start gap-2"
+      size={"2xl"}
     >
-      <div className="flex items-center gap-2">
+      <div className="flex w-full items-center justify-between gap-2">
         {actionsLeft}
         {actionsCenter}
       </div>
       {actionsRight ? (
-        <div className="flex w-full items-center justify-end gap-2">
+        <div className="flex w-auto items-center justify-end gap-2">
           {actionsRight}
         </div>
       ) : null}

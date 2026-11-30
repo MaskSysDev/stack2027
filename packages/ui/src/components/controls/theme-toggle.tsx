@@ -8,7 +8,6 @@ import { Moon, Sun } from "lucide-react";
 import { useCallback } from "react";
 
 interface ThemeToggleProps extends VariantProps<typeof buttonVariants> {
-  ariaLabel?: string;
   className?: string;
   label?: string;
   showLabel?: boolean;
@@ -16,7 +15,6 @@ interface ThemeToggleProps extends VariantProps<typeof buttonVariants> {
 
 /** Alterna o tema entre claro e escuro usando o ThemeProvider do design system. */
 export function ThemeToggle({
-  ariaLabel = "Toggle theme",
   className,
   label = "Toggle theme",
   showLabel = false,
@@ -39,7 +37,7 @@ export function ThemeToggle({
 
   return (
     <Button
-      aria-label={ariaLabel}
+      aria-label="Toggle theme"
       className={className}
       onClick={handleToggle}
       size={resolvedSize}

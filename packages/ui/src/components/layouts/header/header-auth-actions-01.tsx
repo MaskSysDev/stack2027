@@ -1,8 +1,10 @@
 import { buttonVariants } from "@stack2027/ui/components/ui/button";
+import { cn } from "@stack2027/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { UserPlus } from "lucide-react";
 
 export interface HeaderAuthActions01Props {
+  className?: string;
   /** Rota de login. */
   loginHref?: string;
   /** Rótulo do login. */
@@ -19,11 +21,12 @@ export function HeaderAuthActions01({
   loginLabel = "Entrar",
   registerHref = "/register",
   registerLabel = "Criar conta",
+  className,
 }: HeaderAuthActions01Props) {
   return (
     <nav
       aria-label="Ações de conta"
-      className="flex items-center gap-1 sm:gap-2"
+      className={cn("flex items-center gap-2", className)}
     >
       <Link className={buttonVariants({ variant: "outline" })} to={loginHref}>
         {loginLabel}
