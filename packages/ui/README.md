@@ -52,6 +52,7 @@ packages/ui/src/
 - **`blocks/hero-01`** e **`blocks/section-features-01`** — blocos da home, com placeholders e ícones de marca.
 - **`blocks/page-placeholder`** — página simples para seções ainda sem conteúdo.
 - **`blocks/admin-stat-card`** e **`blocks/user-table`** — cards de métricas e tabela de usuários com estado vazio e placeholders.
+- **`blocks/activity-feed`** e **`blocks/stat-list`** — feed de atividades e lista de indicadores secundários, ambos com estado vazio e placeholder para dados ausentes.
 
 ---
 
