@@ -32,6 +32,11 @@ packages/ui/src/
 - **`ui/button`** ([button.tsx](./src/components/ui/button.tsx)) — `Button` e `buttonVariants`.
 - **`providers/theme-provider`** ([theme-provider.tsx](./src/components/providers/theme-provider.tsx)) — `ThemeProvider`, `useTheme` e tipo `Theme` com `ScriptOnce` para evitar flash de tema em SSR.
 - **`controls/theme-toggle`** ([theme-toggle.tsx](./src/components/controls/theme-toggle.tsx)) — `ThemeToggle`, botão acessível com suporte a modo compacto (`size="icon"`) ou com rótulo (`showLabel`).
+- **`layouts/web-shell`**, **`layouts/site-navbar`**, **`layouts/site-footer`** — shell do site público com header responsivo (menu mobile com `Esc`/troca de rota) e rodapé simples.
+- **`layouts/admin-shell`**, **`layouts/admin-header`**, **`layouts/admin-sidebar`** — shell do painel: sidebar colapsável no desktop e drawer no mobile.
+- **`blocks/site-home`** — home compartilhada por `web` e `admin`, com placeholders para dados ausentes.
+- **`blocks/page-placeholder`** — página simples para seções ainda sem conteúdo.
+- **`blocks/admin-stat-card`** e **`blocks/user-table`** — cards de métricas e tabela de usuários com estado vazio e placeholders.
 
 ---
 

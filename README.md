@@ -11,7 +11,8 @@ Boilerplate em monorepo criado para iniciar novos projetos com **TypeScript**, *
 ```text
 stack2027/
 ├── apps/
-│   └── web/                  # Aplicação starter em TanStack Start + React
+│   ├── web/                  # SiteSys — site público (TanStack Start + React)
+│   └── admin/                # AdminSys — home pública + dashboard e usuários (somente layout)
 ├── packages/
 │   ├── config/               # Presets compartilhados de TypeScript (base, react, node)
 │   └── ui/                   # Design System compartilhado (shadcn/ui sobre Base UI)
@@ -21,7 +22,8 @@ stack2027/
 
 ### Documentação por Workspace
 
-- **[apps/web/README.md](./apps/web/README.md)** — starter web em TanStack Start (`http://localhost:3001`)
+- **[apps/web/README.md](./apps/web/README.md)** — SiteSys em TanStack Start (`http://localhost:3001`)
+- **[apps/admin/README.md](./apps/admin/README.md)** — AdminSys em TanStack Start (`http://localhost:3002`)
 - **[packages/config/README.md](./packages/config/README.md)** — presets de TypeScript (`base`, `react`, `node`)
 - **[packages/ui/README.md](./packages/ui/README.md)** — design system `@stack2027/ui`, camadas e importações
 
@@ -30,7 +32,7 @@ stack2027/
 À medida que o boilerplate avançar, os seguintes módulos serão adicionados gradualmente (conforme [plan-stack2027.md](../plan-stack2027.md)):
 
 - **Packages:** `contracts`, `db` (Drizzle + PostgreSQL), `auth` (Better Auth + RBAC), `api` (tRPC).
-- **Apps:** `server` (host dedicado da API/Auth), `admin` (painel administrativo) e `docs` (Fumadocs).
+- **Apps:** `server` (host dedicado da API/Auth) e `docs` (Fumadocs); `admin` já existe com layouts e dados estáticos, aguardando API/Auth.
 - **Variáveis de ambiente:** integração com **Varlock** (`.env.schema`) ativada assim que o primeiro módulo precisar de variáveis de ambiente.
 
 ---

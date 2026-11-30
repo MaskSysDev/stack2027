@@ -11,6 +11,7 @@
     "check": "ultracite check && vp run -r check-types",
     "check-types": "vp run -r check-types",
     "dev": "vp run -r dev",
+    "dev:admin": "vp run --filter admin dev",
     "dev:web": "vp run --filter web dev",
     "fix": "ultracite fix",
     "format": "ultracite fix",

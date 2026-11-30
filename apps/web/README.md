@@ -1,6 +1,8 @@
 # `web` (`apps/web`)
 
-Aplicação web starter do `stack2027` construída com **TanStack Start**, **TanStack Router**, **React 19** e **Tailwind CSS v4**, consumindo o design system `@stack2027/ui` e os presets `@stack2027/config`.
+Aplicação pública **SiteSys** construída com **TanStack Start**, **TanStack Router**, **React 19** e **Tailwind CSS v4**, consumindo o design system `@stack2027/ui` e os presets `@stack2027/config`.
+
+> Nesta etapa há apenas layouts e componentes. Os conteúdos vêm de dados estáticos em `src/data/` — sem banco de dados, API ou autenticação.
 
 ---
 
@@ -16,9 +18,17 @@ apps/web/
     ├── routeTree.gen.ts      # Árvore de rotas gerada automaticamente
     ├── styles/
     │   └── globals.css       # Importa @stack2027/ui/globals.css
+    ├── config/
+    │   └── site.ts           # Config pública: siteName, metadados, locale e links
+    ├── data/
+    │   └── site.ts           # Conteúdo estático da home (props do SiteHome)
     └── routes/
-        ├── __root.tsx        # Documento HTML raiz + ThemeProvider
-        └── index.tsx         # Página inicial starter com ThemeToggle
+        ├── __root.tsx        # Documento HTML, ThemeProvider e WebShell
+        ├── index.tsx         # Home (SiteHome)
+        ├── about.tsx         # Página placeholder
+        ├── contact.tsx       # Página placeholder
+        ├── privacy.tsx       # Página placeholder
+        └── terms.tsx         # Página placeholder
 ```
 
 ---
@@ -53,4 +63,7 @@ A aplicação sobe por padrão em `http://localhost:3001`.
 ## Convenções e Evolução
 
 - **Primitivas compartilhadas** ficam em `packages/ui`; **componentes exclusivos do app web** devem ser criados em `src/components/` (usando o alias `@/*`).
+- `src/config/site.ts` é a fonte da verdade dos dados públicos do SiteSys. É incluída no bundle do cliente: nunca inserir secrets, tokens, dados privados ou informações de tenant.
+- A home usa o bloco compartilhado `SiteHome`; páginas sem conteúdo definitivo usam `PagePlaceholder`.
+- Dados estáticos ficam em `src/data/` e são passados por props —ao integrar uma API, basta trocar a origem dos dados.
 - **Variáveis de ambiente (Varlock):** o plugin do Varlock em [vite.config.ts](./vite.config.ts) será ativado junto com `.env.schema` quando este app passar a consumir configurações de servidor/API.
