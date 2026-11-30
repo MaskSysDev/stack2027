@@ -25,11 +25,11 @@ packages/ui/src/
     │   ├── brand/            # BrandLogo01 (wordmarks por tema + ícone compacto)
     │   ├── container.tsx     # Largura máxima das seções
     │   ├── icons.tsx         # Ícones de marca do stack
-    │   ├── header/           # WebHeader01, AdminHeader01
+    │   ├── header/           # WebHeader01, AppHeader01 e inc/AppBreadcrumb01
     │   ├── navbar/           # Navbar01 + inc/MainNav01, inc/MobileNav01
     │   ├── footer/           # WebFooter01
-    │   ├── sidebar/          # AdminSidebar01
-    │   └── shell/            # WebShell01 e AdminShell01 (slots)
+    │   ├── sidebar/          # AppSidebar01
+    │   └── shell/            # AppShell01 (sidebar opcional) e WebShell01 (slots)
     ├── forms/                # Wrappers integrados ao TanStack Form
     ├── data-table/           # Componentes de tabela com TanStack Table
     └── blocks/               # Hero01, SectionFeatures01 e demais blocos
@@ -42,8 +42,11 @@ packages/ui/src/
 - **`ui/button`** ([button.tsx](./src/components/ui/button.tsx)) — `Button` e `buttonVariants`.
 - **`providers/theme-provider`** ([theme-provider.tsx](./src/components/providers/theme-provider.tsx)) — `ThemeProvider`, `useTheme` e tipo `Theme` com `ScriptOnce` para evitar flash de tema em SSR.
 - **`controls/theme-toggle`** ([theme-toggle.tsx](./src/components/controls/theme-toggle.tsx)) — `ThemeToggle`, botão acessível com suporte a modo compacto (`size="icon"`) ou com rótulo (`showLabel`).
-- **`layouts/shell/app-shell-01`** — shell completo do app: sidebar colapsável com drawer mobile, header com breadcrumb e ações, e conteúdo principal; marca, navegação e usuário vêm por props.
+- **`layouts/shell/app-shell-01`** — shell de slots: com `sidebar` monta o `SidebarProvider` e a coluna ao lado; sem `sidebar` vira um shell público com `header`, conteúdo e `footer`. A rota escolhe o que montar em cada slot.
 - **`layouts/shell/web-shell-01`** — shell de slots (`header`, `footer`, `children`) da home pública; a rota escolhe o que montar.
+- **`layouts/sidebar/app-sidebar-01`** — sidebar do painel com grupos colapsáveis, marca e usuário; recebe `brand`/`navGroups`/`user` e exige `SidebarProvider`.
+- **`layouts/header/app-header-01`** — header do painel com gatilho da sidebar, marca compacta, breadcrumb (`AppBreadcrumb01`) e ações.
+- **`layouts/header/inc/app-breadcrumb-01`** — trilha de navegação derivada do pathname e dos grupos da sidebar.
 - **`layouts/brand/brand-logo-01`** — marca clicável com wordmarks para tema claro/escuro e ícone compacto; recebe `lightSrc`/`darkSrc`/`iconSrc` por props.
 - **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks` e, opcionalmente, `brand`; monta `Navbar01`, `MainNav01`, `MobileNav01` e `ThemeToggle`.
 - **`layouts/footer/web-footer-01`** — rodapé com ano, links internos e links externos.
@@ -53,6 +56,36 @@ packages/ui/src/
 - **`blocks/page-placeholder`** — página simples para seções ainda sem conteúdo.
 - **`blocks/admin-stat-card`** e **`blocks/user-table`** — cards de métricas e tabela de usuários com estado vazio e placeholders.
 - **`blocks/activity-feed`** e **`blocks/stat-list`** — feed de atividades e lista de indicadores secundários, ambos com estado vazio e placeholder para dados ausentes.
+
+---
+
+## Modos do `AppShell01`
+
+O shell só posiciona os slots; a rota decide quais componentes `-01`, `-02`… entram em cada posição.
+
+Com sidebar (painel):
+
+```tsx
+<AppShell01
+  header={<AppHeader01 brand={brand} navGroups={navGroups} actions={<ThemeToggle />} />}
+  sidebar={<AppSidebar01 brand={brand} navGroups={navGroups} user={user} />}
+>
+  <Outlet />
+</AppShell01>
+```
+
+Sem sidebar (rotas públicas do mesmo app):
+
+```tsx
+<AppShell01
+  footer={<WebFooter01 {...footer01Data} />}
+  header={<WebHeader01 {...header01Data} />}
+>
+  <Outlet />
+</AppShell01>
+```
+
+`AppHeader01` usa `SidebarTrigger` e, por isso, precisa do `SidebarProvider` criado pelo `AppShell01` com sidebar. Fora desse contexto, use `WebHeader01` ou `AppHeader01` com `showSidebarTrigger={false}`.
 
 ---
 
