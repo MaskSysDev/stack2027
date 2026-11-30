@@ -60,6 +60,29 @@
       },
       "style": {
         "noParameterAssign": "error",
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "next": "Use TanStack Start (ver AGENTS.md).",
+              "react-router-dom": "Use @tanstack/react-router.",
+              "swr": "Use @tanstack/react-query.",
+              "react-hook-form": "Use @tanstack/react-form.",
+              "formik": "Use @tanstack/react-form.",
+              "@apollo/client": "Use @tanstack/react-query."
+            },
+            "patterns": [
+              {
+                "group": ["next/**"],
+                "message": "Use TanStack Start (ver AGENTS.md)."
+              },
+              {
+                "group": ["swr/**"],
+                "message": "Use @tanstack/react-query."
+              }
+            ]
+          }
+        },
         "useAsConstAssertion": "error",
         "useDefaultParameterLast": "error",
         "useEnumInitializers": "error",
