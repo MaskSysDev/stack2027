@@ -23,6 +23,17 @@
 - `globals.css`: manter `@theme inline` com os nomes repetidos (`--font-sans: var(--font-sans)` etc.) — é o mapeamento das utilidades, não duplicação. `.dark` contém só cores + `color-scheme`.
 - Neste projeto, `<img>` com `width`/`height` explícitos é correto (regra `useImageSize`); não usar `<Image>` do Next.js.
 
+## Skills (`.agents/skills/`)
+
+- **Precedência:** este `AGENTS.md`, o código existente e `packages/ui` vencem qualquer skill. Skill é referência, não autoridade: se ela pedir algo que contraria uma regra daqui (ex.: trocar o Dialog de `@stack2027/ui` por `<dialog>` nativo, usar API de Next.js), siga o `AGENTS.md` e diga o que descartou.
+- **Custo:** a lista de skills (id + descrição) entra em todo step e o corpo carregado fica na sessão até a compactação. Não invoque skill para copy, rename, ajuste de classe trivial, docs, backend ou infra.
+- **`modern-web-guidance`:** não é anunciada (`opencode/autoinvoke: false`); carregue por `@modern-web-guidance` só para plataforma web que o design system não cobre (form nativo, a11y, CSS/JS de browser). É um CLI (`npx modern-web-guidance@latest search/retrieve`) e exige rede. Nunca substitua primitivas de `packages/ui`.
+- **`shadcn`:** instalação só com `-c packages/ui`, um componente por vez; nunca `shadcn add` da URL do tema.
+- **`vercel-react-best-practices`:** não é anunciada; quando carregada, ignore regras `next/*`, RSC e `next/image` (o app é TanStack Start). `vercel-composition-patterns` é genérica e pode ser usada.
+- **`better-auth-*` / `email-and-password-*`:** dormentes até a fase de auth existir.
+- **Browser support:** Baseline amplamente disponível; fallback só quando o guia exigir e sem dependência extra.
+- O frontmatter das skills é vendorizado: `npx <pkg> install`/update pode sobrescrever o `opencode/autoinvoke: false` — reaplique depois de atualizar (`skills-lock.json`).
+
 ## Comandos e validação
 
 - **Canônico:** `pnpm check` (Ultracite + `check-types` em todo o workspace).
