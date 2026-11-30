@@ -1,4 +1,3 @@
-import { WebShell } from "@stack2027/ui/components/layouts/web-shell";
 import { ThemeProvider } from "@stack2027/ui/components/providers/theme-provider";
 import {
   createRootRoute,
@@ -26,18 +25,7 @@ function RootComponent() {
   return (
     <RootDocument>
       <ThemeProvider>
-        <WebShell
-          footerProps={{
-            links: siteConfig.footerLinks,
-            siteName: siteConfig.siteName,
-          }}
-          navbarProps={{
-            navLinks: siteConfig.navLinks,
-            siteName: siteConfig.siteName,
-          }}
-        >
-          <Outlet />
-        </WebShell>
+        <Outlet />
       </ThemeProvider>
     </RootDocument>
   );

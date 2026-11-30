@@ -8,39 +8,39 @@ import {
 } from "lucide-react";
 import { type ReactNode, useCallback } from "react";
 
-/** Representa um item de menu na sidebar do admin. */
-export interface AdminNavItem {
+/** Item de menu da sidebar do admin. */
+export interface AdminSidebarNavItem {
   href: string;
   icon?: ReactNode;
   label: string;
 }
 
-/** Dados do usuário exibido no rodapé da sidebar. */
+/** Usuário exibido no rodapé da sidebar. */
 export interface AdminSidebarUser {
   avatarUrl?: string;
   email?: string;
   name?: string;
 }
 
-export interface AdminSidebarProps {
+export interface AdminSidebar01Props {
   /** Nome do aplicativo exibido no topo. */
   appName?: string;
   /** Controla se a sidebar está colapsada. */
   collapsed?: boolean;
   /** Rótulo acessível do botão de colapso/fechamento. */
   collapseLabel?: string;
-  /** Itens de menu da sidebar. */
-  navItems?: readonly AdminNavItem[];
-  /** Callback ao clicar no botão de colapso. */
+  /** Itens de menu exibidos. */
+  navItems?: readonly AdminSidebarNavItem[];
+  /** Callback do botão de colapso/fechamento. */
   onCollapse?: () => void;
-  /** Callback ao navegar por um item (usado para fechar o drawer mobile). */
+  /** Callback ao navegar (fecha o drawer mobile). */
   onNavigate?: () => void;
-  /** Dados do usuário exibido no rodapé da sidebar. */
+  /** Dados do usuário do rodapé. */
   user?: AdminSidebarUser;
 }
 
-/** Itens de menu padrão quando nenhum for fornecido. */
-const DEFAULT_NAV_ITEMS: AdminNavItem[] = [
+/** Itens padrão do painel. Substituídos por `navItems` quando fornecidos. */
+const DEFAULT_NAV_ITEMS: readonly AdminSidebarNavItem[] = [
   {
     href: "/dashboard",
     icon: <LayoutDashboard className="size-4" />,
@@ -49,8 +49,8 @@ const DEFAULT_NAV_ITEMS: AdminNavItem[] = [
   { href: "/users", icon: <Users className="size-4" />, label: "Usuários" },
 ];
 
-/** Sidebar colapsável do painel administrativo (AdminSys). */
-export function AdminSidebar({
+/** Sidebar colapsável do painel administrativo. */
+export function AdminSidebar01({
   appName = "AdminSys",
   collapseLabel,
   collapsed = false,
@@ -58,7 +58,7 @@ export function AdminSidebar({
   onCollapse,
   onNavigate,
   user,
-}: AdminSidebarProps) {
+}: AdminSidebar01Props) {
   const handleCollapse = useCallback(() => {
     onCollapse?.();
   }, [onCollapse]);
@@ -70,7 +70,6 @@ export function AdminSidebar({
         collapsed ? "w-16" : "w-64"
       )}
     >
-      {/* Cabeçalho da sidebar com nome do app */}
       <div
         className={cn(
           "flex h-16 items-center border-border/60 border-b px-4",
@@ -83,7 +82,6 @@ export function AdminSidebar({
           </span>
         )}
 
-        {/* Botão de colapso */}
         <button
           aria-label={
             collapseLabel ??
@@ -101,12 +99,11 @@ export function AdminSidebar({
         </button>
       </div>
 
-      {/* Itens de navegação */}
       <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-2">
         {navItems.map((item) => (
           <Link
             activeProps={{
-              className: "bg-primary/10 text-primary font-medium",
+              className: "bg-primary/10 font-medium text-primary",
             }}
             className={cn(
               "flex items-center gap-3 rounded-md px-3 py-2 text-muted-foreground text-sm",
@@ -124,7 +121,6 @@ export function AdminSidebar({
         ))}
       </nav>
 
-      {/* Usuário no rodapé */}
       {user ? (
         <div
           className={cn(
@@ -132,7 +128,6 @@ export function AdminSidebar({
             collapsed && "justify-center"
           )}
         >
-          {/* Avatar */}
           <div
             className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted font-medium text-foreground text-xs uppercase"
             title={user.name ?? "Usuário"}

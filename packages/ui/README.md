@@ -19,10 +19,17 @@ packages/ui/src/
     ├── ui/                   # Primitivas puras instaladas via shadcn CLI (Base UI)
     ├── providers/            # Contextos globais de UI (ThemeProvider)
     ├── controls/             # Controles reutilizáveis independentes de layout (ThemeToggle)
-    ├── layouts/              # Estruturas de página (navbars, sidebars, footers, shells)
+    ├── layouts/
+    │   ├── container.tsx     # Largura máxima das seções
+    │   ├── icons.tsx         # Ícones de marca do stack
+    │   ├── header/           # WebHeader01, AdminHeader01
+    │   ├── navbar/           # Navbar01 + inc/MainNav01, inc/MobileNav01
+    │   ├── footer/           # WebFooter01
+    │   ├── sidebar/          # AdminSidebar01
+    │   └── shell/            # WebShell01 e AdminShell01 (slots)
     ├── forms/                # Wrappers integrados ao TanStack Form
     ├── data-table/           # Componentes de tabela com TanStack Table
-    └── blocks/               # Blocos compostos compartilhados entre apps
+    └── blocks/               # Hero01, SectionFeatures01 e demais blocos
 ```
 
 ---
@@ -32,9 +39,12 @@ packages/ui/src/
 - **`ui/button`** ([button.tsx](./src/components/ui/button.tsx)) — `Button` e `buttonVariants`.
 - **`providers/theme-provider`** ([theme-provider.tsx](./src/components/providers/theme-provider.tsx)) — `ThemeProvider`, `useTheme` e tipo `Theme` com `ScriptOnce` para evitar flash de tema em SSR.
 - **`controls/theme-toggle`** ([theme-toggle.tsx](./src/components/controls/theme-toggle.tsx)) — `ThemeToggle`, botão acessível com suporte a modo compacto (`size="icon"`) ou com rótulo (`showLabel`).
-- **`layouts/web-shell`**, **`layouts/site-navbar`**, **`layouts/site-footer`** — shell do site público com header responsivo (menu mobile com `Esc`/troca de rota) e rodapé simples.
-- **`layouts/admin-shell`**, **`layouts/admin-header`**, **`layouts/admin-sidebar`** — shell do painel: sidebar colapsável no desktop e drawer no mobile.
-- **`blocks/site-home`** — home compartilhada por `web` e `admin`, com placeholders para dados ausentes.
+- **`layouts/shell/web-shell-01`** e **`layouts/shell/admin-shell-01`** — shells de slots (`header`, `sidebar`, `footer`, `children`); a rota escolhe o que montar.
+- **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks` e monta logo, `Navbar01`, `MainNav01`, `MobileNav01` e `ThemeToggle`.
+- **`layouts/footer/web-footer-01`** — rodapé com ano, links internos e links externos.
+- **`layouts/header/admin-header-01`** e **`layouts/sidebar/admin-sidebar-01`** — barra de topo e sidebar colapsável do painel (ícones, usuário e callbacks por props).
+- **`layouts/container`** e **`layouts/icons`** — largura compartilhada e SVGs de marca das tecnologias do projeto.
+- **`blocks/hero-01`** e **`blocks/section-features-01`** — blocos da home, com placeholders e ícones de marca.
 - **`blocks/page-placeholder`** — página simples para seções ainda sem conteúdo.
 - **`blocks/admin-stat-card`** e **`blocks/user-table`** — cards de métricas e tabela de usuários com estado vazio e placeholders.
 

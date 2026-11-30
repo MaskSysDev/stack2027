@@ -2,7 +2,7 @@
 
 Aplicação administrativa **AdminSys** construída com **TanStack Start**, **TanStack Router**, **React 19** e **Tailwind CSS v4**, consumindo o design system `@stack2027/ui`.
 
-> Nesta etapa há apenas layouts e componentes. Dashboard, usuários e sessão usam dados estáticos em `src/data/` — sem banco de dados, API, auth ou RBAC.
+> Nesta etapa há apenas layouts e componentes. Home, dashboard, usuários e sessão usam dados estáticos em `src/config/site.ts` e `src/data/` — sem banco de dados, API, auth ou RBAC.
 
 ---
 
@@ -18,17 +18,16 @@ apps/admin/
     ├── styles/
     │   └── globals.css       # Importa @stack2027/ui/globals.css
     ├── config/
-    │   └── site.ts           # Config pública: appName, metadados, locale e links
+    │   └── site.ts           # Config pública + props de home, header e sidebar
     ├── data/
     │   ├── dashboard.ts      # Indicadores estáticos do dashboard
     │   ├── session.ts        # Usuário fictício da sidebar
-    │   ├── site.ts           # Mesma home estática do SiteSys
     │   └── users.ts          # Usuários fictícios da tabela
     └── routes/
         ├── __root.tsx        # Documento HTML e ThemeProvider
-        ├── index.tsx         # Home pública (SiteHome + WebShell)
+        ├── index.tsx         # Home pública (WebShell01 + Hero01 + SectionFeatures01)
         └── _admin/
-            ├── route.tsx     # Layout pathless com AdminShell
+            ├── route.tsx     # Layout pathless: AdminShell01 com slots e estado do menu
             ├── dashboard.tsx # Indicadores (AdminStatCard)
             └── users.tsx     # Gestão de usuários (UserTable)
 ```
@@ -37,11 +36,11 @@ apps/admin/
 
 ## Rotas
 
-- `/` — home idêntica à do SiteSys, com links para o painel.
+- `/` — home com os mesmos blocos do SiteSys (`Hero01` + `SectionFeatures01`) e entrada para o painel.
 - `/dashboard` — cards de indicadores com placeholders para valores ausentes.
-- `/users` — tabela de usuários com estados vazio e campos ausentes preenchidos por `—`.
+- `/users` — tabela de usuários com estado vazio e campos ausentes preenchidos por `—`.
 
-As rotas do painel usam o layout pathless `_admin` (`AdminShell`): sidebar colapsável no desktop e drawer no mobile, com fechamento por `Esc`, overlay ou navegação.
+As rotas do painel usam o layout pathless `_admin` com `AdminShell01`: a rota monta os slots `header`/`sidebar` e controla colapso no desktop e drawer no mobile (fechamento por `Esc`, overlay ou navegação).
 
 ---
 

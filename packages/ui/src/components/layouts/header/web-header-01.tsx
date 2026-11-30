@@ -1,0 +1,48 @@
+import { ThemeToggle } from "@stack2027/ui/components/controls/theme-toggle";
+import { MainNav01 } from "@stack2027/ui/components/layouts/navbar/inc/main-nav-01";
+import { MobileNav01 } from "@stack2027/ui/components/layouts/navbar/inc/mobile-nav-01";
+import type { NavbarLink } from "@stack2027/ui/components/layouts/navbar/navbar-01";
+import { Navbar01 } from "@stack2027/ui/components/layouts/navbar/navbar-01";
+import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
+export interface WebHeader01Props {
+  /** Ações extras à direita (ex.: login). */
+  actions?: ReactNode;
+  /** Links exibidos na navegação desktop e mobile. */
+  navLinks?: readonly NavbarLink[];
+  /** Nome exibido como marca. */
+  siteName?: string;
+}
+
+/** Header sticky do site público, composto a partir de slots de navegação. */
+export function WebHeader01({
+  actions,
+  navLinks = [],
+  siteName = "SiteSys",
+}: WebHeader01Props) {
+  const displayName = siteName.trim() || "SiteSys";
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-border/80 border-b bg-background/95 backdrop-blur-sm transition-colors duration-200 supports-backdrop-filter:bg-background/60">
+      <Navbar01
+        actionsCenter={<MainNav01 links={navLinks} />}
+        actionsLeft={
+          <Link
+            className="font-bold text-foreground text-xl tracking-tight hover:opacity-80"
+            to="/"
+          >
+            {displayName}
+          </Link>
+        }
+        actionsRight={
+          <div className="flex items-center gap-2">
+            {actions}
+            <ThemeToggle ariaLabel="Alternar tema" />
+            {navLinks.length > 0 ? <MobileNav01 links={navLinks} /> : null}
+          </div>
+        }
+      />
+    </header>
+  );
+}

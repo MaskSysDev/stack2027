@@ -2,7 +2,7 @@
 
 Aplicação pública **SiteSys** construída com **TanStack Start**, **TanStack Router**, **React 19** e **Tailwind CSS v4**, consumindo o design system `@stack2027/ui` e os presets `@stack2027/config`.
 
-> Nesta etapa há apenas layouts e componentes. Os conteúdos vêm de dados estáticos em `src/data/` — sem banco de dados, API ou autenticação.
+> Nesta etapa há apenas layouts e componentes. Os conteúdos vêm de dados estáticos em `src/config/site.ts` — sem banco de dados, API ou autenticação.
 
 ---
 
@@ -19,17 +19,41 @@ apps/web/
     ├── styles/
     │   └── globals.css       # Importa @stack2027/ui/globals.css
     ├── config/
-    │   └── site.ts           # Config pública: siteName, metadados, locale e links
-    ├── data/
-    │   └── site.ts           # Conteúdo estático da home (props do SiteHome)
+    │   └── site.ts           # Config pública + props de header, footer, hero e features
     └── routes/
-        ├── __root.tsx        # Documento HTML, ThemeProvider e WebShell
-        ├── index.tsx         # Home (SiteHome)
-        ├── about.tsx         # Página placeholder
-        ├── contact.tsx       # Página placeholder
-        ├── privacy.tsx       # Página placeholder
-        └── terms.tsx         # Página placeholder
+        ├── __root.tsx        # Documento HTML e ThemeProvider (sem shell)
+        ├── _home.tsx         # Layout pathless: WebShell01 + WebHeader01/WebFooter01
+        └── _home/
+            ├── index.tsx     # Home composta por Hero01 + SectionFeatures01
+            ├── about.tsx     # Página placeholder
+            ├── contact.tsx   # Página placeholder
+            ├── privacy.tsx   # Página placeholder
+            └── terms.tsx     # Página placeholder
 ```
+
+---
+
+## Composição da home
+
+A rota `_home.tsx` monta o shell por **slots**, seguindo o padrão do projeto de referência:
+
+```tsx
+<WebShell01
+  header={<WebHeader01 {...header01Data} />}
+  footer={<WebFooter01 {...footer01Data} />}
+>
+  <Outlet />
+</WebShell01>
+```
+
+A home (`_home/index.tsx`) só compõe blocos — cada um recebe suas próprias props:
+
+```tsx
+<Hero01 {...hero01Data} />
+<SectionFeatures01 {...sectionFeatures01Data} />
+```
+
+Todos os dados ficam em `src/config/site.ts`, incluindo os ícones de marca das tecnologias exibidas nas features.
 
 ---
 
@@ -64,6 +88,5 @@ A aplicação sobe por padrão em `http://localhost:3001`.
 
 - **Primitivas compartilhadas** ficam em `packages/ui`; **componentes exclusivos do app web** devem ser criados em `src/components/` (usando o alias `@/*`).
 - `src/config/site.ts` é a fonte da verdade dos dados públicos do SiteSys. É incluída no bundle do cliente: nunca inserir secrets, tokens, dados privados ou informações de tenant.
-- A home usa o bloco compartilhado `SiteHome`; páginas sem conteúdo definitivo usam `PagePlaceholder`.
-- Dados estáticos ficam em `src/data/` e são passados por props —ao integrar uma API, basta trocar a origem dos dados.
+- Adicionar uma seção à home = criar um bloco em `packages/ui` e compor na rota (ou trocar as props em `src/config/site.ts`). Páginas sem conteúdo definitivo usam `PagePlaceholder`.
 - **Variáveis de ambiente (Varlock):** o plugin do Varlock em [vite.config.ts](./vite.config.ts) será ativado junto com `.env.schema` quando este app passar a consumir configurações de servidor/API.

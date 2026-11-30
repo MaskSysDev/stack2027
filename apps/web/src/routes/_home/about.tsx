@@ -1,15 +1,15 @@
 import { PagePlaceholder } from "@stack2027/ui/components/blocks/page-placeholder";
 import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute("/contact")({
-  component: ContactPage,
+export const Route = createFileRoute("/_home/about")({
+  component: AboutPage,
 });
 
-function ContactPage() {
+function AboutPage() {
   return (
     <PagePlaceholder
-      description="Os canais de contato serão adicionados aqui."
-      title="Contato"
+      description="Aqui ficará a apresentação do SiteSys."
+      title="Sobre"
     />
   );
 }
