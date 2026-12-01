@@ -6,11 +6,18 @@ import type { HeaderAuthActions01Props } from "@stack2027/ui/components/layouts/
 import type { WebHeader01Props } from "@stack2027/ui/components/layouts/header/web-header-01";
 import { Icons } from "@stack2027/ui/components/layouts/icons";
 import type { AppSidebar01Props } from "@stack2027/ui/components/layouts/sidebar/app-sidebar-01";
-import { LayoutDashboard, Users } from "lucide-react";
+import { House, LayoutDashboard, PanelsTopLeft, Users } from "lucide-react";
+import type { ComponentType, SVGProps } from "react";
 
 interface SiteLink {
   href: string;
   label: string;
+}
+
+interface SiteNavLink extends SiteLink {
+  description?: string;
+  icon?: ComponentType<SVGProps<SVGSVGElement>>;
+  items?: readonly SiteNavLink[];
 }
 
 interface SiteMetadata {
@@ -29,7 +36,7 @@ interface SiteConfig {
   homeSiteName: string;
   locale: string;
   metadata: SiteMetadata;
-  navLinks: readonly SiteLink[];
+  navLinks: readonly SiteNavLink[];
 }
 
 /** Metadados públicos do painel — `noindex` evita indexação administrativa. */
@@ -58,9 +65,26 @@ export const siteConfig = {
   locale: metadata.locale,
   metadata,
   navLinks: [
-    { href: "/", label: "Início" },
-    { href: "/dashboard", label: "Dashboard" },
-    { href: "/users", label: "Usuários" },
+    { href: "/", icon: House, label: "Início" },
+    {
+      href: "#",
+      icon: PanelsTopLeft,
+      label: "Painel",
+      items: [
+        {
+          description: "Visão geral e métricas",
+          href: "/dashboard",
+          icon: LayoutDashboard,
+          label: "Dashboard",
+        },
+        {
+          description: "Gerenciar contas e permissões",
+          href: "/users",
+          icon: Users,
+          label: "Usuários",
+        },
+      ],
+    },
   ],
 } as const satisfies SiteConfig;
 
