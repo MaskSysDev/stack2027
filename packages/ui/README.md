@@ -25,6 +25,7 @@ packages/ui/src/
     │   ├── brand/            # BrandLogo01 (wordmarks por tema + ícone compacto)
     │   ├── container.tsx     # Largura máxima das seções
     │   ├── icons.tsx         # Ícones de marca do stack
+    │   ├── three-slot-layout-01.tsx # Barra de três slots (left/center/right)
     │   ├── header/           # WebHeader01, AppHeader01 e inc/AppBreadcrumb01
     │   ├── navbar/           # Navbar01 + inc/MainNav01, inc/MobileNav01
     │   ├── footer/           # WebFooter01
@@ -48,7 +49,9 @@ packages/ui/src/
 - **`layouts/header/app-header-01`** — header do painel com gatilho da sidebar, marca compacta, breadcrumb (`AppBreadcrumb01`) e ações.
 - **`layouts/header/inc/app-breadcrumb-01`** — trilha de navegação derivada do pathname e dos grupos da sidebar.
 - **`layouts/brand/brand-logo-01`** — marca clicável com wordmarks para tema claro/escuro e ícone compacto; recebe `lightSrc`/`darkSrc`/`iconSrc` por props.
-- **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks` e, opcionalmente, `brand`; monta `Navbar01`, `MainNav01`, `MobileNav01` e `ThemeToggle`.
+- **`layouts/navbar/navbar-01`** — container de slots `left`/`center`/`right` sobre o `ThreeSlotLayout01`; as laterais ficam ancoradas e o centro ocupa o espaço restante.
+- **`layouts/three-slot-layout-01`** — barra de três slots sem padding nem largura máxima: laterais com largura de conteúdo e centro flexível. Pode ser usada dentro de `CardHeader` e de outras barras.
+- **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks`, opcionalmente `brand`, `actions`, `navPosition` (default `start`) e `className`; monta `Navbar01` e `MainNav01`.
 - **`layouts/footer/web-footer-01`** — rodapé com ano, links internos e links externos.
 - **`layouts/header/header-auth-actions-01`** — links de entrar/cadastrar no header público, com rótulos e rotas por props.
 - **`layouts/container`**, **`layouts/icons`** e **`layouts/skip-link`** — largura compartilhada, SVGs de marca e link para pular ao conteúdo principal.
@@ -86,6 +89,34 @@ Sem sidebar (rotas públicas do mesmo app):
 ```
 
 `AppHeader01` usa `SidebarTrigger` e, por isso, precisa do `SidebarProvider` criado pelo `AppShell01` com sidebar. Fora desse contexto, use `WebHeader01` ou `AppHeader01` com `showSidebarTrigger={false}`.
+
+---
+
+## Layout de três slots
+
+`ThreeSlotLayout01` posiciona `left`/`center`/`right` de forma independente: as laterais ficam ancoradas e o centro recebe todo o espaço restante. Os três wrappers existem sempre, então um slot vazio não desloca os outros.
+
+No `Navbar01`, o centro costuma receber `MainNav01`. O `navPosition` do `MainNav01` decide a direção dos links dentro do slot (`start`, `center` ou `end`), sem alterar a posição do slot em si.
+
+```tsx
+<Navbar01
+  left={<BrandLogo01 brand={brand} />}
+  center={<MainNav01 links={navLinks} navPosition="end" />}
+  right={<ThemeToggle />}
+/>
+```
+
+O mesmo layout pode ser usado em headers de card sem o `Container` da navbar:
+
+```tsx
+<CardHeader>
+  <ThreeSlotLayout01
+    left={<CardTitle>Usuários</CardTitle>}
+    center={<Badge variant="secondary">12 ativos</Badge>}
+    right={<Button size="sm">Novo</Button>}
+  />
+</CardHeader>
+```
 
 ---
 
