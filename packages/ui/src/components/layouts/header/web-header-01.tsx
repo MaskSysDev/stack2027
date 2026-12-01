@@ -1,8 +1,10 @@
 import type { BrandLogo01Props } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import { BrandLogo01 } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
+import type { MainNav01Props } from "@stack2027/ui/components/layouts/navbar/inc/main-nav-01";
 import { MainNav01 } from "@stack2027/ui/components/layouts/navbar/inc/main-nav-01";
 import type { NavbarLink } from "@stack2027/ui/components/layouts/navbar/navbar-01";
 import { Navbar01 } from "@stack2027/ui/components/layouts/navbar/navbar-01";
+import { cn } from "@stack2027/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
@@ -11,8 +13,12 @@ export interface WebHeader01Props {
   actions?: ReactNode;
   /** Marca exibida à esquerda; substitui o texto quando informada. */
   brand?: BrandLogo01Props["brand"];
+  /** Classes extras aplicadas ao `<header>`. */
+  className?: string;
   /** Links exibidos na navegação desktop e mobile. */
   navLinks?: readonly NavbarLink[];
+  /** Direção dos links dentro do slot central. */
+  navPosition?: MainNav01Props["navPosition"];
   /** Nome exibido como marca. */
   siteName?: string;
 }
@@ -21,22 +27,35 @@ export interface WebHeader01Props {
 export function WebHeader01({
   actions,
   brand,
+  className,
   navLinks = [],
+  navPosition = "start",
   siteName,
 }: WebHeader01Props) {
   const displayName = siteName?.trim();
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 w-full items-center border-border/80 border-b bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/50">
+    <header
+      className={cn(
+        "sticky top-0 z-50 flex h-16 w-full items-center border-border/80 border-b bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/50",
+        className
+      )}
+    >
       <Navbar01
-        actionsCenter={<MainNav01 links={navLinks} navPosition="end" />}
-        actionsLeft={
+        center={
+          <MainNav01
+            className="hidden md:flex"
+            links={navLinks}
+            navPosition={navPosition}
+          />
+        }
+        left={
           brand ? (
             <BrandLogo01 brand={brand} />
           ) : (
             displayName && (
               <Link
-                className="sr-only font-semibold text-3xl text-foreground tracking-tight hover:opacity-80"
+                className="font-semibold text-foreground text-xl tracking-tight hover:opacity-80"
                 to="/"
               >
                 {displayName}
@@ -44,7 +63,7 @@ export function WebHeader01({
             )
           )
         }
-        actionsRight={actions}
+        right={actions}
       />
     </header>
   );

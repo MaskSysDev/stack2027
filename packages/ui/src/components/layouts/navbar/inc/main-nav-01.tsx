@@ -7,6 +7,7 @@ export interface MainNav01Props {
   className?: string;
   /** Links exibidos na navegação desktop. */
   links?: readonly NavbarLink[];
+  /** Direção dos links dentro da largura total do slot. */
   navPosition?: "start" | "left" | "center" | "right" | "end";
 }
 
@@ -24,7 +25,7 @@ export function MainNav01({
     <nav
       aria-label="Navegação principal"
       className={cn(
-        "w-full items-center justify-start",
+        "flex w-full items-center",
         {
           "justify-start": navPosition === "start" || navPosition === "left",
           "justify-center": navPosition === "center",
@@ -33,20 +34,18 @@ export function MainNav01({
         className
       )}
     >
-      <div className="relative flex max-w-max flex-1 items-center justify-center">
-        <ul className="group flex flex-1 list-none items-center justify-center gap-0">
-          {links.map((link) => (
-            <Link
-              activeProps={{ className: "font-medium text-foreground" }}
-              className="flex items-center gap-2 in-data-[slot=navigation-menu-content]:rounded-md rounded-lg p-2 text-sm outline-none transition-all hover:bg-muted focus:bg-muted focus-visible:outline-1 focus-visible:ring-3 focus-visible:ring-ring/50 data-active:bg-muted/50 data-active:focus:bg-muted data-active:hover:bg-muted [&_svg:not([class*='size-'])]:size-4"
-              key={link.href}
-              to={link.href}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </ul>
-      </div>
+      <ul className="flex list-none items-center gap-0">
+        {links.map((link) => (
+          <Link
+            activeProps={{ className: "font-medium text-foreground" }}
+            className="flex items-center gap-2 in-data-[slot=navigation-menu-content]:rounded-md rounded-lg p-2 text-sm outline-none transition-all hover:bg-muted focus:bg-muted focus-visible:outline-1 focus-visible:ring-3 focus-visible:ring-ring/50 data-active:bg-muted/50 data-active:focus:bg-muted data-active:hover:bg-muted [&_svg:not([class*='size-'])]:size-4"
+            key={link.href}
+            to={link.href}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </ul>
     </nav>
   );
 }

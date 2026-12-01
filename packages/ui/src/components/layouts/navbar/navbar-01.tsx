@@ -1,5 +1,7 @@
 import { Container } from "@stack2027/ui/components/layouts/container";
-import type { ReactNode } from "react";
+import type { ThreeSlotLayout01Props } from "@stack2027/ui/components/layouts/three-slot-layout-01";
+import { ThreeSlotLayout01 } from "@stack2027/ui/components/layouts/three-slot-layout-01";
+import { cn } from "@stack2027/ui/lib/utils";
 
 /** Link de navegação usado pelos componentes de navbar. */
 export interface NavbarLink {
@@ -7,35 +9,17 @@ export interface NavbarLink {
   label: string;
 }
 
-export interface Navbar01Props {
-  /** Conteúdo central, normalmente a navegação desktop. */
-  actionsCenter?: ReactNode;
-  /** Conteúdo à esquerda, normalmente a marca/logo. */
-  actionsLeft?: ReactNode;
-  /** Conteúdo à direita, normalmente ações e menu mobile. */
-  actionsRight?: ReactNode;
+export interface Navbar01Props
+  extends Omit<ThreeSlotLayout01Props, "className"> {
+  /** Classes extras aplicadas ao container. */
+  className?: string;
 }
 
 /** Navbar de slots: a rota decide o que vai em cada posição. */
-export function Navbar01({
-  actionsCenter,
-  actionsLeft,
-  actionsRight,
-}: Navbar01Props) {
+export function Navbar01({ className, ...slots }: Navbar01Props) {
   return (
-    <Container
-      className="flex w-full items-center justify-start gap-2"
-      size={"2xl"}
-    >
-      <div className="flex w-full items-center justify-between gap-2">
-        {actionsLeft}
-        {actionsCenter}
-      </div>
-      {actionsRight ? (
-        <div className="flex w-auto items-center justify-end gap-2">
-          {actionsRight}
-        </div>
-      ) : null}
+    <Container className={cn("w-full", className)} size="2xl">
+      <ThreeSlotLayout01 {...slots} />
     </Container>
   );
 }
