@@ -37,6 +37,7 @@ import {
   SidebarRail,
   useSidebar,
 } from "@stack2027/ui/components/ui/sidebar";
+import { isHrefActive } from "@stack2027/ui/lib/is-href-active";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronRight, ChevronsUpDown, LogOut, User, X } from "lucide-react";
 import { motion } from "motion/react";
@@ -95,9 +96,6 @@ const ActivePill = () => {
     />
   );
 };
-
-const isHrefActive = (pathname: string, href: string) =>
-  href !== "#" && (pathname === href || pathname.startsWith(`${href}/`));
 
 const NavMenuItem = ({
   item,

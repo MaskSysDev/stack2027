@@ -2,10 +2,18 @@ import { Container } from "@stack2027/ui/components/layouts/container";
 import type { ThreeSlotLayout01Props } from "@stack2027/ui/components/layouts/three-slot-layout-01";
 import { ThreeSlotLayout01 } from "@stack2027/ui/components/layouts/three-slot-layout-01";
 import { cn } from "@stack2027/ui/lib/utils";
+import type { ComponentType, SVGProps } from "react";
 
 /** Link de navegação usado pelos componentes de navbar. */
 export interface NavbarLink {
+  /** Texto de apoio exibido no submenu rico. */
+  description?: string;
+  /** Rota do link; use `#` quando o item apenas agrupa `items`. */
   href: string;
+  /** Ícone exibido no submenu rico e no menu mobile. */
+  icon?: ComponentType<SVGProps<SVGSVGElement>>;
+  /** Subitens exibidos em menu suspenso no desktop e agrupados no mobile. */
+  items?: readonly NavbarLink[];
   label: string;
 }
 
