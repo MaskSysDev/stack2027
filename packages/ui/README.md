@@ -45,11 +45,11 @@ packages/ui/src/
 - **`controls/theme-toggle`** ([theme-toggle.tsx](./src/components/controls/theme-toggle.tsx)) — `ThemeToggle`, botão acessível com suporte a modo compacto (`size="icon"`) ou com rótulo (`showLabel`).
 - **`layouts/shell/app-shell-01`** — shell de slots: com `sidebar` monta o `SidebarProvider` e a coluna ao lado; sem `sidebar` vira um shell público com `header`, conteúdo e `footer`. A rota escolhe o que montar em cada slot.
 - **`layouts/shell/web-shell-01`** — shell de slots (`header`, `footer`, `children`) da home pública; a rota escolhe o que montar.
-- **`layouts/sidebar/app-sidebar-01`** — sidebar do painel com grupos colapsáveis, marca e usuário; recebe `brand`/`navGroups`/`user` e exige `SidebarProvider`.
+- **`layouts/sidebar/app-sidebar-01`** — sidebar do painel com grupos colapsáveis, marca e usuário; recebe `brand`/`navGroups`/`user` e exige `SidebarProvider`. Cada `AppSidebar01NavItem` aceita `icon` tanto no link quanto no sublink.
 - **`layouts/header/app-header-01`** — header do painel com gatilho da sidebar, marca compacta, breadcrumb (`AppBreadcrumb01`) e ações.
 - **`layouts/header/inc/app-breadcrumb-01`** — trilha de navegação derivada do pathname e dos grupos da sidebar.
 - **`layouts/brand/brand-logo-01`** — marca clicável com wordmarks para tema claro/escuro e ícone compacto; recebe `lightSrc`/`darkSrc`/`iconSrc` por props.
-- **`layouts/navbar/navbar-01`** — container de slots `left`/`center`/`right` sobre o `ThreeSlotLayout01`; as laterais ficam ancoradas e o centro ocupa o espaço restante.
+- **`layouts/navbar/navbar-01`** — container de slots `left`/`center`/`right` sobre o `ThreeSlotLayout01`; as laterais ficam ancoradas e o centro ocupa o espaço restante. O tipo `NavbarLink` aceita `icon` em qualquer nível e `items` para um nível de submenu; nos subitens, `description` habilita o painel rico.
 - **`layouts/three-slot-layout-01`** — barra de três slots sem padding nem largura máxima: laterais com largura de conteúdo e centro flexível. Pode ser usada dentro de `CardHeader` e de outras barras.
 - **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks`, opcionalmente `brand`, `actions`, `navPosition` (default `start`) e `className`; monta `Navbar01` e `MainNav01`.
 - **`layouts/footer/web-footer-01`** — rodapé com ano, links internos e links externos.
@@ -96,7 +96,7 @@ Sem sidebar (rotas públicas do mesmo app):
 
 `ThreeSlotLayout01` posiciona `left`/`center`/`right` de forma independente: as laterais ficam ancoradas e o centro recebe todo o espaço restante. Os três wrappers existem sempre, então um slot vazio não desloca os outros.
 
-No `Navbar01`, o centro costuma receber `MainNav01`. O `navPosition` do `MainNav01` decide a direção dos links dentro do slot (`start`, `center` ou `end`), sem alterar a posição do slot em si.
+No `Navbar01`, o centro costuma receber `MainNav01`. O `navPosition` do `MainNav01` decide a direção dos links dentro do slot (`start`/`left`, `center` ou `end`/`right`), sem alterar a posição do slot em si.
 
 ```tsx
 <Navbar01
@@ -104,6 +104,44 @@ No `Navbar01`, o centro costuma receber `MainNav01`. O `navPosition` do `MainNav
   center={<MainNav01 links={navLinks} navPosition="end" />}
   right={<ThemeToggle />}
 />
+```
+
+### Submenus
+
+`MainNav01` usa o `NavigationMenu` do shadcn/Base UI. Um `NavbarLink` com `items` vira um `NavigationMenuTrigger` com painel no desktop; no mobile, o `MobileNav01` agrupa os mesmos itens em um `Collapsible`. Use `href: "#"` no item que apenas agrupa subitens.
+
+O `icon` é opcional em qualquer nível e segue o padrão `size-4` da sidebar: aparece no link de topo, no trigger e nos subitens, no desktop e no mobile. Nos subitens, `icon` ou `description` fazem o painel virar um card em duas colunas (`NavMenuLink01`); sem esses campos, o submenu continua compacto em lista.
+
+```ts
+import {
+  House,
+  LayoutDashboard,
+  PanelsTopLeft,
+  Users,
+} from "lucide-react";
+
+const navLinks = [
+  { href: "/", icon: House, label: "Início" },
+  {
+    href: "#",
+    icon: PanelsTopLeft,
+    label: "Painel",
+    items: [
+      {
+        description: "Visão geral e métricas",
+        href: "/dashboard",
+        icon: LayoutDashboard,
+        label: "Dashboard",
+      },
+      {
+        description: "Gerenciar contas e permissões",
+        href: "/users",
+        icon: Users,
+        label: "Usuários",
+      },
+    ],
+  },
+];
 ```
 
 O mesmo layout pode ser usado em headers de card sem o `Container` da navbar:
