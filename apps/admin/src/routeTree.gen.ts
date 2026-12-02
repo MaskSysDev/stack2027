@@ -14,6 +14,8 @@ import { Route as HomeRouteImport } from './routes/_home'
 import { Route as AdminDashboardRouteImport } from './routes/_admin/dashboard'
 import { Route as AdminUsersRouteImport } from './routes/_admin/users'
 import { Route as HomeIndexRouteImport } from './routes/_home/index'
+import { Route as HomeAboutRouteImport } from './routes/_home/about'
+import { Route as HomeContactRouteImport } from './routes/_home/contact'
 import { Route as HomeLoginRouteImport } from './routes/_home/login'
 import { Route as HomeRegisterRouteImport } from './routes/_home/register'
 
@@ -40,6 +42,16 @@ const HomeIndexRoute = HomeIndexRouteImport.update({
   path: '/',
   getParentRoute: () => HomeRoute,
 } as any)
+const HomeAboutRoute = HomeAboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => HomeRoute,
+} as any)
+const HomeContactRoute = HomeContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => HomeRoute,
+} as any)
 const HomeLoginRoute = HomeLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -55,6 +67,8 @@ export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
   '/dashboard': typeof AdminDashboardRoute
   '/users': typeof AdminUsersRoute
+  '/about': typeof HomeAboutRoute
+  '/contact': typeof HomeContactRoute
   '/login': typeof HomeLoginRoute
   '/register': typeof HomeRegisterRoute
 }
@@ -62,6 +76,8 @@ export interface FileRoutesByTo {
   '/': typeof HomeIndexRoute
   '/dashboard': typeof AdminDashboardRoute
   '/users': typeof AdminUsersRoute
+  '/about': typeof HomeAboutRoute
+  '/contact': typeof HomeContactRoute
   '/login': typeof HomeLoginRoute
   '/register': typeof HomeRegisterRoute
 }
@@ -71,21 +87,39 @@ export interface FileRoutesById {
   '/_home': typeof HomeRouteWithChildren
   '/_admin/dashboard': typeof AdminDashboardRoute
   '/_admin/users': typeof AdminUsersRoute
+  '/_home/about': typeof HomeAboutRoute
+  '/_home/contact': typeof HomeContactRoute
   '/_home/login': typeof HomeLoginRoute
   '/_home/register': typeof HomeRegisterRoute
   '/_home/': typeof HomeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/users' | '/login' | '/register'
+  fullPaths:
+    | '/'
+    | '/dashboard'
+    | '/users'
+    | '/about'
+    | '/contact'
+    | '/login'
+    | '/register'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/users' | '/login' | '/register'
+  to:
+    | '/'
+    | '/dashboard'
+    | '/users'
+    | '/about'
+    | '/contact'
+    | '/login'
+    | '/register'
   id:
     | '__root__'
     | '/_admin'
     | '/_home'
     | '/_admin/dashboard'
     | '/_admin/users'
+    | '/_home/about'
+    | '/_home/contact'
     | '/_home/login'
     | '/_home/register'
     | '/_home/'
@@ -133,6 +167,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeIndexRouteImport
       parentRoute: typeof HomeRoute
     }
+    '/_home/about': {
+      id: '/_home/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof HomeAboutRouteImport
+      parentRoute: typeof HomeRoute
+    }
+    '/_home/contact': {
+      id: '/_home/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof HomeContactRouteImport
+      parentRoute: typeof HomeRoute
+    }
     '/_home/login': {
       id: '/_home/login'
       path: '/login'
@@ -165,12 +213,16 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
 )
 
 interface HomeRouteChildren {
+  HomeAboutRoute: typeof HomeAboutRoute
+  HomeContactRoute: typeof HomeContactRoute
   HomeLoginRoute: typeof HomeLoginRoute
   HomeRegisterRoute: typeof HomeRegisterRoute
   HomeIndexRoute: typeof HomeIndexRoute
 }
 
 const HomeRouteChildren: HomeRouteChildren = {
+  HomeAboutRoute: HomeAboutRoute,
+  HomeContactRoute: HomeContactRoute,
   HomeLoginRoute: HomeLoginRoute,
   HomeRegisterRoute: HomeRegisterRoute,
   HomeIndexRoute: HomeIndexRoute,

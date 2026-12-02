@@ -6,7 +6,7 @@ import type { HeaderAuthActions01Props } from "@stack2027/ui/components/layouts/
 import type { WebHeader01Props } from "@stack2027/ui/components/layouts/header/web-header-01";
 import { Icons } from "@stack2027/ui/components/layouts/icons";
 import type { AppSidebar01Props } from "@stack2027/ui/components/layouts/sidebar/app-sidebar-01";
-import { House, LayoutDashboard, PanelsTopLeft, Users } from "lucide-react";
+import { LayoutDashboard, Users } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
 interface SiteLink {
@@ -65,10 +65,11 @@ export const siteConfig = {
   locale: metadata.locale,
   metadata,
   navLinks: [
-    { href: "/", icon: House, label: "Início" },
+    { href: "/", label: "Início" },
+    { href: "/about", label: "Sobre" },
+    { href: "/contact", label: "Contato" },
     {
       href: "#",
-      icon: PanelsTopLeft,
       label: "Painel",
       items: [
         {
