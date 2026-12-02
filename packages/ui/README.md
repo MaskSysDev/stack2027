@@ -56,7 +56,7 @@ packages/ui/src/
 - **`layouts/header/header-auth-actions-01`** — links de entrar/cadastrar no header público, com rótulos e rotas por props.
 - **`layouts/container`**, **`layouts/icons`** e **`layouts/skip-link`** — largura compartilhada, SVGs de marca e link para pular ao conteúdo principal.
 - **`blocks/hero-01`** e **`blocks/section-features-01`** — blocos da home, com placeholders e ícones de marca.
-- **`blocks/page-placeholder`** — página simples para seções ainda sem conteúdo.
+- **`blocks/page-placeholder`** — página de estado para conteúdo pendente, 404 ou erro; aceita `title`, `description`, `badge`, `icon`, `code` e `actions`.
 - **`blocks/admin-stat-card`** e **`blocks/user-table`** — cards de métricas e tabela de usuários com estado vazio e placeholders.
 - **`blocks/activity-feed`** e **`blocks/stat-list`** — feed de atividades e lista de indicadores secundários, ambos com estado vazio e placeholder para dados ausentes.
 
@@ -157,6 +157,43 @@ O mesmo layout pode ser usado em headers de card sem o `Container` da navbar:
 ```
 
 ---
+
+## Estados de página
+
+`PagePlaceholder` cobre três casos com o mesmo visual: conteúdo pendente, 404 e erro. Ele usa o `Empty` do design system e aceita ações como qualquer `ReactNode` — os botões ficam por conta da rota.
+
+```tsx
+// Conteúdo pendente
+<PagePlaceholder
+  description="O formulário de acesso será implementado na fase de autenticação."
+  title="Entrar"
+/>
+
+// 404 em tela cheia (root)
+<PagePlaceholder
+  actions={
+    <Button render={<Link to="/" />}>Ir para o início</Button>
+  }
+  className="min-h-svh bg-background"
+  code="404"
+  description="A página que você tentou acessar não existe ou foi movida."
+  title="Página não encontrada"
+/>
+
+// Erro de rota, com reset do boundary
+<PagePlaceholder
+  actions={<Button onClick={reset}>Tentar novamente</Button>}
+  badge="Erro inesperado"
+  className="min-h-svh bg-background"
+  icon={AlertTriangle}
+  title="Algo deu errado"
+/>
+```
+
+- `code` troca o badge por um destaque tipográfico grande e mantém `title` como texto acessível e visível.
+- `icon` e `badge` aparecem apenas sem `code`.
+- Dentro de um shell, o padrão `flex-1` já ocupa o espaço disponível; para 404/erro no root, use `className="min-h-svh bg-background"`.
+- O bloco do `@efferd/not-found-2` não é instalado: a versão local usa `Empty` + `Button` e adapta `asChild` para `render={<Link />}`.
 
 ## Adicionando Novos Componentes
 
