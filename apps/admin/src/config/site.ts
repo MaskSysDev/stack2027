@@ -28,8 +28,9 @@ interface SiteLink {
   label: string;
 }
 
-interface SiteNavLink extends SiteLink {
+interface SiteNavLink extends Omit<SiteLink, "href"> {
   description?: string;
+  href?: string;
   icon?: ComponentType<SVGProps<SVGSVGElement>>;
   items?: readonly SiteNavLink[];
 }
@@ -83,7 +84,6 @@ export const siteConfig = {
     { href: "/about", label: "Sobre" },
     { href: "/contact", label: "Contato" },
     {
-      href: "#",
       label: "Painel",
       items: [
         {
@@ -138,7 +138,6 @@ export const appShell01Data = {
             { href: "/em-breve/projeto-gamma", label: "Projeto Gamma" },
           ],
           defaultOpen: true,
-          href: "/em-breve/projetos-ativos",
           icon: Briefcase,
           label: "Projetos ativos",
         },
@@ -147,7 +146,6 @@ export const appShell01Data = {
             { href: "/em-breve/arquivo-2025", label: "Arquivo 2025" },
             { href: "/em-breve/arquivo-2024", label: "Arquivo 2024" },
           ],
-          href: "/em-breve/arquivados",
           icon: Folder,
           label: "Arquivados",
         },
