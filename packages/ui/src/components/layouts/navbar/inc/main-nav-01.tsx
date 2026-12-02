@@ -51,7 +51,9 @@ export function MainNav01({
       aria-label="Navegação principal"
       className={cn("w-full max-w-none", className)}
     >
-      <NavigationMenuList className={navPositionClassName[navPosition]}>
+      <NavigationMenuList
+        className={cn(navPositionClassName[navPosition], "gap-2")}
+      >
         {links.map((link) => {
           const Icon = link.icon;
           const items = link.items ?? [];
@@ -67,7 +69,7 @@ export function MainNav01({
               <NavigationMenuItem key={link.href}>
                 <NavigationMenuLink
                   active={isHrefActive(pathname, link.href)}
-                  className={activeLinkClassName}
+                  className={cn(activeLinkClassName, "px-4")}
                   render={<Link to={link.href} />}
                 >
                   {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
@@ -80,7 +82,10 @@ export function MainNav01({
           return (
             <NavigationMenuItem key={link.href}>
               <NavigationMenuTrigger
-                className={cn(branchActive && "bg-muted/50 text-foreground")}
+                className={cn(
+                  branchActive && "bg-muted/50 text-foreground",
+                  "px-4"
+                )}
               >
                 <span className="inline-flex items-center gap-2">
                   {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
