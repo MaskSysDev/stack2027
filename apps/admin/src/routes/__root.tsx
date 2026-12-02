@@ -1,10 +1,15 @@
+import { PagePlaceholder } from "@stack2027/ui/components/blocks/page-placeholder";
 import { ThemeProvider } from "@stack2027/ui/components/providers/theme-provider";
+import { Button } from "@stack2027/ui/components/ui/button";
 import {
   createRootRoute,
+  type ErrorComponentProps,
   HeadContent,
+  Link,
   Outlet,
   Scripts,
 } from "@tanstack/react-router";
+import { AlertTriangle, House, LayoutDashboard, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 import { siteConfig } from "@/config/site";
 import appCss from "@/styles/globals.css?url";
@@ -53,7 +58,60 @@ export const Route = createRootRoute({
     };
   },
   component: RootComponent,
+  errorComponent: RootErrorComponent,
+  notFoundComponent: RootNotFoundComponent,
 });
+
+function RootNotFoundComponent() {
+  return (
+    <PagePlaceholder
+      actions={
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Button render={<Link to="/" />}>
+            <House aria-hidden="true" data-icon="inline-start" />
+            Ir para o início
+          </Button>
+          <Button render={<Link to="/dashboard" />} variant="outline">
+            <LayoutDashboard aria-hidden="true" data-icon="inline-start" />
+            Ir para o dashboard
+          </Button>
+        </div>
+      }
+      className="min-h-svh bg-background"
+      code="404"
+      description="A página que você tentou acessar não existe ou foi movida."
+      title="Página não encontrada"
+    />
+  );
+}
+
+function RootErrorComponent({ error, reset }: ErrorComponentProps) {
+  return (
+    <PagePlaceholder
+      actions={
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <Button onClick={reset} type="button">
+            <RotateCcw aria-hidden="true" data-icon="inline-start" />
+            Tentar novamente
+          </Button>
+          <Button render={<Link to="/" />} variant="outline">
+            <House aria-hidden="true" data-icon="inline-start" />
+            Voltar ao início
+          </Button>
+        </div>
+      }
+      badge="Erro inesperado"
+      className="min-h-svh bg-background"
+      description={
+        import.meta.env.DEV && error instanceof Error
+          ? error.message
+          : "Ocorreu um erro ao carregar esta página. Tente novamente."
+      }
+      icon={AlertTriangle}
+      title="Algo deu errado"
+    />
+  );
+}
 
 function RootComponent() {
   return (
