@@ -130,9 +130,31 @@ export const header01Data = {
   siteName: siteConfig.appName,
 } as const satisfies WebHeader01Props;
 
-/** Props do `WebFooter01` usado na home pública do AdminSys. */
+/**
+ * Props do `WebFooter01` usado na home pública do AdminSys.
+ *
+ * As URLs apontam para as páginas raiz das redes como placeholder; troque
+ * pelos perfis oficiais quando existirem.
+ */
 export const footer01Data = {
   siteName: siteConfig.appName,
+  socialLinks: [
+    {
+      href: "https://www.facebook.com/",
+      icon: Icons.facebook,
+      label: "Facebook",
+    },
+    {
+      href: "https://www.instagram.com/",
+      icon: Icons.instagram,
+      label: "Instagram",
+    },
+    {
+      href: "https://www.youtube.com/",
+      icon: Icons.youtube,
+      label: "YouTube",
+    },
+  ],
 } as const satisfies WebFooter01Props;
 
 /** Props do `Hero01` da home do AdminSys. */

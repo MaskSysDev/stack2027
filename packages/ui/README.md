@@ -52,7 +52,7 @@ packages/ui/src/
 - **`layouts/navbar/navbar-01`** — container de slots `left`/`center`/`right` sobre o `ThreeSlotLayout01`; as laterais ficam ancoradas e o centro ocupa o espaço restante. O tipo `NavbarLink` aceita `icon` em qualquer nível e `items` para um nível de submenu; nos subitens, `description` habilita o painel rico.
 - **`layouts/three-slot-layout-01`** — barra de três slots sem padding nem largura máxima: laterais com largura de conteúdo e centro flexível. Pode ser usada dentro de `CardHeader` e de outras barras.
 - **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks`, opcionalmente `brand`, `actions`, `navPosition` (default `start`) e `className`; monta `Navbar01` e `MainNav01`.
-- **`layouts/footer/web-footer-01`** — rodapé com ano, links internos e links externos.
+- **`layouts/footer/web-footer-01`** — rodapé com ano, links internos e links externos; redes sociais aceitam `icon` e usam o rótulo como texto acessível.
 - **`layouts/header/header-auth-actions-01`** — links de entrar/cadastrar no header público, com rótulos e rotas por props.
 - **`layouts/container`**, **`layouts/icons`** e **`layouts/skip-link`** — largura compartilhada, SVGs de marca e link para pular ao conteúdo principal.
 - **`blocks/hero-01`** e **`blocks/section-features-01`** — blocos da home, com placeholders e ícones de marca.
