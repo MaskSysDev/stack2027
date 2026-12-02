@@ -21,6 +21,63 @@ const activeLinkClassName =
 const groupTriggerClassName =
   "group flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground";
 
+const MobileNavBranch = ({
+  items,
+  link,
+  onNavigate,
+  pathname,
+}: {
+  items: readonly NavbarLink[];
+  link: NavbarLink;
+  onNavigate: () => void;
+  pathname: string;
+}) => {
+  const Icon = link.icon;
+  const branchActive = items.some((item) => isHrefActive(pathname, item.href));
+  const [open, setOpen] = useState(branchActive);
+
+  useEffect(() => {
+    if (branchActive) {
+      setOpen(true);
+    }
+  }, [branchActive]);
+
+  return (
+    <Collapsible onOpenChange={setOpen} open={open}>
+      <CollapsibleTrigger
+        className={cn(
+          groupTriggerClassName,
+          branchActive && "bg-muted/50 font-medium text-foreground"
+        )}
+      >
+        <span className="flex items-center gap-2">
+          {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
+          {link.label}
+        </span>
+        <ChevronDown
+          aria-hidden="true"
+          className="size-4 transition-transform group-data-panel-open:rotate-180"
+        />
+      </CollapsibleTrigger>
+      <CollapsibleContent>
+        <div className="mt-1 flex flex-col gap-1 border-border/60 border-l pl-3">
+          {items.map((item) => (
+            <Link
+              activeProps={{ className: activeLinkClassName }}
+              className={linkClassName}
+              key={item.href}
+              onClick={onNavigate}
+              to={item.href}
+            >
+              <NavMenuLink01 compact link={item} />
+            </Link>
+          ))}
+        </div>
+      </CollapsibleContent>
+    </Collapsible>
+  );
+};
+
 export interface MobileNav01Props {
   /** Links exibidos no menu mobile. */
   links?: readonly NavbarLink[];
@@ -117,45 +174,14 @@ export function MobileNav01({ links = [] }: MobileNav01Props) {
               );
             }
 
-            const branchActive = items.some((item) =>
-              isHrefActive(pathname, item.href)
-            );
-
             return (
-              <Collapsible defaultOpen={branchActive} key={link.href}>
-                <CollapsibleTrigger
-                  className={cn(
-                    groupTriggerClassName,
-                    branchActive && "bg-muted/50 font-medium text-foreground"
-                  )}
-                >
-                  <span className="flex items-center gap-2">
-                    {Icon ? (
-                      <Icon aria-hidden="true" className="size-4" />
-                    ) : null}
-                    {link.label}
-                  </span>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="size-4 transition-transform group-data-panel-open:rotate-180"
-                  />
-                </CollapsibleTrigger>
-                <CollapsibleContent>
-                  <div className="mt-1 flex flex-col gap-1 border-border/60 border-l pl-3">
-                    {items.map((item) => (
-                      <Link
-                        activeProps={{ className: activeLinkClassName }}
-                        className={linkClassName}
-                        key={item.href}
-                        onClick={handleCloseMenu}
-                        to={item.href}
-                      >
-                        <NavMenuLink01 compact link={item} />
-                      </Link>
-                    ))}
-                  </div>
-                </CollapsibleContent>
-              </Collapsible>
+              <MobileNavBranch
+                items={items}
+                key={link.href}
+                link={link}
+                onNavigate={handleCloseMenu}
+                pathname={pathname}
+              />
             );
           })}
         </nav>
