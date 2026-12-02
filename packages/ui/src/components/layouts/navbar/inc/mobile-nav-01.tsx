@@ -6,10 +6,13 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@stack2027/ui/components/ui/collapsible";
-import { isHrefActive } from "@stack2027/ui/lib/is-href-active";
+import {
+  isHrefActive,
+  isNavigableHref,
+} from "@stack2027/ui/lib/is-href-active";
 import { cn } from "@stack2027/ui/lib/utils";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronLeft, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 const MOBILE_MENU_ID = "web-mobile-menu-01";
@@ -20,6 +23,8 @@ const activeLinkClassName =
   "inline-flex items-center gap-2 rounded-md bg-muted px-3 py-2 font-medium text-foreground text-sm";
 const groupTriggerClassName =
   "group flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground";
+
+const linkKey = (link: NavbarLink) => `${link.label}:${link.href ?? ""}`;
 
 const MobileNavBranch = ({
   items,
@@ -54,27 +59,93 @@ const MobileNavBranch = ({
           {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
           {link.label}
         </span>
-        <ChevronDown
+        <ChevronLeft
           aria-hidden="true"
-          className="size-4 transition-transform group-data-panel-open:rotate-180"
+          className="size-4 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-panel-open:-rotate-90 motion-reduce:transition-none"
         />
       </CollapsibleTrigger>
-      <CollapsibleContent>
+      <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
         <div className="mt-1 flex flex-col gap-1 border-border/60 border-l pl-3">
-          {items.map((item) => (
-            <Link
-              activeProps={{ className: activeLinkClassName }}
-              className={linkClassName}
-              key={item.href}
-              onClick={onNavigate}
-              to={item.href}
-            >
-              <NavMenuLink01 compact link={item} />
-            </Link>
-          ))}
+          {items.map((item) => {
+            const targetHref = isNavigableHref(item.href)
+              ? item.href
+              : undefined;
+            if (!targetHref) {
+              return (
+                <span
+                  aria-disabled="true"
+                  className={cn(linkClassName, "cursor-not-allowed opacity-50")}
+                  key={linkKey(item)}
+                >
+                  <NavMenuLink01 compact link={item} />
+                </span>
+              );
+            }
+
+            return (
+              <Link
+                activeProps={{ className: activeLinkClassName }}
+                className={linkClassName}
+                key={linkKey(item)}
+                onClick={onNavigate}
+                to={targetHref}
+              >
+                <NavMenuLink01 compact link={item} />
+              </Link>
+            );
+          })}
         </div>
       </CollapsibleContent>
     </Collapsible>
+  );
+};
+
+const MobileNavItem = ({
+  link,
+  onNavigate,
+  pathname,
+}: {
+  link: NavbarLink;
+  onNavigate: () => void;
+  pathname: string;
+}) => {
+  const Icon = link.icon;
+  const items = link.items ?? [];
+
+  if (items.length === 0) {
+    const targetHref = isNavigableHref(link.href) ? link.href : undefined;
+    if (!targetHref) {
+      return (
+        <span
+          aria-disabled="true"
+          className={cn(linkClassName, "cursor-not-allowed opacity-50")}
+        >
+          {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
+          {link.label}
+        </span>
+      );
+    }
+
+    return (
+      <Link
+        activeProps={{ className: activeLinkClassName }}
+        className={linkClassName}
+        onClick={onNavigate}
+        to={targetHref}
+      >
+        {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
+        {link.label}
+      </Link>
+    );
+  }
+
+  return (
+    <MobileNavBranch
+      items={items}
+      link={link}
+      onNavigate={onNavigate}
+      pathname={pathname}
+    />
   );
 };
 
@@ -155,35 +226,14 @@ export function MobileNav01({ links = [] }: MobileNav01Props) {
           aria-label="Navegação mobile"
           className="mx-auto flex max-w-screen-2xl flex-col gap-1"
         >
-          {links.map((link) => {
-            const Icon = link.icon;
-            const items = link.items ?? [];
-
-            if (items.length === 0) {
-              return (
-                <Link
-                  activeProps={{ className: activeLinkClassName }}
-                  className={linkClassName}
-                  key={link.href}
-                  onClick={handleCloseMenu}
-                  to={link.href}
-                >
-                  {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
-                  {link.label}
-                </Link>
-              );
-            }
-
-            return (
-              <MobileNavBranch
-                items={items}
-                key={link.href}
-                link={link}
-                onNavigate={handleCloseMenu}
-                pathname={pathname}
-              />
-            );
-          })}
+          {links.map((link) => (
+            <MobileNavItem
+              key={linkKey(link)}
+              link={link}
+              onNavigate={handleCloseMenu}
+              pathname={pathname}
+            />
+          ))}
         </nav>
       </div>
     </>

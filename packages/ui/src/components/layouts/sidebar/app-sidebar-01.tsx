@@ -38,11 +38,14 @@ import {
   SidebarRail,
   useSidebar,
 } from "@stack2027/ui/components/ui/sidebar";
-import { isHrefActive } from "@stack2027/ui/lib/is-href-active";
+import {
+  isHrefActive,
+  isNavigableHref,
+} from "@stack2027/ui/lib/is-href-active";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BadgeCheck,
-  ChevronRight,
+  ChevronLeft,
   ChevronsUpDown,
   LogOut,
   Settings,
@@ -63,8 +66,8 @@ export interface AppSidebar01NavItem {
   children?: readonly AppSidebar01NavItem[];
   /** Aberto por padrão quando tem subitens. */
   defaultOpen?: boolean;
-  /** Rota de destino. */
-  href: string;
+  /** Rota de destino (opcional em itens que apenas agrupam subitens). */
+  href?: string;
   /** Ícone exibido antes do rótulo. */
   icon?: ComponentType<SVGProps<SVGSVGElement>>;
   /** Texto exibido no menu. */
@@ -125,6 +128,17 @@ const NavMenuItem = ({
   const handleClick = useCallback(() => onNavigate(), [onNavigate]);
 
   if (!item.children || item.children.length === 0) {
+    if (!isNavigableHref(item.href)) {
+      return (
+        <SidebarMenuItem>
+          <SidebarMenuButton className={buttonMotion} disabled>
+            {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
+            <span>{item.label}</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      );
+    }
+
     return (
       <SidebarMenuItem>
         <SidebarMenuButton
@@ -190,9 +204,9 @@ const NavMenuBranch = ({
         {selfActive && !hasActiveChild ? <ActivePill /> : null}
         {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
         <span>{item.label}</span>
-        <ChevronRight
+        <ChevronLeft
           aria-hidden="true"
-          className="ml-auto size-4 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-open/collapsible:rotate-90 motion-reduce:transition-none"
+          className="ml-auto size-4 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-open/collapsible:-rotate-90 motion-reduce:transition-none"
         />
       </CollapsibleTrigger>
       <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
@@ -201,7 +215,7 @@ const NavMenuBranch = ({
             <ChildMenuItem
               index={index}
               item={child}
-              key={child.href}
+              key={`${child.label}:${child.href ?? ""}`}
               onNavigate={onNavigate}
               pathname={pathname}
             />
@@ -225,20 +239,31 @@ const ChildMenuItem = ({
 }) => {
   const isActive = isHrefActive(pathname, item.href);
   const style = { animationDelay: `${index * 40}ms` };
+  const targetHref = isNavigableHref(item.href) ? item.href : undefined;
 
   return (
     <SidebarMenuSubItem
       className="fade-in-0 slide-in-from-left-2 animate-in fill-mode-both duration-300 motion-reduce:animate-none"
       style={style}
     >
-      <SidebarMenuSubButton
-        className={buttonMotion}
-        isActive={isActive}
-        render={<Link onClick={onNavigate} to={item.href} />}
-      >
-        {isActive ? <ActivePill /> : null}
-        <span>{item.label}</span>
-      </SidebarMenuSubButton>
+      {targetHref ? (
+        <SidebarMenuSubButton
+          className={buttonMotion}
+          isActive={isActive}
+          render={<Link onClick={onNavigate} to={targetHref} />}
+        >
+          {isActive ? <ActivePill /> : null}
+          <span>{item.label}</span>
+        </SidebarMenuSubButton>
+      ) : (
+        <SidebarMenuSubButton
+          aria-disabled="true"
+          className={buttonMotion}
+          render={<span />}
+        >
+          <span>{item.label}</span>
+        </SidebarMenuSubButton>
+      )}
     </SidebarMenuSubItem>
   );
 };
@@ -391,7 +416,7 @@ export function AppSidebar01({ brand, navGroups, user }: AppSidebar01Props) {
                     {group.items.map((item) => (
                       <NavMenuItem
                         item={item}
-                        key={item.href}
+                        key={`${item.label}:${item.href ?? ""}`}
                         onNavigate={handleNavigate}
                         pathname={pathname}
                       />

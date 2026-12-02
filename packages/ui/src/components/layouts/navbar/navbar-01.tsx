@@ -8,8 +8,8 @@ import type { ComponentType, SVGProps } from "react";
 export interface NavbarLink {
   /** Texto de apoio exibido no submenu rico. */
   description?: string;
-  /** Rota do link; use `#` quando o item apenas agrupa `items`. */
-  href: string;
+  /** Rota do link (opcional em itens que apenas agrupam `items`). */
+  href?: string;
   /** Ícone exibido no submenu rico e no menu mobile. */
   icon?: ComponentType<SVGProps<SVGSVGElement>>;
   /** Subitens exibidos em menu suspenso no desktop e agrupados no mobile. */

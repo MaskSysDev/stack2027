@@ -108,7 +108,7 @@ No `Navbar01`, o centro costuma receber `MainNav01`. O `navPosition` do `MainNav
 
 ### Submenus
 
-`MainNav01` usa o `NavigationMenu` do shadcn/Base UI. Um `NavbarLink` com `items` vira um `NavigationMenuTrigger` com painel no desktop; no mobile, o `MobileNav01` agrupa os mesmos itens em um `Collapsible`. Use `href: "#"` no item que apenas agrupa subitens.
+`MainNav01` usa o `NavigationMenu` do shadcn/Base UI. Um `NavbarLink` com `items` vira um `NavigationMenuTrigger` com painel no desktop; no mobile, o `MobileNav01` agrupa os mesmos itens em um `Collapsible`. Omita `href` no item que apenas agrupa subitens.
 
 O `icon` é opcional em qualquer nível e segue o padrão `size-4` da sidebar: aparece no link de topo, no trigger e nos subitens, no desktop e no mobile. Nos subitens, `icon` ou `description` fazem o painel virar um card em duas colunas (`NavMenuLink01`); sem esses campos, o submenu continua compacto em lista.
 
@@ -123,7 +123,6 @@ import {
 const navLinks = [
   { href: "/", icon: House, label: "Início" },
   {
-    href: "#",
     icon: PanelsTopLeft,
     label: "Painel",
     items: [

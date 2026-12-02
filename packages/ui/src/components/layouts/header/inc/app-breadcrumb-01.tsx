@@ -1,5 +1,8 @@
 import type { BrandLogo01Sources } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
-import type { AppSidebar01NavGroup } from "@stack2027/ui/components/layouts/sidebar/app-sidebar-01";
+import type {
+  AppSidebar01NavGroup,
+  AppSidebar01NavItem,
+} from "@stack2027/ui/components/layouts/sidebar/app-sidebar-01";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -8,6 +11,10 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@stack2027/ui/components/ui/breadcrumb";
+import {
+  isHrefActive,
+  isNavigableHref,
+} from "@stack2027/ui/lib/is-href-active";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Fragment } from "react";
 
@@ -24,36 +31,45 @@ interface TrailCrumb {
   label: string;
 }
 
-const isHrefActive = (pathname: string, href: string) =>
-  href !== "#" && (pathname === href || pathname.startsWith(`${href}/`));
+const toItemCrumb = (item: AppSidebar01NavItem): TrailCrumb => ({
+  href: isNavigableHref(item.href) ? item.href : undefined,
+  id: `item:${item.label}:${item.href ?? ""}`,
+  label: item.label,
+});
+
+const findGroupTrail = (
+  group: AppSidebar01NavGroup,
+  pathname: string
+): readonly TrailCrumb[] | undefined => {
+  for (const item of group.items) {
+    const child = item.children?.find((entry) =>
+      isHrefActive(pathname, entry.href)
+    );
+    if (child) {
+      return [
+        { id: `group:${group.title}`, label: group.title },
+        toItemCrumb(item),
+        toItemCrumb(child),
+      ];
+    }
+
+    if (isHrefActive(pathname, item.href)) {
+      return [
+        { id: `group:${group.title}`, label: group.title },
+        toItemCrumb(item),
+      ];
+    }
+  }
+};
 
 const findTrail = (
   navGroups: readonly AppSidebar01NavGroup[],
   pathname: string
 ): readonly TrailCrumb[] => {
   for (const group of navGroups) {
-    for (const item of group.items) {
-      const child = item.children?.find((entry) =>
-        isHrefActive(pathname, entry.href)
-      );
-      if (child) {
-        return [
-          { id: `group:${group.title}`, label: group.title },
-          { href: item.href, id: `item:${item.href}`, label: item.label },
-          {
-            href: child.href,
-            id: `item:${child.href}`,
-            label: child.label,
-          },
-        ];
-      }
-
-      if (isHrefActive(pathname, item.href)) {
-        return [
-          { id: `group:${group.title}`, label: group.title },
-          { href: item.href, id: `item:${item.href}`, label: item.label },
-        ];
-      }
+    const trail = findGroupTrail(group, pathname);
+    if (trail) {
+      return trail;
     }
   }
 
