@@ -2,6 +2,7 @@ import type { AppSidebar01User } from "@stack2027/ui/components/layouts/sidebar/
 
 /** Usuário fictício da sessão exibido na sidebar do painel. */
 export const mockAdminUser: AppSidebar01User = {
-  email: "ana.souza@exemplo.com",
-  name: "Ana Souza",
+  email: "admin@email.com",
+  name: "Admin",
+  avatarUrl: "/assets/images/avatar/avatar-01.jpg",
 };
