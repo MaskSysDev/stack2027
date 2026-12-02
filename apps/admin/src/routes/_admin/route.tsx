@@ -1,10 +1,9 @@
 import { ThemeToggle } from "@stack2027/ui/components/controls/theme-toggle";
-import { WebFooter01 } from "@stack2027/ui/components/layouts/footer/web-footer-01";
 import { AppHeader01 } from "@stack2027/ui/components/layouts/header/app-header-01";
 import { AppShell01 } from "@stack2027/ui/components/layouts/shell/app-shell-01";
 import { AppSidebar01 } from "@stack2027/ui/components/layouts/sidebar/app-sidebar-01";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
-import { appShell01Data, footer01Data } from "@/config/site";
+import { appShell01Data } from "@/config/site";
 import { mockAdminUser } from "@/data/session";
 
 export const Route = createFileRoute("/_admin")({
@@ -15,7 +14,6 @@ export const Route = createFileRoute("/_admin")({
 function AdminLayout() {
   return (
     <AppShell01
-      footer={<WebFooter01 {...footer01Data} />}
       header={
         <AppHeader01
           actions={<ThemeToggle label="Alternar tema" />}
