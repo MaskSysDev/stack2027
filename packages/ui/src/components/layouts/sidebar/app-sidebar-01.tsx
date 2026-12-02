@@ -97,7 +97,7 @@ const spring = { type: "spring", bounce: 0.18, duration: 0.45 } as const;
 
 /** Press feedback e a pílula ativa desenhada por `ActivePill`. */
 const buttonMotion =
-  "relative isolate overflow-visible transition-[width,height,padding,background-color,color,transform] duration-200 ease-out group-data-[collapsible=icon]:overflow-hidden active:scale-[0.98] data-active:bg-transparent data-active:hover:bg-sidebar-accent/60 motion-reduce:transition-none motion-reduce:active:scale-100";
+  "text-muted-foreground relative isolate overflow-visible transition-[width,height,padding,background-color,color,transform] duration-200 ease-out group-data-[collapsible=icon]:overflow-hidden active:scale-[0.98] data-active:bg-transparent data-active:hover:bg-sidebar-accent/60 motion-reduce:transition-none motion-reduce:active:scale-100";
 
 const ActivePill = () => {
   const { isMobile } = useSidebar();
@@ -133,7 +133,7 @@ const NavMenuItem = ({
           render={<Link onClick={handleClick} to={item.href} />}
         >
           {isActive ? <ActivePill /> : null}
-          {Icon ? <Icon className="size-4" /> : null}
+          {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
           <span>{item.label}</span>
         </SidebarMenuButton>
       </SidebarMenuItem>
@@ -162,9 +162,11 @@ const NavMenuBranch = ({
   onNavigate: () => void;
 }) => {
   const Icon = item.icon;
-  const branchActive =
-    isHrefActive(pathname, item.href) ||
-    navItems.some((child) => isHrefActive(pathname, child.href));
+  const selfActive = isHrefActive(pathname, item.href);
+  const hasActiveChild = navItems.some((child) =>
+    isHrefActive(pathname, child.href)
+  );
+  const branchActive = selfActive || hasActiveChild;
   const [open, setOpen] = useState(item.defaultOpen ?? branchActive);
 
   useEffect(() => {
@@ -185,10 +187,13 @@ const NavMenuBranch = ({
           <SidebarMenuButton className={buttonMotion} isActive={branchActive} />
         }
       >
-        {branchActive ? <ActivePill /> : null}
-        {Icon ? <Icon className="size-4" /> : null}
+        {selfActive && !hasActiveChild ? <ActivePill /> : null}
+        {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
         <span>{item.label}</span>
-        <ChevronRight className="ml-auto size-4 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-[state=open]/collapsible:rotate-90 motion-reduce:transition-none" />
+        <ChevronRight
+          aria-hidden="true"
+          className="ml-auto size-4 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-open/collapsible:rotate-90 motion-reduce:transition-none"
+        />
       </CollapsibleTrigger>
       <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
         <SidebarMenuSub>
@@ -257,7 +262,7 @@ const NavUser = ({ user }: { user: AppSidebar01User }) => {
           <DropdownMenuTrigger
             render={
               <SidebarMenuButton
-                className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
                 size="lg"
               >
                 <Avatar className="size-8 rounded-lg">
@@ -266,11 +271,16 @@ const NavUser = ({ user }: { user: AppSidebar01User }) => {
                     {initials}
                   </AvatarFallback>
                 </Avatar>
-                <div className="group grid flex-1 text-left text-muted-foreground text-sm leading-tight">
+                <div className="grid flex-1 text-left text-muted-foreground text-sm leading-tight">
                   <span className="truncate font-medium">{user.name}</span>
-                  <span className="truncate text-xs">{user.email}</span>
+                  {user.email ? (
+                    <span className="truncate text-xs">{user.email}</span>
+                  ) : null}
                 </div>
-                <ChevronsUpDown className="ml-auto size-4 text-muted-foreground" />
+                <ChevronsUpDown
+                  aria-hidden="true"
+                  className="ml-auto size-4 text-muted-foreground"
+                />
               </SidebarMenuButton>
             }
           />
@@ -291,7 +301,9 @@ const NavUser = ({ user }: { user: AppSidebar01User }) => {
                   </Avatar>
                   <div className="grid flex-1 text-left text-sm leading-tight">
                     <span className="truncate font-medium">{user.name}</span>
-                    <span className="truncate text-xs">{user.email}</span>
+                    {user.email ? (
+                      <span className="truncate text-xs">{user.email}</span>
+                    ) : null}
                   </div>
                 </div>
               </DropdownMenuLabel>
