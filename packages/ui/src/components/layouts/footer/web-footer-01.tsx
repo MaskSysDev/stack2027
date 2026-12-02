@@ -1,9 +1,12 @@
 import { Container } from "@stack2027/ui/components/layouts/container";
 import { Link } from "@tanstack/react-router";
+import type { ComponentType, SVGProps } from "react";
 
 /** Link externo exibido no rodapé (abrirá em nova aba). */
 export interface WebFooterSocialLink {
   href: string;
+  /** Ícone da rede; quando ausente, o rótulo aparece como texto. */
+  icon?: ComponentType<SVGProps<SVGSVGElement>>;
   label: string;
 }
 
@@ -51,17 +54,28 @@ export function WebFooter01({
                 {link.label}
               </Link>
             ))}
-            {socialLinks.map((link) => (
-              <a
-                className="text-sm transition-colors hover:text-foreground"
-                href={link.href}
-                key={link.href}
-                rel="noopener"
-                target="_blank"
-              >
-                {link.label}
-              </a>
-            ))}
+            {socialLinks.map((link) => {
+              const Icon = link.icon;
+
+              return (
+                <a
+                  className="inline-flex items-center text-sm transition-colors hover:text-foreground"
+                  href={link.href}
+                  key={link.href}
+                  rel="noopener"
+                  target="_blank"
+                >
+                  {Icon ? (
+                    <>
+                      <Icon aria-hidden="true" className="size-5" />
+                      <span className="sr-only">{link.label}</span>
+                    </>
+                  ) : (
+                    link.label
+                  )}
+                </a>
+              );
+            })}
           </nav>
         ) : null}
       </Container>
