@@ -6,7 +6,21 @@ import type { HeaderAuthActions01Props } from "@stack2027/ui/components/layouts/
 import type { WebHeader01Props } from "@stack2027/ui/components/layouts/header/web-header-01";
 import { Icons } from "@stack2027/ui/components/layouts/icons";
 import type { AppSidebar01Props } from "@stack2027/ui/components/layouts/sidebar/app-sidebar-01";
-import { LayoutDashboard, Users } from "lucide-react";
+import {
+  BadgeCheck,
+  BarChart3,
+  Briefcase,
+  ClipboardList,
+  Clock3,
+  Folder,
+  Globe2,
+  HelpCircle,
+  LayoutDashboard,
+  Settings,
+  Sparkles,
+  Star,
+  Users,
+} from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
 interface SiteLink {
@@ -107,10 +121,67 @@ export const appShell01Data = {
   brand: brand01Data,
   navGroups: [
     {
-      title: "Geral",
+      title: "Visão geral",
       items: [
         { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
+        { href: "/em-breve/tarefas", icon: ClipboardList, label: "Tarefas" },
+        { href: "/em-breve/roadmap", icon: BarChart3, label: "Roadmap" },
+      ],
+    },
+    {
+      title: "Projetos",
+      items: [
+        {
+          children: [
+            { href: "/em-breve/projeto-alpha", label: "Projeto Alpha" },
+            { href: "/em-breve/projeto-beta", label: "Projeto Beta" },
+            { href: "/em-breve/projeto-gamma", label: "Projeto Gamma" },
+          ],
+          defaultOpen: true,
+          href: "/em-breve/projetos-ativos",
+          icon: Briefcase,
+          label: "Projetos ativos",
+        },
+        {
+          children: [
+            { href: "/em-breve/arquivo-2025", label: "Arquivo 2025" },
+            { href: "/em-breve/arquivo-2024", label: "Arquivo 2024" },
+          ],
+          href: "/em-breve/arquivados",
+          icon: Folder,
+          label: "Arquivados",
+        },
+      ],
+    },
+    {
+      title: "Equipe",
+      items: [
         { href: "/users", icon: Users, label: "Usuários" },
+        { href: "/em-breve/sprints", icon: Clock3, label: "Sprints" },
+        { href: "/em-breve/aprovacoes", icon: BadgeCheck, label: "Aprovações" },
+        { href: "/em-breve/avaliacoes", icon: Star, label: "Avaliações" },
+      ],
+    },
+    {
+      title: "Espaço de trabalho",
+      items: [
+        { href: "/em-breve/integracoes", icon: Globe2, label: "Integrações" },
+        { href: "/em-breve/automacoes", icon: Sparkles, label: "Automações" },
+      ],
+    },
+    {
+      title: "Suporte",
+      items: [
+        {
+          href: "/em-breve/ajuda",
+          icon: HelpCircle,
+          label: "Central de ajuda",
+        },
+        {
+          href: "/em-breve/configuracoes",
+          icon: Settings,
+          label: "Configurações",
+        },
       ],
     },
   ],

@@ -49,7 +49,13 @@ import {
   X,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { type ComponentType, type SVGProps, useCallback } from "react";
+import {
+  type ComponentType,
+  type SVGProps,
+  useCallback,
+  useEffect,
+  useState,
+} from "react";
 
 /** Item de navegação da sidebar. */
 export interface AppSidebar01NavItem {
@@ -134,14 +140,44 @@ const NavMenuItem = ({
     );
   }
 
-  const branchActive = item.children.some((child) =>
-    isHrefActive(pathname, child.href)
+  return (
+    <NavMenuBranch
+      item={item}
+      navItems={item.children}
+      onNavigate={handleClick}
+      pathname={pathname}
+    />
   );
+};
+
+const NavMenuBranch = ({
+  item,
+  navItems,
+  pathname,
+  onNavigate,
+}: {
+  item: AppSidebar01NavItem;
+  navItems: readonly AppSidebar01NavItem[];
+  pathname: string;
+  onNavigate: () => void;
+}) => {
+  const Icon = item.icon;
+  const branchActive =
+    isHrefActive(pathname, item.href) ||
+    navItems.some((child) => isHrefActive(pathname, child.href));
+  const [open, setOpen] = useState(item.defaultOpen ?? branchActive);
+
+  useEffect(() => {
+    if (branchActive) {
+      setOpen(true);
+    }
+  }, [branchActive]);
 
   return (
     <Collapsible
       className="group/collapsible"
-      defaultOpen={item.defaultOpen ?? branchActive}
+      onOpenChange={setOpen}
+      open={open}
       render={<SidebarMenuItem />}
     >
       <CollapsibleTrigger
@@ -154,14 +190,14 @@ const NavMenuItem = ({
         <span>{item.label}</span>
         <ChevronRight className="ml-auto size-4 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-[state=open]/collapsible:rotate-90 motion-reduce:transition-none" />
       </CollapsibleTrigger>
-      <CollapsibleContent className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down motion-reduce:animate-none">
+      <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
         <SidebarMenuSub>
-          {item.children.map((child, index) => (
+          {navItems.map((child, index) => (
             <ChildMenuItem
               index={index}
               item={child}
               key={child.href}
-              onNavigate={handleClick}
+              onNavigate={onNavigate}
               pathname={pathname}
             />
           ))}
@@ -283,14 +319,14 @@ const NavUser = ({ user }: { user: AppSidebar01User }) => {
   );
 };
 
-const SidebarBrand = ({ brand }: { brand: BrandLogo01Sources }) => {
+const SidebarHeaderBrand = ({ brand }: { brand: BrandLogo01Sources }) => {
   const { isMobile, setOpenMobile, state } = useSidebar();
   const handleCloseMobile = useCallback(() => {
     setOpenMobile(false);
   }, [setOpenMobile]);
 
   return (
-    <SidebarHeader className="flex-row items-center justify-between gap-2">
+    <SidebarHeader className="h-(--app-header-height) flex-row items-center justify-between gap-2 pl-4 group-data-[collapsible=icon]:pl-2 dark:bg-primary">
       <BrandLogo01 brand={brand} compact={state === "collapsed"} />
       {isMobile ? (
         <Button
@@ -325,7 +361,7 @@ export function AppSidebar01({ brand, navGroups, user }: AppSidebar01Props) {
 
   return (
     <Sidebar>
-      <SidebarBrand brand={brand} />
+      <SidebarHeaderBrand brand={brand} />
       <SidebarContent className="overflow-hidden">
         <ScrollArea className="min-h-0 flex-1">
           {navGroups.map((group, groupIndex) => {

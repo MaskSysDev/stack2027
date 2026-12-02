@@ -1,5 +1,8 @@
 import { SkipLink } from "@stack2027/ui/components/layouts/skip-link";
-import { SidebarProvider } from "@stack2027/ui/components/ui/sidebar";
+import {
+  SidebarInset,
+  SidebarProvider,
+} from "@stack2027/ui/components/ui/sidebar";
 import { cn } from "@stack2027/ui/lib/utils";
 import { MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
@@ -56,21 +59,21 @@ export function AppShell01({
   }
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
       <SidebarProvider className={cn(className)}>
         <SkipLink />
         {sidebar}
-        <div className="flex min-w-0 flex-1 flex-col bg-background">
+        <SidebarInset
+          className="bg-muted dark:bg-background"
+          id="main-content"
+          tabIndex={-1}
+        >
           {header}
-          <main
-            className="fade-in-0 flex flex-1 animate-in flex-col fill-mode-both p-4 duration-300 motion-reduce:animate-none sm:p-6"
-            id="main-content"
-            tabIndex={-1}
-          >
+          <div className="fade-in-0 mx-auto flex w-full max-w-(--app-wrapper-max-width) flex-1 animate-in flex-col fill-mode-both p-4 duration-300 motion-reduce:animate-none sm:p-6">
             {children}
-          </main>
+          </div>
           {footer}
-        </div>
+        </SidebarInset>
       </SidebarProvider>
     </MotionConfig>
   );

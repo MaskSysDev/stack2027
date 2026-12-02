@@ -37,7 +37,7 @@ export function AppHeader01({
   return (
     <header
       className={cn(
-        "flex h-16 shrink-0 items-center gap-2 border-border/60 border-b px-4",
+        "flex h-(--app-header-height) shrink-0 items-center gap-2 border-border/60 border-b px-4",
         className
       )}
     >

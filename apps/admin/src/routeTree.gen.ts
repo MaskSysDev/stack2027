@@ -18,6 +18,7 @@ import { Route as HomeAboutRouteImport } from './routes/_home/about'
 import { Route as HomeContactRouteImport } from './routes/_home/contact'
 import { Route as HomeLoginRouteImport } from './routes/_home/login'
 import { Route as HomeRegisterRouteImport } from './routes/_home/register'
+import { Route as AdminEmBreveSectionRouteImport } from './routes/_admin/em-breve.$section'
 
 const AdminRouteRoute = AdminRouteRouteImport.update({
   id: '/_admin',
@@ -62,6 +63,11 @@ const HomeRegisterRoute = HomeRegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => HomeRoute,
 } as any)
+const AdminEmBreveSectionRoute = AdminEmBreveSectionRouteImport.update({
+  id: '/em-breve/$section',
+  path: '/em-breve/$section',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof HomeContactRoute
   '/login': typeof HomeLoginRoute
   '/register': typeof HomeRegisterRoute
+  '/em-breve/$section': typeof AdminEmBreveSectionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof HomeIndexRoute
@@ -80,6 +87,7 @@ export interface FileRoutesByTo {
   '/contact': typeof HomeContactRoute
   '/login': typeof HomeLoginRoute
   '/register': typeof HomeRegisterRoute
+  '/em-breve/$section': typeof AdminEmBreveSectionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -92,6 +100,7 @@ export interface FileRoutesById {
   '/_home/login': typeof HomeLoginRoute
   '/_home/register': typeof HomeRegisterRoute
   '/_home/': typeof HomeIndexRoute
+  '/_admin/em-breve/$section': typeof AdminEmBreveSectionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -103,6 +112,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/login'
     | '/register'
+    | '/em-breve/$section'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -112,6 +122,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/login'
     | '/register'
+    | '/em-breve/$section'
   id:
     | '__root__'
     | '/_admin'
@@ -123,6 +134,7 @@ export interface FileRouteTypes {
     | '/_home/login'
     | '/_home/register'
     | '/_home/'
+    | '/_admin/em-breve/$section'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -195,17 +207,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HomeRegisterRouteImport
       parentRoute: typeof HomeRoute
     }
+    '/_admin/em-breve/$section': {
+      id: '/_admin/em-breve/$section'
+      path: '/em-breve/$section'
+      fullPath: '/em-breve/$section'
+      preLoaderRoute: typeof AdminEmBreveSectionRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
   }
 }
 
 interface AdminRouteRouteChildren {
   AdminDashboardRoute: typeof AdminDashboardRoute
   AdminUsersRoute: typeof AdminUsersRoute
+  AdminEmBreveSectionRoute: typeof AdminEmBreveSectionRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminDashboardRoute: AdminDashboardRoute,
   AdminUsersRoute: AdminUsersRoute,
+  AdminEmBreveSectionRoute: AdminEmBreveSectionRoute,
 }
 
 const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
