@@ -14,6 +14,7 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -39,7 +40,14 @@ import {
 } from "@stack2027/ui/components/ui/sidebar";
 import { isHrefActive } from "@stack2027/ui/lib/is-href-active";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ChevronRight, ChevronsUpDown, LogOut, User, X } from "lucide-react";
+import {
+  BadgeCheck,
+  ChevronRight,
+  ChevronsUpDown,
+  LogOut,
+  Settings,
+  X,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { type ComponentType, type SVGProps, useCallback } from "react";
 
@@ -203,6 +211,7 @@ const initialsOf = (name: string) =>
     .toUpperCase();
 
 const NavUser = ({ user }: { user: AppSidebar01User }) => {
+  const { isMobile } = useSidebar();
   const initials = initialsOf(user.name);
 
   return (
@@ -212,63 +221,60 @@ const NavUser = ({ user }: { user: AppSidebar01User }) => {
           <DropdownMenuTrigger
             render={
               <SidebarMenuButton
-                aria-label={`Conta de ${user.name}`}
-                className="transition-[width,height,padding,background-color,transform] duration-200 ease-out active:scale-[0.98] data-open:bg-sidebar-accent data-open:text-sidebar-accent-foreground motion-reduce:transition-none"
+                className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
                 size="lg"
-              />
-            }
-          >
-            <Avatar className="size-8 rounded-lg">
-              {user.avatarUrl ? (
-                <AvatarImage alt={user.name} src={user.avatarUrl} />
-              ) : null}
-              <AvatarFallback className="rounded-lg">{initials}</AvatarFallback>
-            </Avatar>
-            <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">{user.name}</span>
-              {user.email ? (
-                <span className="truncate text-muted-foreground text-xs">
-                  {user.email}
-                </span>
-              ) : null}
-            </div>
-            <ChevronsUpDown className="ml-auto size-4 text-muted-foreground" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent
-            align="end"
-            className="min-w-56 rounded-lg duration-200"
-            side="bottom"
-            sideOffset={6}
-          >
-            <DropdownMenuLabel className="p-0 font-normal">
-              <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+              >
                 <Avatar className="size-8 rounded-lg">
-                  {user.avatarUrl ? (
-                    <AvatarImage alt={user.name} src={user.avatarUrl} />
-                  ) : null}
+                  <AvatarImage alt={user.name} src={user.avatarUrl} />
                   <AvatarFallback className="rounded-lg">
                     {initials}
                   </AvatarFallback>
                 </Avatar>
-                <div className="grid flex-1 text-left text-sm leading-tight">
+                <div className="group grid flex-1 text-left text-muted-foreground text-sm leading-tight">
                   <span className="truncate font-medium">{user.name}</span>
-                  {user.email ? (
-                    <span className="truncate text-muted-foreground text-xs">
-                      {user.email}
-                    </span>
-                  ) : null}
+                  <span className="truncate text-xs">{user.email}</span>
                 </div>
-              </div>
-            </DropdownMenuLabel>
+                <ChevronsUpDown className="ml-auto size-4 text-muted-foreground" />
+              </SidebarMenuButton>
+            }
+          />
+          <DropdownMenuContent
+            align="end"
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+            side={isMobile ? "bottom" : "right"}
+            sideOffset={4}
+          >
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="p-0 font-normal">
+                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                  <Avatar className="size-8 rounded-lg">
+                    <AvatarImage alt={user.name} src={user.avatarUrl} />
+                    <AvatarFallback className="rounded-lg">
+                      {initials}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="grid flex-1 text-left text-sm leading-tight">
+                    <span className="truncate font-medium">{user.name}</span>
+                    <span className="truncate text-xs">{user.email}</span>
+                  </div>
+                </div>
+              </DropdownMenuLabel>
+            </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem disabled>
-              <User className="mr-2 size-4" />
-              Conta
-            </DropdownMenuItem>
+            <DropdownMenuGroup>
+              <DropdownMenuItem>
+                <BadgeCheck />
+                Account
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <Settings />
+                Settings
+              </DropdownMenuItem>
+            </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem disabled>
-              <LogOut className="mr-2 size-4" />
-              Sair
+            <DropdownMenuItem>
+              <LogOut />
+              Log out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
