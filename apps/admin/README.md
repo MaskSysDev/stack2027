@@ -25,17 +25,17 @@ apps/admin/
     │   └── site.ts           # Config pública + props de home, header e sidebar
     ├── data/
     │   ├── dashboard.ts      # Indicadores estáticos do dashboard
-    │   ├── session.ts        # Usuário fictício da sidebar
+    │   ├── session.ts        # Usuário fictício da sidebar e do header
     │   └── users.ts          # Usuários fictícios da tabela
     └── routes/
         ├── __root.tsx        # Documento HTML, head (OG/favicon) e ThemeProvider
-        ├── _home.tsx         # Layout pathless das páginas públicas (WebShell01 + slots)
+        ├── _home.tsx         # Layout pathless das páginas públicas (AppShell01 sem sidebar)
         ├── _home/
         │   └── index.tsx     # Home: Hero01 + SectionFeatures01
         ├── login.tsx         # Placeholder da ação de entrar
         ├── register.tsx      # Placeholder da ação de cadastrar
         └── _admin/
-            ├── route.tsx     # Layout pathless: AdminShell01 com slots e estado do menu
+            ├── route.tsx     # Layout pathless: AppShell01 com sidebar, header e menu do usuário
             ├── dashboard.tsx # Indicadores (AdminStatCard)
             └── users.tsx     # Gestão de usuários (UserTable)
 ```
@@ -49,9 +49,9 @@ apps/admin/
 - `/users` — tabela de usuários com estado vazio e campos ausentes preenchidos por `—`.
 - `/login` e `/register` — placeholders das ações de conta exibidas no header da home; serão substituídos quando houver autenticação.
 
-As páginas públicas usam o layout pathless `_home` com `WebShell01`, o mesmo padrão do SiteSys; a home usa `HeaderAuthActions01` no header, com rotas e rótulos em `authActions01Data`. `/login` e `/register` ficam fora desse layout, sem o shell do site.
+As páginas públicas usam o layout pathless `_home` com `AppShell01` sem sidebar, o mesmo padrão do SiteSys; a home usa `HeaderAuthActions01` no header, com rotas e rótulos em `authActions01Data`. `/login` e `/register` ficam fora desse layout, sem o shell do site.
 
-As rotas do painel usam o layout pathless `_admin` com `AdminShell01`: a rota monta os slots `header`/`sidebar` e controla colapso no desktop e drawer no mobile (fechamento por `Esc`, overlay ou navegação).
+As rotas do painel usam o layout pathless `_admin` com `AppShell01`: a rota monta os slots `header`/`sidebar` e controla colapso no desktop e drawer no mobile (fechamento por `Esc`, overlay ou navegação). O `UserMenu01` aparece no rodapé da sidebar e como dropdown no header, com as mesmas ações.
 
 ## Marca e metadados
 

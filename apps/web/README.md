@@ -26,7 +26,7 @@ apps/web/
     │   └── site.ts           # Config pública + props de header, footer, hero e features
     └── routes/
         ├── __root.tsx        # Documento HTML, head (OG/favicon) e ThemeProvider (sem shell)
-        ├── _home.tsx         # Layout pathless: WebShell01 + WebHeader01/WebFooter01
+        ├── _home.tsx         # Layout pathless: AppShell01 + WebHeader01/WebFooter01
         └── _home/
             ├── index.tsx     # Home composta por Hero01 + SectionFeatures01
             ├── about.tsx     # Página placeholder
@@ -42,13 +42,15 @@ apps/web/
 A rota `_home.tsx` monta o shell por **slots**, seguindo o padrão do projeto de referência:
 
 ```tsx
-<WebShell01
+<AppShell01
   header={<WebHeader01 {...header01Data} />}
   footer={<WebFooter01 {...footer01Data} />}
 >
   <Outlet />
-</WebShell01>
+</AppShell01>
 ```
+
+O `AppShell01` sem `sidebar` é o shell público compartilhado com o AdminSys. O `WebHeader01` monta o menu mobile automaticamente a partir dos mesmos `navLinks` do desktop.
 
 A home (`_home/index.tsx`) só compõe blocos — cada um recebe suas próprias props:
 

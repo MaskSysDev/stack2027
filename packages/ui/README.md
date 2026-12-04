@@ -30,7 +30,7 @@ packages/ui/src/
     │   ├── navbar/           # Navbar01 + inc/MainNav01, inc/MobileNav01
     │   ├── footer/           # WebFooter01
     │   ├── sidebar/          # AppSidebar01
-    │   └── shell/            # AppShell01 (sidebar opcional) e WebShell01 (slots)
+    │   └── shell/            # AppShell01 (sidebar opcional ou shell público)
     ├── forms/                # Wrappers integrados ao TanStack Form
     ├── data-table/           # Componentes de tabela com TanStack Table
     └── blocks/               # Hero01, SectionFeatures01 e demais blocos
@@ -43,15 +43,15 @@ packages/ui/src/
 - **`ui/button`** ([button.tsx](./src/components/ui/button.tsx)) — `Button` e `buttonVariants`.
 - **`providers/theme-provider`** ([theme-provider.tsx](./src/components/providers/theme-provider.tsx)) — `ThemeProvider`, `useTheme` e tipo `Theme` com `ScriptOnce` para evitar flash de tema em SSR.
 - **`controls/theme-toggle`** ([theme-toggle.tsx](./src/components/controls/theme-toggle.tsx)) — `ThemeToggle`, botão acessível com suporte a modo compacto (`size="icon"`) ou com rótulo (`showLabel`).
-- **`layouts/shell/app-shell-01`** — shell de slots: com `sidebar` monta o `SidebarProvider` e a coluna ao lado; sem `sidebar` vira um shell público com `header`, conteúdo e `footer`. A rota escolhe o que montar em cada slot.
-- **`layouts/shell/web-shell-01`** — shell de slots (`header`, `footer`, `children`) da home pública; a rota escolhe o que montar.
+- **`layouts/shell/app-shell-01`** — shell de slots: com `sidebar` monta o `SidebarProvider` e a coluna ao lado; sem `sidebar` vira um shell público com `header`, conteúdo e `footer`. A rota escolhe o que montar em cada slot; é o único shell do monorepo.
 - **`layouts/sidebar/app-sidebar-01`** — sidebar do painel com grupos colapsáveis, marca e usuário; recebe `brand`/`navGroups`/`user` e exige `SidebarProvider`. Cada `AppSidebar01NavItem` aceita `icon` tanto no link quanto no sublink.
-- **`layouts/header/app-header-01`** — header do painel com gatilho da sidebar, marca compacta, breadcrumb (`AppBreadcrumb01`) e ações.
+- **`layouts/user-menu-01`** — menu do usuário compartilhado pelo rodapé da sidebar e pelo header; recebe `user`, `trigger`, `items` e a posição (`align`/`side`). O gatilho fica por conta do contexto.
+- **`layouts/header/app-header-01`** — header do painel com gatilho da sidebar, marca compacta no mobile, breadcrumb (`AppBreadcrumb01`) e ações; compõe o `Navbar01` com os slots `left`/`center`/`right`.
 - **`layouts/header/inc/app-breadcrumb-01`** — trilha de navegação derivada do pathname e dos grupos da sidebar.
 - **`layouts/brand/brand-logo-01`** — marca clicável com wordmarks para tema claro/escuro e ícone compacto; recebe `lightSrc`/`darkSrc`/`iconSrc` por props.
-- **`layouts/navbar/navbar-01`** — container de slots `left`/`center`/`right` sobre o `ThreeSlotLayout01`; as laterais ficam ancoradas e o centro ocupa o espaço restante. O tipo `NavbarLink` aceita `icon` em qualquer nível e `items` para um nível de submenu; nos subitens, `description` habilita o painel rico.
-- **`layouts/three-slot-layout-01`** — barra de três slots sem padding nem largura máxima: laterais com largura de conteúdo e centro flexível. Pode ser usada dentro de `CardHeader` e de outras barras.
-- **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks`, opcionalmente `brand`, `actions`, `navPosition` (default `start`) e `className`; monta `Navbar01` e `MainNav01`.
+- **`layouts/navbar/navbar-01`** — container de slots `left`/`center`/`right` sobre o `ThreeSlotLayout01`; as laterais ficam ancoradas e o centro ocupa o espaço restante. O tipo `NavbarLink` aceita `icon` em qualquer nível e `items` para um nível de submenu; nos subitens, `description` habilita o painel rico. Com `contained={false}`, dispensa o `Container` central e ocupa a largura do pai (headers full-width).
+- **`layouts/three-slot-layout-01`** — barra de três slots sem padding nem largura máxima: laterais com largura de conteúdo e centro flexível. Pode ser usada dentro de `CardHeader` e de outras barras. O `centerAlign` (`start`/`center`/`end`, padrão `center`) alinha o conteúdo central.
+- **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks`, opcionalmente `brand`, `actions`, `navPosition` (default `start`) e `className`; monta `Navbar01`, `MainNav01` no desktop e `MobileNav01` com os mesmos links no mobile.
 - **`layouts/footer/web-footer-01`** — rodapé com ano, links internos e links externos; redes sociais aceitam `icon` e usam o rótulo como texto acessível.
 - **`layouts/header/header-auth-actions-01`** — links de entrar/cadastrar no header público, com rótulos e rotas por props.
 - **`layouts/container`**, **`layouts/icons`** e **`layouts/skip-link`** — largura compartilhada, SVGs de marca e link para pular ao conteúdo principal.
@@ -94,9 +94,9 @@ Sem sidebar (rotas públicas do mesmo app):
 
 ## Layout de três slots
 
-`ThreeSlotLayout01` posiciona `left`/`center`/`right` de forma independente: as laterais ficam ancoradas e o centro recebe todo o espaço restante. Os três wrappers existem sempre, então um slot vazio não desloca os outros.
+`ThreeSlotLayout01` posiciona `left`/`center`/`right` de forma independente: as laterais ficam ancoradas e o centro recebe todo o espaço restante. Os três wrappers existem sempre, então um slot vazio não desloca os outros. O `centerAlign` (`start`/`center`/`end`, padrão `center`) decide onde o conteúdo central encosta.
 
-No `Navbar01`, o centro costuma receber `MainNav01`. O `navPosition` do `MainNav01` decide a direção dos links dentro do slot (`start`/`left`, `center` ou `end`/`right`), sem alterar a posição do slot em si.
+No `Navbar01`, o centro costuma receber `MainNav01`. O `navPosition` do `MainNav01` decide a direção dos links dentro do slot (`start`/`left`, `center` ou `end`/`right`), sem alterar a posição do slot em si. Com `contained={false}`, o `Navbar01` deixa de usar o `Container` central e ocupa a largura do pai — é o modo usado pelo `AppHeader01`.
 
 ```tsx
 <Navbar01
