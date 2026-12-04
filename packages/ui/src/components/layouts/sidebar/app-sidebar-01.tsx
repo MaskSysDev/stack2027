@@ -1,5 +1,7 @@
 import type { BrandLogo01Sources } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import { BrandLogo01 } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
+import type { UserMenu01User } from "@stack2027/ui/components/layouts/user-menu-01";
+import { UserMenu01 } from "@stack2027/ui/components/layouts/user-menu-01";
 import {
   Avatar,
   AvatarFallback,
@@ -11,15 +13,6 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@stack2027/ui/components/ui/collapsible";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@stack2027/ui/components/ui/dropdown-menu";
 import { ScrollArea } from "@stack2027/ui/components/ui/scroll-area";
 import {
   Sidebar,
@@ -42,15 +35,9 @@ import {
   isHrefActive,
   isNavigableHref,
 } from "@stack2027/ui/lib/is-href-active";
+import { getUserInitials } from "@stack2027/ui/lib/user-initials";
 import { Link, useRouterState } from "@tanstack/react-router";
-import {
-  BadgeCheck,
-  ChevronLeft,
-  ChevronsUpDown,
-  LogOut,
-  Settings,
-  X,
-} from "lucide-react";
+import { ChevronLeft, ChevronsUpDown, X } from "lucide-react";
 import { motion } from "motion/react";
 import {
   type ComponentType,
@@ -81,11 +68,7 @@ export interface AppSidebar01NavGroup {
 }
 
 /** Usuário exibido no rodapé da sidebar. */
-export interface AppSidebar01User {
-  avatarUrl?: string;
-  email?: string;
-  name: string;
-}
+export type AppSidebar01User = UserMenu01User;
 
 export interface AppSidebar01Props {
   /** Caminhos da marca (SVGs por tema). */
@@ -268,89 +251,42 @@ const ChildMenuItem = ({
   );
 };
 
-const initialsOf = (name: string) =>
-  name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
 const NavUser = ({ user }: { user: AppSidebar01User }) => {
   const { isMobile } = useSidebar();
-  const initials = initialsOf(user.name);
+  const initials = getUserInitials(user.name);
 
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            render={
-              <SidebarMenuButton
-                className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
-                size="lg"
-              >
-                <Avatar className="size-8 rounded-lg">
-                  <AvatarImage alt={user.name} src={user.avatarUrl} />
-                  <AvatarFallback className="rounded-lg">
-                    {initials}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="grid flex-1 text-left text-muted-foreground text-sm leading-tight">
-                  <span className="truncate font-medium">{user.name}</span>
-                  {user.email ? (
-                    <span className="truncate text-xs">{user.email}</span>
-                  ) : null}
-                </div>
-                <ChevronsUpDown
-                  aria-hidden="true"
-                  className="ml-auto size-4 text-muted-foreground"
-                />
-              </SidebarMenuButton>
-            }
-          />
-          <DropdownMenuContent
-            align="end"
-            className="w-(--anchor-width) min-w-56 rounded-lg"
-            side={isMobile ? "bottom" : "right"}
-            sideOffset={4}
-          >
-            <DropdownMenuGroup>
-              <DropdownMenuLabel className="p-0 font-normal">
-                <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                  <Avatar className="size-8 rounded-lg">
-                    <AvatarImage alt={user.name} src={user.avatarUrl} />
-                    <AvatarFallback className="rounded-lg">
-                      {initials}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-medium">{user.name}</span>
-                    {user.email ? (
-                      <span className="truncate text-xs">{user.email}</span>
-                    ) : null}
-                  </div>
-                </div>
-              </DropdownMenuLabel>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <BadgeCheck />
-                Conta
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <Settings />
-                Configurações
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOut />
-              Sair
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <UserMenu01
+          align="end"
+          contentClassName="w-(--anchor-width)"
+          side={isMobile ? "bottom" : "right"}
+          trigger={
+            <SidebarMenuButton
+              className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
+              size="lg"
+            >
+              <Avatar className="size-8 rounded-lg">
+                <AvatarImage alt={user.name} src={user.avatarUrl} />
+                <AvatarFallback className="rounded-lg">
+                  {initials}
+                </AvatarFallback>
+              </Avatar>
+              <div className="grid flex-1 text-left text-muted-foreground text-sm leading-tight">
+                <span className="truncate font-medium">{user.name}</span>
+                {user.email ? (
+                  <span className="truncate text-xs">{user.email}</span>
+                ) : null}
+              </div>
+              <ChevronsUpDown
+                aria-hidden="true"
+                className="ml-auto size-4 text-muted-foreground"
+              />
+            </SidebarMenuButton>
+          }
+          user={user}
+        />
       </SidebarMenuItem>
     </SidebarMenu>
   );
