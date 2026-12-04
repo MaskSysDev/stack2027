@@ -2,6 +2,7 @@ import type { BrandLogo01Props } from "@stack2027/ui/components/layouts/brand/br
 import { BrandLogo01 } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import type { MainNav01Props } from "@stack2027/ui/components/layouts/navbar/inc/main-nav-01";
 import { MainNav01 } from "@stack2027/ui/components/layouts/navbar/inc/main-nav-01";
+import { MobileNav01 } from "@stack2027/ui/components/layouts/navbar/inc/mobile-nav-01";
 import type { NavbarLink } from "@stack2027/ui/components/layouts/navbar/navbar-01";
 import { Navbar01 } from "@stack2027/ui/components/layouts/navbar/navbar-01";
 import { cn } from "@stack2027/ui/lib/utils";
@@ -23,7 +24,10 @@ export interface WebHeader01Props {
   siteName?: string;
 }
 
-/** Header sticky do site público, composto a partir de slots de navegação. */
+/**
+ * Header sticky do site público, composto a partir de slots de navegação.
+ * Monta o menu mobile a partir dos mesmos `navLinks` da navegação desktop.
+ */
 export function WebHeader01({
   actions,
   brand,
@@ -37,7 +41,7 @@ export function WebHeader01({
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 flex h-16 w-full items-center border-border/80 border-b bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/50",
+        "sticky top-0 z-50 flex h-(--app-header-height) w-full items-center border-border/80 border-b bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/50",
         className
       )}
     >
@@ -63,7 +67,12 @@ export function WebHeader01({
             )
           )
         }
-        right={actions}
+        right={
+          <>
+            {actions}
+            {navLinks.length > 0 ? <MobileNav01 links={navLinks} /> : null}
+          </>
+        }
       />
     </header>
   );
