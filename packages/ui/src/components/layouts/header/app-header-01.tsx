@@ -1,6 +1,7 @@
 import type { BrandLogo01Sources } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import { BrandLogo01 } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import { AppBreadcrumb01 } from "@stack2027/ui/components/layouts/header/inc/app-breadcrumb-01";
+import { Navbar01 } from "@stack2027/ui/components/layouts/navbar/navbar-01";
 import type { AppSidebar01NavGroup } from "@stack2027/ui/components/layouts/sidebar/app-sidebar-01";
 import { Separator } from "@stack2027/ui/components/ui/separator";
 import { SidebarTrigger } from "@stack2027/ui/components/ui/sidebar";
@@ -24,8 +25,10 @@ export interface AppHeader01Props {
 }
 
 /**
- * Header do painel com gatilho da sidebar, marca compacta, breadcrumb e ações.
- * Com `showSidebarTrigger`, precisa estar dentro de um `SidebarProvider`.
+ * Header do painel com gatilho da sidebar, marca compacta no mobile,
+ * breadcrumb no desktop e ações. Compõe o `Navbar01` com os slots
+ * `left`/`center`/`right`. Com `showSidebarTrigger`, precisa estar dentro de um
+ * `SidebarProvider`.
  */
 export function AppHeader01({
   actions,
@@ -37,23 +40,37 @@ export function AppHeader01({
   return (
     <header
       className={cn(
-        "flex h-(--app-header-height) shrink-0 items-center gap-2 border-border/60 border-b px-4",
+        "flex h-(--app-header-height) shrink-0 items-center border-border/60 border-b",
         className
       )}
     >
-      {showSidebarTrigger ? (
-        <>
-          <SidebarTrigger className="-ml-1" />
-          <Separator className="mx-2 hidden md:block" orientation="vertical" />
-        </>
-      ) : null}
-      <div className="md:hidden">
-        <BrandLogo01 brand={brand} compact />
-      </div>
-      <div className="hidden md:block">
-        <AppBreadcrumb01 brand={brand} navGroups={navGroups} />
-      </div>
-      <div className="ml-auto flex items-center gap-2">{actions}</div>
+      <Navbar01
+        center={
+          <div className="hidden md:block">
+            <AppBreadcrumb01 brand={brand} navGroups={navGroups} />
+          </div>
+        }
+        centerAlign="start"
+        className="px-4"
+        contained={false}
+        left={
+          <>
+            {showSidebarTrigger ? (
+              <>
+                <SidebarTrigger className="-ml-1" />
+                <Separator
+                  className="mx-2 hidden md:block"
+                  orientation="vertical"
+                />
+              </>
+            ) : null}
+            <div className="md:hidden">
+              <BrandLogo01 brand={brand} compact />
+            </div>
+          </>
+        }
+        right={actions}
+      />
     </header>
   );
 }
