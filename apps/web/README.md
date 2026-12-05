@@ -25,7 +25,7 @@ apps/web/
     ├── config/
     │   └── site.ts           # Config pública + props de header, footer, hero e features
     └── routes/
-        ├── __root.tsx        # Documento HTML, head (OG/favicon) e ThemeProvider (sem shell)
+        ├── __root.tsx        # RootDocument + createSiteHead, ThemeProvider e estados de rota (sem shell)
         ├── _home.tsx         # Layout pathless: AppShell01 + WebHeader01/WebFooter01
         └── _home/
             ├── index.tsx     # Home composta por Hero01 + SectionFeatures01
@@ -50,7 +50,7 @@ A rota `_home.tsx` monta o shell por **slots**, seguindo o padrão do projeto de
 </AppShell01>
 ```
 
-O `AppShell01` sem `sidebar` é o shell público compartilhado com o AdminSys. O `WebHeader01` monta o menu mobile automaticamente a partir dos mesmos `navLinks` do desktop.
+O `AppShell01` sem `sidebar` é o shell público compartilhado com o AdminSys. O `WebHeader01` compõe `HeaderBar01` (sticky) + `Navbar01` e monta o menu mobile automaticamente a partir dos mesmos `navLinks` do desktop, agora em um `Sheet` lateral com foco preso e fechamento ao navegar.
 
 A home (`_home/index.tsx`) só compõe blocos — cada um recebe suas próprias props:
 
@@ -63,7 +63,7 @@ Todos os dados ficam em `src/config/site.ts`, incluindo os ícones de marca das 
 
 ## Marca e metadados
 
-`brand01Data` aponta os SVGs de `public/assets/images/logo`. O `BrandLogo01` alterna `logo-dark.svg` no tema claro e `logo-light.svg` no tema escuro; o ícone compacto vem de `assets/images/icon/icon.svg`. `__root.tsx` usa `/banner.png` em `og:image` e `twitter:image`, além de registrar os links de favicon.
+`brand01Data` aponta os SVGs de `public/assets/images/logo`. O `BrandLogo01` alterna `logo-dark.svg` no tema claro e `logo-light.svg` no tema escuro; o ícone compacto vem de `assets/images/icon/icon.svg`. O root usa `createSiteHead` com `/banner.png` em `og:image` e `twitter:image`, além de registrar os links de favicon; `RootDocument` centraliza `<html>`, `HeadContent` e `Scripts`, e os estados de 404/erro vêm de `RouteNotFound01`/`RouteError01`.
 
 ---
 
@@ -98,5 +98,6 @@ A aplicação sobe por padrão em `http://localhost:3001`.
 
 - **Primitivas compartilhadas** ficam em `packages/ui`; **componentes exclusivos do app web** devem ser criados em `src/components/` (usando o alias `@/*`).
 - `src/config/site.ts` é a fonte da verdade dos dados públicos do SiteSys. É incluída no bundle do cliente: nunca inserir secrets, tokens, dados privados ou informações de tenant.
-- Adicionar uma seção à home = criar um bloco em `packages/ui` e compor na rota (ou trocar as props em `src/config/site.ts`). Páginas sem conteúdo definitivo usam `PagePlaceholder`.
+- Adicionar uma seção à home = criar um bloco em `packages/ui` e compor na rota (ou trocar as props em `src/config/site.ts`). Páginas sem conteúdo definitivo usam `PagePlaceholder`; 404/erro no root usam `RouteNotFound01`/`RouteError01`.
+- **Largura no site público:** os blocos aplicam `Container size="2xl"` por conta própria; o shell sem sidebar não limita a largura. No painel, o shell já entrega `max-w-(--app-wrapper-max-width)` e a página não usa `Container`.
 - **Variáveis de ambiente (Varlock):** o plugin do Varlock em [vite.config.ts](./vite.config.ts) será ativado junto com `.env.schema` quando este app passar a consumir configurações de servidor/API.

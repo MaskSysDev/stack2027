@@ -1,5 +1,5 @@
 import { cn } from "@stack2027/ui/lib/utils";
-import { Link } from "@tanstack/react-router";
+import { Link, type LinkProps } from "@tanstack/react-router";
 
 /** Caminhos dos SVGs de marca por tema. */
 export interface BrandLogo01Sources {
@@ -24,6 +24,8 @@ export interface BrandLogo01Props {
   className?: string;
   /** Segmento exibido: wordmark completo ou só o ícone. */
   compact?: boolean;
+  /** Rota do link da marca. Padrão: `/`. */
+  to?: LinkProps["to"];
 }
 
 /** Marca clicável com wordmarks distintos para tema claro e escuro. */
@@ -31,6 +33,7 @@ export function BrandLogo01({
   brand,
   className,
   compact = false,
+  to = "/",
 }: BrandLogo01Props) {
   const { alt, darkSrc, height, iconSrc, lightSrc, width } = brand;
 
@@ -41,7 +44,7 @@ export function BrandLogo01({
         "flex shrink-0 items-center rounded-md outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring/50",
         className
       )}
-      to="/"
+      to={to}
     >
       {compact ? (
         <img alt="" className="size-8" height={32} src={iconSrc} width={32} />

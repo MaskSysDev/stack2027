@@ -14,7 +14,7 @@ export interface WebFooter01Props {
   /** Links internos do rodapé. */
   links?: readonly { href: string; label: string }[];
   /** Nome exibido no copyright. */
-  siteName?: string;
+  siteName: string;
   /** Links externos/redes sociais. */
   socialLinks?: readonly WebFooterSocialLink[];
   /** Ano do copyright. Padrão: ano atual. */
@@ -24,7 +24,7 @@ export interface WebFooter01Props {
 /** Rodapé simples do site público. */
 export function WebFooter01({
   links = [],
-  siteName = "SiteSys",
+  siteName,
   socialLinks = [],
   year = new Date().getFullYear(),
 }: WebFooter01Props) {
