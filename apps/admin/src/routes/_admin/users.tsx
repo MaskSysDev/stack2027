@@ -1,3 +1,4 @@
+import { PageHeader01 } from "@stack2027/ui/components/blocks/page-header-01";
 import { UserTable } from "@stack2027/ui/components/blocks/user-table";
 import { Button } from "@stack2027/ui/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
@@ -11,17 +12,15 @@ export const Route = createFileRoute("/_admin/users")({
 function UsersPage() {
   return (
     <section className="space-y-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <h1 className="font-semibold text-2xl">Usuários</h1>
-          <p className="text-muted-foreground text-sm">
-            Gestão de usuários com dados estáticos de exemplo.
-          </p>
-        </div>
-        <Button disabled type="button">
-          Novo usuário
-        </Button>
-      </header>
+      <PageHeader01
+        actions={
+          <Button disabled type="button">
+            Novo usuário
+          </Button>
+        }
+        description="Gestão de usuários com dados estáticos de exemplo."
+        title="Usuários"
+      />
 
       <div className="rounded-xl border border-border/60 bg-card p-4 shadow-sm">
         <UserTable users={mockUsers} />

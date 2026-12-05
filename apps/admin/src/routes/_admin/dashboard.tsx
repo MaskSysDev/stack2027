@@ -1,5 +1,6 @@
 import { ActivityFeed } from "@stack2027/ui/components/blocks/activity-feed";
 import { AdminStatCard } from "@stack2027/ui/components/blocks/admin-stat-card";
+import { PageHeader01 } from "@stack2027/ui/components/blocks/page-header-01";
 import { StatList } from "@stack2027/ui/components/blocks/stat-list";
 import { createFileRoute } from "@tanstack/react-router";
 import {
@@ -26,12 +27,10 @@ function DashboardPage() {
 
   return (
     <section className="space-y-6">
-      <header className="space-y-1">
-        <h1 className="font-semibold text-2xl">Visão geral</h1>
-        <p className="text-muted-foreground text-sm">
-          Indicadores de exemplo. Os valores virão da API quando integrada.
-        </p>
-      </header>
+      <PageHeader01
+        description="Indicadores de exemplo. Os valores virão da API quando integrada."
+        title="Visão geral"
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {metrics.map((metric) => (
