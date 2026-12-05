@@ -1,11 +1,11 @@
 import type { BrandLogo01Props } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import { BrandLogo01 } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
+import { HeaderBar01 } from "@stack2027/ui/components/layouts/header/header-bar-01";
 import type { MainNav01Props } from "@stack2027/ui/components/layouts/navbar/inc/main-nav-01";
 import { MainNav01 } from "@stack2027/ui/components/layouts/navbar/inc/main-nav-01";
 import { MobileNav01 } from "@stack2027/ui/components/layouts/navbar/inc/mobile-nav-01";
 import type { NavbarLink } from "@stack2027/ui/components/layouts/navbar/navbar-01";
 import { Navbar01 } from "@stack2027/ui/components/layouts/navbar/navbar-01";
-import { cn } from "@stack2027/ui/lib/utils";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
@@ -39,12 +39,7 @@ export function WebHeader01({
   const displayName = siteName?.trim();
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 flex h-(--app-header-height) w-full items-center border-border/80 border-b bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/50",
-        className
-      )}
-    >
+    <HeaderBar01 className={className} sticky>
       <Navbar01
         center={
           <MainNav01
@@ -74,6 +69,6 @@ export function WebHeader01({
           </>
         }
       />
-    </header>
+    </HeaderBar01>
   );
 }

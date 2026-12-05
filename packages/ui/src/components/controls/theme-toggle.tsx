@@ -16,7 +16,7 @@ interface ThemeToggleProps extends VariantProps<typeof buttonVariants> {
 /** Alterna o tema entre claro e escuro usando o ThemeProvider do design system. */
 export function ThemeToggle({
   className,
-  label = "Toggle theme",
+  label = "Alternar tema",
   showLabel = false,
   size,
   variant = "outline",

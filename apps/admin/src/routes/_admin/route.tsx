@@ -26,7 +26,7 @@ function AdminLayout() {
         <AppHeader01
           actions={
             <>
-              <ThemeToggle label="Alternar tema" />
+              <ThemeToggle variant="ghost" />
               <UserMenu01
                 align="end"
                 contentClassName="w-60"

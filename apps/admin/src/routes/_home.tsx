@@ -22,7 +22,7 @@ function HomeLayout() {
           actions={
             <>
               <HeaderAuthActions01 {...authActions01Data} />
-              <ThemeToggle />
+              <ThemeToggle variant="ghost" />
             </>
           }
         />

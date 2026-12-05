@@ -1,11 +1,11 @@
 import type { BrandLogo01Sources } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import { BrandLogo01 } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
+import { HeaderBar01 } from "@stack2027/ui/components/layouts/header/header-bar-01";
 import { AppBreadcrumb01 } from "@stack2027/ui/components/layouts/header/inc/app-breadcrumb-01";
 import { Navbar01 } from "@stack2027/ui/components/layouts/navbar/navbar-01";
 import type { AppSidebar01NavGroup } from "@stack2027/ui/components/layouts/sidebar/app-sidebar-01";
 import { Separator } from "@stack2027/ui/components/ui/separator";
 import { SidebarTrigger } from "@stack2027/ui/components/ui/sidebar";
-import { cn } from "@stack2027/ui/lib/utils";
 import type { ReactNode } from "react";
 
 export interface AppHeader01Props {
@@ -38,12 +38,7 @@ export function AppHeader01({
   showSidebarTrigger = true,
 }: AppHeader01Props) {
   return (
-    <header
-      className={cn(
-        "flex h-(--app-header-height) shrink-0 items-center border-border/60 border-b",
-        className
-      )}
-    >
+    <HeaderBar01 className={className}>
       <Navbar01
         center={
           <div className="hidden md:block">
@@ -57,7 +52,11 @@ export function AppHeader01({
           <>
             {showSidebarTrigger ? (
               <>
-                <SidebarTrigger className="-ml-1" />
+                <SidebarTrigger
+                  aria-label="Alternar barra lateral"
+                  className="-ml-1"
+                  size="icon"
+                />
                 <Separator
                   className="mx-2 hidden md:block"
                   orientation="vertical"
@@ -71,6 +70,6 @@ export function AppHeader01({
         }
         right={actions}
       />
-    </header>
+    </HeaderBar01>
   );
 }
