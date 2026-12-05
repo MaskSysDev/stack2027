@@ -29,10 +29,10 @@ interface SiteLink {
 }
 
 interface SiteNavLink extends Omit<SiteLink, "href"> {
+  children?: readonly SiteNavLink[];
   description?: string;
   href?: string;
   icon?: ComponentType<SVGProps<SVGSVGElement>>;
-  items?: readonly SiteNavLink[];
 }
 
 interface SiteMetadata {
@@ -84,8 +84,7 @@ export const siteConfig = {
     { href: "/about", label: "Sobre" },
     { href: "/contact", label: "Contato" },
     {
-      label: "Painel",
-      items: [
+      children: [
         {
           description: "Visão geral e métricas",
           href: "/dashboard",
@@ -99,6 +98,7 @@ export const siteConfig = {
           label: "Usuários",
         },
       ],
+      label: "Painel",
     },
   ],
 } as const satisfies SiteConfig;

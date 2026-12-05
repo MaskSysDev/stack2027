@@ -100,7 +100,7 @@ const MainNavItem = ({
   pathname: string;
 }) => {
   const Icon = link.icon;
-  const items = link.items ?? [];
+  const items = link.children ?? [];
 
   if (items.length === 0) {
     const targetHref = isNavigableHref(link.href) ? link.href : undefined;

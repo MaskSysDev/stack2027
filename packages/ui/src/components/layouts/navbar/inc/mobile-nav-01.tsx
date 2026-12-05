@@ -7,6 +7,15 @@ import {
   CollapsibleTrigger,
 } from "@stack2027/ui/components/ui/collapsible";
 import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@stack2027/ui/components/ui/sheet";
+import {
   isHrefActive,
   isNavigableHref,
 } from "@stack2027/ui/lib/is-href-active";
@@ -14,8 +23,6 @@ import { cn } from "@stack2027/ui/lib/utils";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronLeft, Menu, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-
-const MOBILE_MENU_ID = "web-mobile-menu-01";
 
 const linkClassName =
   "inline-flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground";
@@ -110,7 +117,7 @@ const MobileNavItem = ({
   pathname: string;
 }) => {
   const Icon = link.icon;
-  const items = link.items ?? [];
+  const items = link.children ?? [];
 
   if (items.length === 0) {
     const targetHref = isNavigableHref(link.href) ? link.href : undefined;
@@ -154,88 +161,79 @@ export interface MobileNav01Props {
   links?: readonly NavbarLink[];
 }
 
-/** Botão e painel do menu mobile, com fechamento por Esc e troca de rota. */
+/**
+ * Menu mobile em `Sheet` lateral: foco preso, `Esc` e overlay do Base UI,
+ * fechamento ao navegar e botão de fechar próprio em pt-BR.
+ */
 export function MobileNav01({ links = [] }: MobileNav01Props) {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
 
-  const handleToggleMenu = useCallback(() => {
-    setMenuOpen((prev) => !prev);
+  const handleClose = useCallback(() => {
+    setOpen(false);
   }, []);
 
-  const handleCloseMenu = useCallback(() => {
-    setMenuOpen(false);
-  }, []);
-
-  // Fecha o menu ao navegar, inclusive por histórico do navegador
+  // Fecha o menu ao navegar, inclusive por histórico do navegador.
   const lastPathname = useRef(pathname);
   useEffect(() => {
     if (lastPathname.current !== pathname) {
       lastPathname.current = pathname;
-      setMenuOpen(false);
+      setOpen(false);
     }
   }, [pathname]);
 
-  useEffect(() => {
-    if (!menuOpen) {
-      return;
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [menuOpen]);
-
   return (
-    <>
-      <Button
-        aria-controls={MOBILE_MENU_ID}
-        aria-expanded={menuOpen}
-        aria-label={
-          menuOpen ? "Fechar menu de navegação" : "Abrir menu de navegação"
+    <Sheet onOpenChange={setOpen} open={open}>
+      <SheetTrigger
+        render={
+          <Button
+            aria-label="Abrir menu de navegação"
+            className="md:hidden"
+            size="icon"
+            type="button"
+            variant="ghost"
+          />
         }
-        className="md:hidden"
-        onClick={handleToggleMenu}
-        size="icon"
-        type="button"
-        variant="outline"
       >
-        {menuOpen ? (
-          <X aria-hidden="true" className="size-4" />
-        ) : (
-          <Menu aria-hidden="true" className="size-4" />
-        )}
-      </Button>
-
-      {/* Sempre no DOM para manter aria-controls válido */}
-      <div
-        className={cn(
-          "absolute inset-x-0 top-full border-border/60 border-t bg-background px-4 py-3 shadow-md md:hidden",
-          menuOpen ? "block" : "hidden"
-        )}
-        id={MOBILE_MENU_ID}
-      >
+        <Menu aria-hidden="true" className="size-4" />
+      </SheetTrigger>
+      <SheetContent className="md:hidden" showCloseButton={false} side="right">
+        <SheetHeader className="flex-row items-center justify-between gap-2 border-border/60 border-b">
+          <div className="space-y-0.5">
+            <SheetTitle>Menu</SheetTitle>
+            <SheetDescription className="sr-only">
+              Navegação do site
+            </SheetDescription>
+          </div>
+          <SheetClose
+            render={
+              <Button
+                aria-label="Fechar menu"
+                size="icon"
+                type="button"
+                variant="ghost"
+              />
+            }
+          >
+            <X aria-hidden="true" className="size-4" />
+          </SheetClose>
+        </SheetHeader>
         <nav
           aria-label="Navegação mobile"
-          className="mx-auto flex max-w-screen-2xl flex-col gap-1"
+          className="flex flex-col gap-1 overflow-y-auto p-4"
         >
           {links.map((link) => (
             <MobileNavItem
               key={linkKey(link)}
               link={link}
-              onNavigate={handleCloseMenu}
+              onNavigate={handleClose}
               pathname={pathname}
             />
           ))}
         </nav>
-      </div>
-    </>
+      </SheetContent>
+    </Sheet>
   );
 }

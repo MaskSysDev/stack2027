@@ -35,31 +35,15 @@ import {
   isHrefActive,
   isNavigableHref,
 } from "@stack2027/ui/lib/is-href-active";
+import type { NavItem } from "@stack2027/ui/lib/nav";
 import { getUserInitials } from "@stack2027/ui/lib/user-initials";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronLeft, ChevronsUpDown, X } from "lucide-react";
 import { motion } from "motion/react";
-import {
-  type ComponentType,
-  type SVGProps,
-  useCallback,
-  useEffect,
-  useState,
-} from "react";
+import { useCallback, useEffect, useState } from "react";
 
 /** Item de navegação da sidebar. */
-export interface AppSidebar01NavItem {
-  /** Subitens exibidos em um menu colapsável. */
-  children?: readonly AppSidebar01NavItem[];
-  /** Aberto por padrão quando tem subitens. */
-  defaultOpen?: boolean;
-  /** Rota de destino (opcional em itens que apenas agrupam subitens). */
-  href?: string;
-  /** Ícone exibido antes do rótulo. */
-  icon?: ComponentType<SVGProps<SVGSVGElement>>;
-  /** Texto exibido no menu. */
-  label: string;
-}
+export type AppSidebar01NavItem = NavItem;
 
 /** Grupo de navegação da sidebar. */
 export interface AppSidebar01NavGroup {
