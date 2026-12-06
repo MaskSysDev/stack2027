@@ -13,6 +13,8 @@ export interface HeaderAuthActions01Props {
   registerHref?: string;
   /** Rótulo do cadastro. */
   registerLabel?: string;
+  /** Exibe o rótulo do cadastro por extenso em qualquer largura (ex.: rodapé mobile). */
+  showLabels?: boolean;
 }
 
 /** Ações de conta do header público — apenas links, sem integração de auth. */
@@ -21,6 +23,7 @@ export function HeaderAuthActions01({
   loginLabel = "Entrar",
   registerHref = "/register",
   registerLabel = "Criar conta",
+  showLabels = false,
   className,
 }: HeaderAuthActions01Props) {
   return (
@@ -32,8 +35,13 @@ export function HeaderAuthActions01({
         {loginLabel}
       </Link>
       <Link className={buttonVariants()} to={registerHref}>
-        <UserPlus aria-hidden="true" className="size-3.5 sm:hidden" />
-        <span className="sr-only sm:not-sr-only">{registerLabel}</span>
+        <UserPlus
+          aria-hidden="true"
+          className={showLabels ? "size-3.5" : "size-3.5 sm:hidden"}
+        />
+        <span className={showLabels ? undefined : "sr-only sm:not-sr-only"}>
+          {registerLabel}
+        </span>
       </Link>
     </nav>
   );

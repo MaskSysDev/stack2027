@@ -16,6 +16,8 @@ export interface WebHeader01Props {
   brand?: BrandLogo01Props["brand"];
   /** Classes extras aplicadas ao `<header>`. */
   className?: string;
+  /** Conteúdo opcional do rodapé do menu mobile (ex.: ações de conta). */
+  mobileFooter?: ReactNode;
   /** Links exibidos na navegação desktop e mobile. */
   navLinks?: readonly NavbarLink[];
   /** Direção dos links dentro do slot central. */
@@ -33,6 +35,7 @@ export function WebHeader01({
   brand,
   className,
   navLinks = [],
+  mobileFooter,
   navPosition = "start",
   siteName,
 }: WebHeader01Props) {
@@ -65,7 +68,14 @@ export function WebHeader01({
         right={
           <>
             {actions}
-            {navLinks.length > 0 ? <MobileNav01 links={navLinks} /> : null}
+            {navLinks.length > 0 ? (
+              <MobileNav01
+                brand={brand}
+                footer={mobileFooter}
+                links={navLinks}
+                siteName={displayName}
+              />
+            ) : null}
           </>
         }
       />

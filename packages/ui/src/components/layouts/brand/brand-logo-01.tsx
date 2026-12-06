@@ -24,6 +24,8 @@ export interface BrandLogo01Props {
   className?: string;
   /** Segmento exibido: wordmark completo ou só o ícone. */
   compact?: boolean;
+  /** Ação executada ao clicar na marca (ex.: fechar o menu mobile). */
+  onClick?: () => void;
   /** Rota do link da marca. Padrão: `/`. */
   to?: LinkProps["to"];
 }
@@ -33,6 +35,7 @@ export function BrandLogo01({
   brand,
   className,
   compact = false,
+  onClick,
   to = "/",
 }: BrandLogo01Props) {
   const { alt, darkSrc, height, iconSrc, lightSrc, width } = brand;
@@ -44,6 +47,7 @@ export function BrandLogo01({
         "flex shrink-0 items-center rounded-md outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring/50",
         className
       )}
+      onClick={onClick}
       to={to}
     >
       {compact ? (

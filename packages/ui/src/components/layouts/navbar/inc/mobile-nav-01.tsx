@@ -1,3 +1,5 @@
+import type { BrandLogo01Sources } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
+import { BrandLogo01 } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import { NavMenuLink01 } from "@stack2027/ui/components/layouts/navbar/inc/nav-menu-link-01";
 import type { NavbarLink } from "@stack2027/ui/components/layouts/navbar/navbar-01";
 import { Button } from "@stack2027/ui/components/ui/button";
@@ -11,6 +13,7 @@ import {
   SheetClose,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -22,7 +25,13 @@ import {
 import { cn } from "@stack2027/ui/lib/utils";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronLeft, Menu, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
 const linkClassName =
   "inline-flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground";
@@ -157,15 +166,27 @@ const MobileNavItem = ({
 };
 
 export interface MobileNav01Props {
+  /** Marca exibida no topo do menu; assume o lugar do título. */
+  brand?: BrandLogo01Sources;
+  /** Rodapé opcional (ex.: ações de conta), fechado ao clicar. */
+  footer?: ReactNode;
   /** Links exibidos no menu mobile. */
   links?: readonly NavbarLink[];
+  /** Nome exibido como marca quando não há `brand`. */
+  siteName?: string;
 }
 
 /**
- * Menu mobile em `Sheet` lateral: foco preso, `Esc` e overlay do Base UI,
- * fechamento ao navegar e botão de fechar próprio em pt-BR.
+ * Menu mobile em `Sheet` lateral com a mesma anatomia da sidebar: marca e
+ * fechar no topo, navegação rolável e rodapé opcional. Foco preso, `Esc` e
+ * overlay vêm do Base UI; o menu fecha ao navegar.
  */
-export function MobileNav01({ links = [] }: MobileNav01Props) {
+export function MobileNav01({
+  brand,
+  footer,
+  links = [],
+  siteName,
+}: MobileNav01Props) {
   const [open, setOpen] = useState(false);
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
@@ -184,6 +205,24 @@ export function MobileNav01({ links = [] }: MobileNav01Props) {
     }
   }, [pathname]);
 
+  const displayName = siteName?.trim();
+  const hasBrand = Boolean(brand || displayName);
+
+  let brandContent: ReactNode = null;
+  if (brand) {
+    brandContent = <BrandLogo01 brand={brand} onClick={handleClose} />;
+  } else if (displayName) {
+    brandContent = (
+      <Link
+        className="font-semibold text-foreground text-lg tracking-tight hover:opacity-80"
+        onClick={handleClose}
+        to="/"
+      >
+        {displayName}
+      </Link>
+    );
+  }
+
   return (
     <Sheet onOpenChange={setOpen} open={open}>
       <SheetTrigger
@@ -199,19 +238,22 @@ export function MobileNav01({ links = [] }: MobileNav01Props) {
       >
         <Menu aria-hidden="true" className="size-4" />
       </SheetTrigger>
-      <SheetContent className="md:hidden" showCloseButton={false} side="right">
-        <SheetHeader className="flex-row items-center justify-between gap-2 border-border/60 border-b">
-          <div className="space-y-0.5">
-            <SheetTitle>Menu</SheetTitle>
-            <SheetDescription className="sr-only">
-              Navegação do site
-            </SheetDescription>
-          </div>
+      <SheetContent
+        className="gap-0 p-0 md:hidden"
+        showCloseButton={false}
+        side="right"
+      >
+        <SheetHeader className="flex h-(--app-header-height) flex-row items-center justify-between gap-2 border-border/60 border-b p-0 pr-2 pl-4 dark:bg-primary">
+          {brandContent}
+          <SheetTitle className={cn(hasBrand && "sr-only")}>Menu</SheetTitle>
+          <SheetDescription className="sr-only">
+            Navegação do site
+          </SheetDescription>
           <SheetClose
             render={
               <Button
                 aria-label="Fechar menu"
-                size="icon"
+                size="icon-sm"
                 type="button"
                 variant="ghost"
               />
@@ -222,7 +264,7 @@ export function MobileNav01({ links = [] }: MobileNav01Props) {
         </SheetHeader>
         <nav
           aria-label="Navegação mobile"
-          className="flex flex-col gap-1 overflow-y-auto p-4"
+          className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto p-4"
         >
           {links.map((link) => (
             <MobileNavItem
@@ -233,6 +275,14 @@ export function MobileNav01({ links = [] }: MobileNav01Props) {
             />
           ))}
         </nav>
+        {footer ? (
+          <SheetFooter
+            className="border-border/60 border-t p-4"
+            onClick={handleClose}
+          >
+            {footer}
+          </SheetFooter>
+        ) : null}
       </SheetContent>
     </Sheet>
   );
