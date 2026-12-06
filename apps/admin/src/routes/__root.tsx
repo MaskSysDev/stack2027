@@ -4,7 +4,7 @@ import {
 } from "@stack2027/ui/components/blocks/route-state-01";
 import { RootDocument } from "@stack2027/ui/components/layouts/root-document";
 import { ThemeProvider } from "@stack2027/ui/components/providers/theme-provider";
-import { Button } from "@stack2027/ui/components/ui/button";
+import { Button, buttonVariants } from "@stack2027/ui/components/ui/button";
 import { createSiteHead } from "@stack2027/ui/lib/create-site-head";
 import {
   createRootRoute,
@@ -27,10 +27,13 @@ function RootNotFoundComponent() {
   return (
     <RouteNotFound01
       actions={
-        <Button render={<Link to="/dashboard" />} variant="outline">
+        <Link
+          className={buttonVariants({ variant: "outline" })}
+          to="/dashboard"
+        >
           <LayoutDashboard aria-hidden="true" data-icon="inline-start" />
           Ir para o dashboard
-        </Button>
+        </Link>
       }
     />
   );

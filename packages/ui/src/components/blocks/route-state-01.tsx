@@ -1,5 +1,5 @@
 import { PagePlaceholder } from "@stack2027/ui/components/blocks/page-placeholder";
-import { Button } from "@stack2027/ui/components/ui/button";
+import { Button, buttonVariants } from "@stack2027/ui/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, House, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
@@ -26,10 +26,10 @@ export function RouteNotFound01({
     <PagePlaceholder
       actions={
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <Button render={<Link to="/" />}>
+          <Link className={buttonVariants()} to="/">
             <House aria-hidden="true" data-icon="inline-start" />
             Ir para o início
-          </Button>
+          </Link>
           {actions}
         </div>
       }
