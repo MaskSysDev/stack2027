@@ -56,9 +56,10 @@ packages/ui/src/
 - **`layouts/brand/brand-logo-01`** — marca clicável com wordmarks para tema claro/escuro e ícone compacto; recebe `lightSrc`/`darkSrc`/`iconSrc` por props.
 - **`layouts/navbar/navbar-01`** — container de slots `left`/`center`/`right` sobre o `ThreeSlotLayout01`; as laterais ficam ancoradas e o centro ocupa o espaço restante. O tipo `NavbarLink` (alias de `NavItem`) aceita `icon` em qualquer nível e `children` para um nível de submenu; nos subitens, `description` habilita o painel rico. Com `contained={false}`, dispensa o `Container` central e ocupa a largura do pai (headers full-width).
 - **`layouts/three-slot-layout-01`** — barra de três slots sem padding nem largura máxima: laterais com largura de conteúdo e centro flexível. Pode ser usada dentro de `CardHeader` e de outras barras. O `centerAlign` (`start`/`center`/`end`, padrão `center`) alinha o conteúdo central.
-- **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks`, opcionalmente `brand`, `actions`, `navPosition` (default `start`) e `className`; monta `HeaderBar01` com `sticky`, `Navbar01`, `MainNav01` no desktop e `MobileNav01` (em `Sheet`) com os mesmos links no mobile.
+- **`layouts/header/web-header-01`** — header sticky que recebe `siteName`/`navLinks`, opcionalmente `brand`, `actions`, `mobileFooter`, `navPosition` (default `start`) e `className`; monta `HeaderBar01` com `sticky`, `Navbar01`, `MainNav01` no desktop e `MobileNav01` (em `Sheet`) com os mesmos links no mobile. O `mobileFooter` vira o rodapé do menu mobile; a marca é repassada automaticamente.
+- **`layouts/navbar/inc/mobile-nav-01`** — menu mobile em `Sheet` com a anatomia da sidebar: `BrandLogo01` (ou `siteName`) e fechar no topo, navegação rolável e rodapé opcional via `footer`. Fecha ao navegar, ao clicar na marca ou no rodapé.
 - **`layouts/footer/web-footer-01`** — rodapé com ano, links internos e links externos; redes sociais aceitam `icon` e usam o rótulo como texto acessível.
-- **`layouts/header/header-auth-actions-01`** — links de entrar/cadastrar no header público, com rótulos e rotas por props.
+- **`layouts/header/header-auth-actions-01`** — links de entrar/cadastrar no header público, com rótulos e rotas por props. `showLabels` mantém o rótulo do cadastro visível em qualquer largura (usado no rodapé do menu mobile).
 - **`layouts/root-document`** — documento HTML compartilhado (`<html>`, `HeadContent` e `Scripts`); recebe `language` e `children`.
 - **`lib/create-site-head`** — `createSiteHead(metadata, { appCss, image? })` devolve `meta`/`links` com Open Graph, Twitter e favicons.
 - **`layouts/container`**, **`layouts/icons`** e **`layouts/skip-link`** — largura compartilhada, SVGs de marca e link para pular ao conteúdo principal.
@@ -237,7 +238,7 @@ Receita para manter o padrão entre `apps/web` e `apps/admin`:
 4. **Painel:** o shell já aplica largura e padding. Na página, use `<section className="space-y-6">` + `PageHeader01` e **não** adicione `Container`.
 5. **Público:** cada bloco aplica `Container size="2xl"`; fundos de seção ficam full-bleed, fora do container.
 6. **Ações do header:** `Button` com `variant="ghost"` e `size="icon"` (32px), rótulos em pt-BR e ícones `aria-hidden`.
-7. **Navegação:** use `NavItem` (`children` para submenus), `isHrefActive` para o estado ativo e `MobileNav01` para o menu mobile em `Sheet`.
+7. **Navegação:** use `NavItem` (`children` para submenus), `isHrefActive` para o estado ativo e `MobileNav01` para o menu mobile em `Sheet` (marca no topo e `footer` opcional para ações de conta).
 8. **Estados:** use `RouteNotFound01`/`RouteError01` no root e `createSiteHead` para o `<head>`; o documento fica com `RootDocument`.
 9. **Valide:** `pnpm check`, smoke SSR das rotas tocadas, tema claro/escuro, skip link, foco e drawer/menu mobile.
 

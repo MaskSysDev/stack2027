@@ -50,7 +50,7 @@ A rota `_home.tsx` monta o shell por **slots**, seguindo o padrão do projeto de
 </AppShell01>
 ```
 
-O `AppShell01` sem `sidebar` é o shell público compartilhado com o AdminSys. O `WebHeader01` compõe `HeaderBar01` (sticky) + `Navbar01` e monta o menu mobile automaticamente a partir dos mesmos `navLinks` do desktop, agora em um `Sheet` lateral com foco preso e fechamento ao navegar.
+O `AppShell01` sem `sidebar` é o shell público compartilhado com o AdminSys. O `WebHeader01` compõe `HeaderBar01` (sticky) + `Navbar01` e monta o menu mobile automaticamente a partir dos mesmos `navLinks` do desktop, agora em um `Sheet` lateral com foco preso, marca no topo e fechamento ao navegar. O SiteSys ainda não exibe ações de conta no rodapé do menu porque não possui rotas de login/cadastro.
 
 A home (`_home/index.tsx`) só compõe blocos — cada um recebe suas próprias props:
 

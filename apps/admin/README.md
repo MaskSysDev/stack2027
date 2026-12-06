@@ -51,7 +51,7 @@ apps/admin/
 - `/users` — tabela de usuários com estado vazio e campos ausentes preenchidos por `—`.
 - `/login` e `/register` — placeholders das ações de conta exibidas no header da home; serão substituídos quando houver autenticação.
 
-As páginas públicas usam o layout pathless `_home` com `AppShell01` sem sidebar, o mesmo padrão do SiteSys; a home usa `HeaderAuthActions01` no header, com rotas e rótulos em `authActions01Data`. `/login` e `/register` são placeholders dentro desse layout, com o mesmo header/footer público e sem sidebar.
+As páginas públicas usam o layout pathless `_home` com `AppShell01` sem sidebar, o mesmo padrão do SiteSys; a home usa `HeaderAuthActions01` no header, com rotas e rótulos em `authActions01Data`. No mobile, as ações de conta saem do header e ficam empilhadas no rodapé do menu (`mobileFooter`), enquanto o desktop mantém os links ao lado do `ThemeToggle`. `/login` e `/register` são placeholders dentro desse layout, com o mesmo header/footer público e sem sidebar.
 
 As rotas do painel usam o layout pathless `_admin` com `AppShell01`: a rota monta os slots `header`/`sidebar` e controla colapso no desktop e drawer no mobile (fechamento por `Esc`, overlay ou navegação). O `AppHeader01` compõe `HeaderBar01` + `Navbar01`, com ações `ghost`/`icon`; o `UserMenu01` aparece no rodapé da sidebar e como dropdown no header, com as mesmas ações. Páginas do painel começam com `PageHeader01` e montam o conteúdo sem `Container` — o shell já entrega largura e padding.
 
