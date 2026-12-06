@@ -21,9 +21,19 @@ function HomeLayout() {
           {...header01Data}
           actions={
             <>
-              <HeaderAuthActions01 {...authActions01Data} />
+              <HeaderAuthActions01
+                className="hidden md:flex"
+                {...authActions01Data}
+              />
               <ThemeToggle variant="ghost" />
             </>
+          }
+          mobileFooter={
+            <HeaderAuthActions01
+              className="flex-col [&>a]:w-full [&>a]:justify-center"
+              showLabels
+              {...authActions01Data}
+            />
           }
         />
       }
