@@ -29,7 +29,7 @@ stack2027/
 
 ### Evolução Planejada
 
-À medida que o boilerplate avançar, os seguintes módulos serão adicionados gradualmente (conforme [plan-stack2027.md](./plan-stack2027.md)):
+À medida que o boilerplate avançar, os seguintes módulos serão adicionados gradualmente (conforme [plans/README.md](./plans/README.md)):
 
 - **Packages:** `contracts`, `db` (Drizzle + PostgreSQL), `auth` (Better Auth + RBAC), `api` (tRPC).
 - **Apps:** `server` (host dedicado da API/Auth) e `docs` (Fumadocs); `admin` já existe com layouts e dados estáticos, aguardando API/Auth.

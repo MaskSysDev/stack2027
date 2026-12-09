@@ -80,7 +80,7 @@ Não invente API: as versões 1.170+ mudam nomes com frequência.
 - Estado global paralelo ao router: search params são a fonte de verdade de filtros.
 - `fetch` cru dentro de componente: Isole em server function ou query.
 - Componente de tela dentro de `apps/*/src/components` quando deveria estar em `packages/ui`.
-- Duplicar lógica de auth/DB antes da fase correspondente do `plan-stack2027.md`.
+- Duplicar lógica de auth/DB antes da fase correspondente do `plans/README.md`.
 - Adicionar dependência sem antes checar se um pacote TanStack já cobre.
 
 ## Checklist antes de adicionar dependência

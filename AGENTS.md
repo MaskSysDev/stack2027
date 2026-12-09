@@ -7,7 +7,7 @@
 - Design system: **shadcn/ui sobre Base UI** (`style: "base-nova"`, `@base-ui/react`); primitivas em `packages/ui/src/components/ui/`.
 - Estágio atual: **apenas layouts e componentes props-driven com dados estáticos**. Não adicionar DB, auth, API, tRPC ou RBAC sem pedido explícito.
 - `apps-examples/` e `packages-examples/` são referências fora do `pnpm-workspace.yaml`.
-- `plan-stack2027.md` descreve a evolução futura; não antecipar fases sem confirmação.
+- `plans/` descreve a evolução futura (começando pelo bootstrap em `plans/000-bootstrap-environment.md`); não antecipar fases sem confirmação.
 - Idioma: identificadores e código em inglês; comentários, documentação e respostas em português do Brasil, direto ao ponto.
 
 ## Stack padrão (TanStack)
