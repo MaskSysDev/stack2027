@@ -124,7 +124,7 @@ export const appShell01Data = {
       title: "Visão geral",
       items: [
         { href: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
-        { href: "/em-breve/tarefas", icon: ClipboardList, label: "Tarefas" },
+        { href: "/tasks", icon: ClipboardList, label: "Tarefas" },
         { href: "/em-breve/roadmap", icon: BarChart3, label: "Roadmap" },
       ],
     },

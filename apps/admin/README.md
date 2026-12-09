@@ -53,6 +53,7 @@ apps/admin/
 
 - `/` — home com os mesmos blocos do SiteSys (`Hero01` + `SectionFeatures01`), acesso ao painel para usuários autenticados e ações de entrar/cadastrar para visitantes.
 - `/dashboard` — cards de indicadores com placeholders para valores ausentes; exige sessão válida.
+- `/tasks` — rota protegida com placeholder; o CRUD de tarefas pertence à Fase 7.
 - `/users` — tabela estática de usuários, acessível a `admin` e `superadmin`; exige sessão válida.
 - `/login` e `/register` — formulários Better Auth padronizados com componentes compartilhados, validação Zod com feedback por campo, alternância para exibir senhas e retorno apenas para caminhos internos; erros de autenticação permanecem genéricos.
 

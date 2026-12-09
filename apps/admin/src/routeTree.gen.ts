@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AdminRouteRouteImport } from './routes/_admin/route'
 import { Route as HomeRouteImport } from './routes/_home'
 import { Route as AdminDashboardRouteImport } from './routes/_admin/dashboard'
+import { Route as AdminTasksRouteImport } from './routes/_admin/tasks'
 import { Route as AdminUsersRouteImport } from './routes/_admin/users'
 import { Route as HomeIndexRouteImport } from './routes/_home/index'
 import { Route as HomeAboutRouteImport } from './routes/_home/about'
@@ -33,6 +34,11 @@ const HomeRoute = HomeRouteImport.update({
 const AdminDashboardRoute = AdminDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminTasksRoute = AdminTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
@@ -84,6 +90,7 @@ const ApiTrpcSplatRoute = ApiTrpcSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
   '/dashboard': typeof AdminDashboardRoute
+  '/tasks': typeof AdminTasksRoute
   '/users': typeof AdminUsersRoute
   '/about': typeof HomeAboutRoute
   '/contact': typeof HomeContactRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof HomeIndexRoute
   '/dashboard': typeof AdminDashboardRoute
+  '/tasks': typeof AdminTasksRoute
   '/users': typeof AdminUsersRoute
   '/about': typeof HomeAboutRoute
   '/contact': typeof HomeContactRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/_admin': typeof AdminRouteRouteWithChildren
   '/_home': typeof HomeRouteWithChildren
   '/_admin/dashboard': typeof AdminDashboardRoute
+  '/_admin/tasks': typeof AdminTasksRoute
   '/_admin/users': typeof AdminUsersRoute
   '/_home/about': typeof HomeAboutRoute
   '/_home/contact': typeof HomeContactRoute
@@ -125,6 +134,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/dashboard'
+    | '/tasks'
     | '/users'
     | '/about'
     | '/contact'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/dashboard'
+    | '/tasks'
     | '/users'
     | '/about'
     | '/contact'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/_admin'
     | '/_home'
     | '/_admin/dashboard'
+    | '/_admin/tasks'
     | '/_admin/users'
     | '/_home/about'
     | '/_home/contact'
@@ -189,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AdminDashboardRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/_admin/tasks': {
+      id: '/_admin/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof AdminTasksRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/_admin/users': {
@@ -259,12 +278,14 @@ declare module '@tanstack/react-router' {
 
 interface AdminRouteRouteChildren {
   AdminDashboardRoute: typeof AdminDashboardRoute
+  AdminTasksRoute: typeof AdminTasksRoute
   AdminUsersRoute: typeof AdminUsersRoute
   AdminEmBreveSectionRoute: typeof AdminEmBreveSectionRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminDashboardRoute: AdminDashboardRoute,
+  AdminTasksRoute: AdminTasksRoute,
   AdminUsersRoute: AdminUsersRoute,
   AdminEmBreveSectionRoute: AdminEmBreveSectionRoute,
 }
