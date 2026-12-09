@@ -1,6 +1,6 @@
 # Plano 000 — Bootstrap de Ambiente e Baseline
 
-> **Status:** `Pendente`  
+> **Status:** `Concluído`  
 > **App afetado:** `apps/admin` (AdminSys — porta `3002`)  
 > **Pacotes afetados:** nenhum (apenas configuração na raiz e no app)  
 > **Pré-requisitos:** Docker + Docker Compose instalados; pnpm na versão de `packageManager` (`12.28.0`); acesso ao terminal na raiz do monorepo  
@@ -68,7 +68,7 @@ Copiar as diretivas de cabeçalho de `apps-examples/web/.env.schema` (Varlock) e
 | Volume      | `stack2027_postgres_data`                 |
 | Healthcheck | `pg_isready -U postgres`                  |
 
-Este plano **não** cria `packages/db/docker-compose.yml`; apenas valida que o Docker funciona e que a porta está livre. O plano 001 (Fase 2) materializa o `docker-compose.yml` exatamente com este contrato e cria o `packages/db/.env.schema` importando `NODE_ENV` e `DATABASE_*` deste schema.
+O `docker-compose.yml` foi antecipado a pedido do usuário durante a execução deste plano para permitir `pnpm db:start` antes do plano 001. Ele existe em `packages/db/` exatamente com o contrato acima (com o volume nomeado de forma explícita) e os scripts `db:start`, `db:stop`, `db:down` e `db:logs` ficam no `package.json` da raiz. O plano 001 (Fase 2) apenas adiciona `package.json`, `drizzle.config.ts`, schema Drizzle e o `.env.schema` do pacote importando `NODE_ENV` e `DATABASE_*` deste schema.
 
 ### 3.3. Segurança
 
@@ -98,20 +98,21 @@ Este plano **não** cria `packages/db/docker-compose.yml`; apenas valida que o D
 - **Passos executáveis:**
   1. Criar `apps/admin/.env.schema` seguindo o cabeçalho de `apps-examples/web/.env.schema` e a tabela da seção 3.1.
   2. Criar `apps/admin/.env.example` com placeholders (`BETTER_AUTH_URL=http://localhost:3002`, `DATABASE_URL=postgres://postgres:password@localhost:5432/stack2027`), sem senha real.
-  3. Adicionar `apps/admin/src/env.ts` ao `.gitignore` (arquivo gerado pelo Varlock) e confirmar que `.env` já é ignorado.
-  4. Criar o `.env` local a partir do exemplo (`cp apps/admin/.env.example apps/admin/.env`) e preencher `BETTER_AUTH_SECRET` com valor aleatório de 32+ caracteres.
+  3. Confirmar que `apps/admin/src/env.ts` (gerado pelo Varlock) e o `.env.local` já são ignorados pelo `apps/admin/.gitignore`; nenhum ajuste no `.gitignore` da raiz foi necessário.
+  4. Criar o `.env.local` local a partir do exemplo (`cp apps/admin/.env.example apps/admin/.env.local`) e preencher `BETTER_AUTH_SECRET` com valor aleatório de 32+ caracteres. `.env.local` é o arquivo recomendado pelo Varlock para valores/segredos locais (ignorado pelo Git e com precedência sobre `.env`), por isso `.env` não é criado.
   5. Documentar no `apps/admin/README.md` os arquivos de ambiente, o contrato do PostgreSQL (seção 3.2) e os comandos de verificação.
-- **Critério de conclusão:** os quatro arquivos existem, `git check-ignore apps/admin/.env apps/admin/src/env.ts` retorna ambos e nenhum segredo real aparece em arquivo rastreado.
+- **Critério de conclusão:** os quatro arquivos existem, `git check-ignore apps/admin/.env.local apps/admin/src/env.ts` retorna ambos e nenhum segredo real aparece em arquivo rastreado.
 
 ### Fase 3 — Docker e porta 5432
 
-- **Arquivos alvo:** nenhum (apenas verificação).
+- **Arquivos alvo:** `packages/db/docker-compose.yml`, `package.json` (scripts `db:*`).
 - **Passos executáveis:**
   1. Confirmar que a porta está livre: `ss -ltn 'sport = :5432'` sem resultado.
-  2. Subir um container efêmero: `docker run --rm -d --name stack2027-postgres-probe -e POSTGRES_PASSWORD=password -p 5432:5432 postgres:18`.
-  3. Validar com `docker exec stack2027-postgres-probe pg_isready -U postgres` (aguardar o healthcheck ficar pronto).
-  4. Remover o container: `docker rm -f stack2027-postgres-probe`.
-- **Critério de conclusão:** `pg_isready` responde `accepting connections` e, após a remoção, a porta `5432` volta a ficar livre.
+  2. Com o Docker Desktop em execução, subir o container: `pnpm db:start`.
+  3. Validar: `docker exec stack2027-postgres pg_isready -U postgres` e
+     `docker inspect --format '{{.State.Health.Status}}' stack2027-postgres` (esperar `healthy`).
+  4. Parar sem apagar dados com `pnpm db:stop`; usar `pnpm db:down` apenas quando quiser remover o container.
+- **Critério de conclusão:** `pg_isready` responde `accepting connections` e o healthcheck fica `healthy`. (A execução fica a cargo do usuário, que sobe o Docker Desktop.)
 
 ### Fase 4 — Baseline
 
@@ -131,11 +132,11 @@ Este plano **não** cria `packages/db/docker-compose.yml`; apenas valida que o D
 
 ## 5. Checklist de Validação Final
 
-- [ ] `pnpm --version` = `12.28.0`, Node e Docker/Compose disponíveis.
-- [ ] `apps/admin/.env.schema` e `apps/admin/.env.example` criados com as seis variáveis do contrato.
-- [ ] `apps/admin/README.md` documenta os arquivos de ambiente e o contrato do PostgreSQL.
-- [ ] `.env` real e `apps/admin/src/env.ts` ignorados pelo Git; nenhum secret em arquivo rastreado.
-- [ ] Docker validado com container efêmero e porta `5432` livre ao final.
-- [ ] Contrato do PostgreSQL (seção 3.2) conferido com o plano 001.
-- [ ] `pnpm install` + `pnpm check` 5/5.
-- [ ] Nenhum commit realizado sem autorização explícita do usuário.
+- [x] `pnpm --version` = `12.28.0`, Node e Docker/Compose disponíveis.
+- [x] `apps/admin/.env.schema` e `apps/admin/.env.example` criados com as seis variáveis do contrato.
+- [x] `apps/admin/README.md` documenta os arquivos de ambiente e o contrato do PostgreSQL.
+- [x] `.env.local` real e `apps/admin/src/env.ts` ignorados pelo Git; nenhum secret em arquivo rastreado.
+- [x] Docker validado com `pnpm db:start` e healthcheck `healthy`.
+- [x] Contrato do PostgreSQL (seção 3.2) conferido com o plano 001.
+- [x] `pnpm install` + `pnpm check` 5/5.
+- [x] Nenhum commit realizado sem autorização explícita do usuário.
