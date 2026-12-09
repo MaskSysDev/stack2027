@@ -25,6 +25,7 @@ Resultado esperado ao final:
 
 - Verificar versões de pnpm, Node e Docker/Compose.
 - Criar `.env.schema` (Varlock) e `.env.example` no `apps/admin`, com as variáveis de autenticação, banco e seed.
+- Documentar no `apps/admin/README.md` os arquivos de ambiente e o contrato do Docker.
 - Garantir que `.env` real e `src/env.ts` gerado fiquem fora do Git.
 - Validar Docker com container efêmero e confirmar que a porta `5432` está livre.
 - Executar `pnpm install` e `pnpm check` como baseline.
@@ -33,7 +34,7 @@ Resultado esperado ao final:
 
 - Criar `packages/db`, `docker-compose.yml` persistente, schema Drizzle, migrations e seed — pertencem ao plano 001 (Fase 2).
 - Adicionar dependências ao `catalog:` ou ativar `varlockVitePlugin` — plano 001 (Fases 1 e 5).
-- Fixar versão de Node via `engines`/`.nvmrc` ou configurar CI — decisão de projeto separada.
+- Fixar versão de Node via `engines`/`.nvmrc` ou configurar CI — fica para o plano 002 (Estratégia de Testes e CI).
 - Implementar login, RBAC/ABAC, rotas ou componentes.
 
 ## 3. Decisões de Arquitetura e Contratos
@@ -67,7 +68,7 @@ Copiar as diretivas de cabeçalho de `apps-examples/web/.env.schema` (Varlock) e
 | Volume      | `stack2027_postgres_data`                 |
 | Healthcheck | `pg_isready -U postgres`                  |
 
-Este plano **não** cria `packages/db/docker-compose.yml`; apenas valida que o Docker funciona e que a porta está livre. O plano 001 (Fase 2) materializa o `docker-compose.yml` exatamente com este contrato.
+Este plano **não** cria `packages/db/docker-compose.yml`; apenas valida que o Docker funciona e que a porta está livre. O plano 001 (Fase 2) materializa o `docker-compose.yml` exatamente com este contrato e cria o `packages/db/.env.schema` importando `NODE_ENV` e `DATABASE_*` deste schema.
 
 ### 3.3. Segurança
 
@@ -92,13 +93,15 @@ Este plano **não** cria `packages/db/docker-compose.yml`; apenas valida que o D
 - **Arquivos alvo:**
   - `apps/admin/.env.schema`
   - `apps/admin/.env.example`
+  - `apps/admin/README.md`
   - `.gitignore`
 - **Passos executáveis:**
   1. Criar `apps/admin/.env.schema` seguindo o cabeçalho de `apps-examples/web/.env.schema` e a tabela da seção 3.1.
   2. Criar `apps/admin/.env.example` com placeholders (`BETTER_AUTH_URL=http://localhost:3002`, `DATABASE_URL=postgres://postgres:password@localhost:5432/stack2027`), sem senha real.
   3. Adicionar `apps/admin/src/env.ts` ao `.gitignore` (arquivo gerado pelo Varlock) e confirmar que `.env` já é ignorado.
   4. Criar o `.env` local a partir do exemplo (`cp apps/admin/.env.example apps/admin/.env`) e preencher `BETTER_AUTH_SECRET` com valor aleatório de 32+ caracteres.
-- **Critério de conclusão:** os três arquivos existem, `git check-ignore apps/admin/.env apps/admin/src/env.ts` retorna ambos e nenhum segredo real aparece em arquivo rastreado.
+  5. Documentar no `apps/admin/README.md` os arquivos de ambiente, o contrato do PostgreSQL (seção 3.2) e os comandos de verificação.
+- **Critério de conclusão:** os quatro arquivos existem, `git check-ignore apps/admin/.env apps/admin/src/env.ts` retorna ambos e nenhum segredo real aparece em arquivo rastreado.
 
 ### Fase 3 — Docker e porta 5432
 
@@ -130,6 +133,7 @@ Este plano **não** cria `packages/db/docker-compose.yml`; apenas valida que o D
 
 - [ ] `pnpm --version` = `12.28.0`, Node e Docker/Compose disponíveis.
 - [ ] `apps/admin/.env.schema` e `apps/admin/.env.example` criados com as seis variáveis do contrato.
+- [ ] `apps/admin/README.md` documenta os arquivos de ambiente e o contrato do PostgreSQL.
 - [ ] `.env` real e `apps/admin/src/env.ts` ignorados pelo Git; nenhum secret em arquivo rastreado.
 - [ ] Docker validado com container efêmero e porta `5432` livre ao final.
 - [ ] Contrato do PostgreSQL (seção 3.2) conferido com o plano 001.

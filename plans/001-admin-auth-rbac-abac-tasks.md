@@ -124,7 +124,10 @@ Baseado em `packages-examples/db`, atualizado para a versão de `drizzle-orm` do
 packages/db/
 ├── package.json              # exports: ./client, ./schema/auth, ./schema/task, ./relations, ./config; scripts db:start/db:stop/db:down/db:generate/db:migrate/db:push/db:seed
 ├── tsconfig.json             # extends @stack2027/config/tsconfig.node.json
-├── drizzle.config.ts
+├── .env.schema               # @import do apps/admin (NODE_ENV, DATABASE_*) + @generateTsTypes para ./src/env.ts
+├── .env.example              # placeholders de DATABASE_URL
+├── .gitignore                # ignora .env e /src/env.ts
+├── drizzle.config.ts         # importa "varlock/auto-load" para ler DATABASE_URL
 ├── docker-compose.yml        # PostgreSQL 18 (porta 5432) conforme contrato do plano 000
 └── src/
     ├── config.ts             # DatabaseConfig { DATABASE_URL: string }
@@ -251,7 +254,7 @@ packages/api/
      - `pg`
   2. Criar `packages/contracts/package.json` (sem barrel files, `exports` por subpath `./errors`, `./rbac`, `./abac`, `./auth`, `./task`, `./user`) e `tsconfig.json` estendendo `@stack2027/config/tsconfig.base.json`.
   3. Implementar `errors.ts`, `rbac.ts`, `abac.ts`, `auth.ts`, `task.ts` e `user.ts` com JSDoc em pt-BR e código em inglês.
-  4. Adicionar testes unitários puros (Vitest via `vp test` ou `node --test`) cobrindo a matriz RBAC e todas as bordas ABAC (`superadmin`, `admin`, `user`, `isLocked`, `ownerId`, `assigneeId`, `banned`, hierarquia de `setRole`/`ban`).
+  4. Adicionar testes unitários puros com `vp test` (Vitest embutido no Vite+) cobrindo a matriz RBAC e todas as bordas ABAC (`superadmin`, `admin`, `user`, `isLocked`, `ownerId`, `assigneeId`, `banned`, hierarquia de `setRole`/`ban`).
 - **Critério de conclusão:** `pnpm install` resolvido e `pnpm --filter @stack2027/contracts check-types` + testes unitários de políticas passando.
 
 ---
@@ -261,12 +264,13 @@ packages/api/
 - **Arquivos alvo:**
   - `packages/db/*` (migrando e adaptando `packages-examples/db`)
 - **Passos:**
-  1. Criar `packages/db/package.json` com subpaths explícitos (`./client`, `./config`, `./relations`, `./schema/auth`, `./schema/task`) e dependências via `catalog:`.
-  2. Copiar e adaptar `docker-compose.yml` e `drizzle.config.ts` de `packages-examples/db`, ajustando conformidade com Biome/Ultracite (aspas duplas, ponto e vírgula, `verbatimModuleSyntax`).
-  3. Criar `src/schema/auth.ts` com `user` (`role`, `banned`, `banReason`, `banExpires`), `session` (`impersonatedBy`), `account`, `verification` e `authRelations` (`defineRelationsPart`).
-  4. Criar `src/schema/task.ts` com a tabela `task` (`uuid` PK, `ownerId`, `assigneeId`, `status`, `priority`, `visibility`, `isLocked`, `dueDate`, timestamps) e `taskRelations` (`defineRelationsPart`).
-  5. Criar `src/relations.ts`, `src/client.ts` (`createDb`) e `src/seed.ts` (seed idempotente lendo `SEED_SUPERADMIN_EMAIL` e `SEED_SUPERADMIN_PASSWORD` do ambiente para criar o primeiro `superadmin` em dev, sem hardcode de senha em produção).
-  6. Subir o Postgres local (`pnpm --filter @stack2027/db db:start`) e gerar/aplicar migrations (`db:generate` / `db:migrate` ou `db:push` em dev).
+  1. Criar `packages/db/package.json` com subpaths explícitos (`./client`, `./config`, `./relations`, `./schema/auth`, `./schema/task`), scripts `db:*` e dependências via `catalog:`.
+  2. Criar `packages/db/.env.schema` importando do app que detém o contrato (`@import(../../apps/admin/, pick=[NODE_ENV, DATABASE_*])`) e gerando `./src/env.ts`; adicionar `.env.example` com placeholders e `.gitignore` do pacote cobrindo `.env` e `/src/env.ts`. Sem esse schema, `drizzle-kit` e o seed não enxergam `DATABASE_URL`.
+  3. Copiar e adaptar `docker-compose.yml` e `drizzle.config.ts` de `packages-examples/db`, ajustando conformidade com Biome/Ultracite (aspas duplas, ponto e vírgula, `verbatimModuleSyntax`). O `drizzle.config.ts` deve manter `import "varlock/auto-load"`.
+  4. Criar `src/schema/auth.ts` com `user` (`role`, `banned`, `banReason`, `banExpires`), `session` (`impersonatedBy`), `account`, `verification` e `authRelations` (`defineRelationsPart`).
+  5. Criar `src/schema/task.ts` com a tabela `task` (`uuid` PK, `ownerId`, `assigneeId`, `status`, `priority`, `visibility`, `isLocked`, `dueDate`, timestamps) e `taskRelations` (`defineRelationsPart`).
+  6. Criar `src/relations.ts`, `src/client.ts` (`createDb`) e `src/seed.ts` (seed idempotente lendo `SEED_SUPERADMIN_EMAIL` e `SEED_SUPERADMIN_PASSWORD` do ambiente para criar o primeiro `superadmin` em dev, sem hardcode de senha em produção).
+  7. Subir o Postgres local (`pnpm --filter @stack2027/db db:start`) e gerar/aplicar migrations (`db:generate` / `db:migrate` ou `db:push` em dev).
 - **Critério de conclusão:** Banco PostgreSQL rodando, schema migrado sem erros e `pnpm --filter @stack2027/db check-types` verde.
 
 ---
@@ -288,7 +292,7 @@ packages/api/
   5. Implementar `src/policy.ts`:
      - Helper `toActorContext(session)` que normaliza `user.id`, `user.role`, `user.banned`, `user.emailVerified`.
      - Helpers `assertTaskPolicy(...)` e `assertUserAdminPolicy(...)` que chamam as funções puras de `@stack2027/contracts/abac` e lançam erro tipado de autorização quando negado.
-  6. Conferir com `pnpm dlx auth@latest generate` (alinhado à versão do `better-auth` no `catalog:`) se o schema em `packages/db/src/schema/auth.ts` contém 100% das colunas exigidas pelo Better Auth + plugin `admin`.
+  6. Conferir com `pnpm dlx auth@1.7.22 generate` (mesma versão do `better-auth` no `catalog:`) se o schema em `packages/db/src/schema/auth.ts` contém 100% das colunas exigidas pelo Better Auth + plugin `admin`.
 - **Critério de conclusão:** `pnpm --filter @stack2027/auth check-types` verde e schema `auth.ts` validado contra a versão instalada do Better Auth.
 
 ---
