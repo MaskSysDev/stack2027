@@ -15,6 +15,7 @@ stack2027/
 │   └── admin/                # AdminSys — home pública + dashboard e usuários (somente layout)
 ├── packages/
 │   ├── config/               # Presets compartilhados de TypeScript (base, react, node)
+│   ├── db/                   # Contrato local do PostgreSQL (docker compose; Drizzle no plano 001)
 │   └── ui/                   # Design System compartilhado (shadcn/ui sobre Base UI)
 ├── apps-examples/            # Referências de apps para migração gradual
 └── packages-examples/        # Referências de pacotes (api, auth, db) para migração gradual
@@ -33,7 +34,7 @@ stack2027/
 
 - **Packages:** `contracts`, `db` (Drizzle + PostgreSQL), `auth` (Better Auth + RBAC), `api` (tRPC).
 - **Apps:** `server` (host dedicado da API/Auth) e `docs` (Fumadocs); `admin` já existe com layouts e dados estáticos, aguardando API/Auth.
-- **Variáveis de ambiente:** integração com **Varlock** (`.env.schema`) ativada assim que o primeiro módulo precisar de variáveis de ambiente.
+- **Variáveis de ambiente:** o `apps/admin` já usa **Varlock** (`apps/admin/.env.schema`); os demais pacotes importam esse contrato quando precisarem de variáveis.
 
 ---
 
@@ -49,6 +50,12 @@ Inicie o servidor de desenvolvimento da aplicação web (`http://localhost:3001`
 
 ```bash
 pnpm run dev:web
+```
+
+Para o banco local do AdminSys (requer Docker em execução):
+
+```bash
+pnpm db:start
 ```
 
 ---
@@ -119,6 +126,10 @@ Para evitar conflitos entre ferramentas, o repositório adota papéis bem defini
 - `pnpm run build` — gera o build de produção de todos os apps
 - `pnpm run check` — executa `ultracite check` e `check-types` em todo o workspace
 - `pnpm run check-types` — valida tipos TypeScript em todos os pacotes e apps
+- `pnpm db:start` — sobe o PostgreSQL local (`packages/db/docker-compose.yml`) em background
+- `pnpm db:stop` — para o PostgreSQL local sem remover os dados
+- `pnpm db:down` — remove o container do PostgreSQL; o volume de dados permanece
+- `pnpm db:logs` — acompanha os logs do PostgreSQL
 - `pnpm run lint` — executa verificações de lint/formatação (`ultracite check`)
 - `pnpm run format` / `pnpm run fix` — corrige formatação e lint (`ultracite fix`)
 - `pnpm run prepare` — inicializa os hooks do Git com Husky
