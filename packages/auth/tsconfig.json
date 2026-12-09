@@ -1,0 +1,4 @@
+{
+  "extends": "@stack2027/config/tsconfig.node.json",
+  "include": ["src/**/*.ts"]
+}
