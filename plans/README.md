@@ -10,6 +10,7 @@ O objetivo do `stack2027` é atuar como um **boilerplate seguro, tipado e modula
 
 Antes de executar qualquer plano desta pasta, o agente **deve** seguir esta ordem:
 
+0. **Executar o bootstrap de ambiente:** [plano 000](./000-bootstrap-environment.md) (Docker, `.env.schema` e baseline `pnpm check`) antes de qualquer plano de feature.
 1. **Ler as regras obrigatórias do repositório:**
    - [AGENTS.md](../AGENTS.md) na raiz do monorepo (stack TanStack-first, proibições do `biome.json`, regras de `@stack2027/ui`, Git e revisão).
    - [README.md](../README.md) e os `README.md` dos workspaces afetados.
@@ -65,6 +66,7 @@ O repositório aplica a regra `noBarrelFile` do Ultracite/Biome. Portanto, novos
 
 | ID                                         | Título                                              | Status     | Escopo Principal                                                                                                                                                                         |
 | ------------------------------------------ | --------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [000](./000-bootstrap-environment.md)      | Bootstrap de Ambiente e Baseline                    | `Pendente` | Toolchain, `.env.schema`/`.env.example` no `apps/admin`, validação do Docker/PostgreSQL local e baseline `pnpm check`.                                                                   |
 | [001](./001-admin-auth-rbac-abac-tasks.md) | Autenticação, RBAC/ABAC e CRUD de Tasks no AdminSys | `Pendente` | Contratos, `@stack2027/db`, `@stack2027/auth` (Better Auth `superadmin`/`admin`/`user` + ABAC), `@stack2027/api` (tRPC), Auth UI e CRUD de `tasks` + gestão de `/users` em `apps/admin`. |
 
 ### Roadmap Sugerido de Próximos Planos
