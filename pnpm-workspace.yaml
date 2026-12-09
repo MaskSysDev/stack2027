@@ -25,7 +25,7 @@ catalog:
   zod: ^4.6.7
   typescript: ^6.0.3
   varlock: 1.25.0
-  lucide-react: ^1.88.0
+  lucide-react: ^1.89.0
   motion: ^14.14.0
   next-themes: ^0.4.6
   react: ^19.3.1
@@ -34,16 +34,16 @@ catalog:
   tailwindcss: ^4.3.5
   "@tailwindcss/vite": ^4.3.5
   "@tanstack/react-form": ^1.33.6
-  "@tanstack/react-query": ^5.108.6
-  "@tanstack/react-query-devtools": ^5.108.6
+  "@tanstack/react-query": ^5.108.7
+  "@tanstack/react-query-devtools": ^5.108.7
   "@tanstack/react-router": ^1.171.0
   "@tanstack/react-router-devtools": ^1.167.5
   "@tanstack/react-router-ssr-query": ^1.167.3
   "@tanstack/react-start": ^1.170.1
   "@tanstack/react-table": ^9.3.1
-  "@trpc/server": ^11.36.7
-  "@trpc/client": ^11.36.7
-  "@trpc/tanstack-react-query": ^11.36.7
+  "@trpc/server": ^11.36.8
+  "@trpc/client": ^11.36.8
+  "@trpc/tanstack-react-query": ^11.36.8
   "@better-auth/core": 1.7.22
   "@better-auth/drizzle-adapter": 1.7.22
   "@varlock/vite-integration": 1.5.6
