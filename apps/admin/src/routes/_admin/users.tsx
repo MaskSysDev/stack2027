@@ -1,10 +1,15 @@
 import { PageHeader01 } from "@stack2027/ui/components/blocks/page-header-01";
 import { UserTable } from "@stack2027/ui/components/blocks/user-table";
 import { Button } from "@stack2027/ui/components/ui/button";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { mockUsers } from "@/data/users";
 
 export const Route = createFileRoute("/_admin/users")({
+  beforeLoad: ({ context }) => {
+    if (context.actor.role !== "admin" && context.actor.role !== "superadmin") {
+      throw redirect({ to: "/dashboard" });
+    }
+  },
   component: UsersPage,
 });
 

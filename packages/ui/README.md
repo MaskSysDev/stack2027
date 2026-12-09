@@ -35,7 +35,7 @@ packages/ui/src/
     │   ├── sidebar/          # AppSidebar01
     │   ├── root-document.tsx # `<html>`, HeadContent e Scripts compartilhados
     │   └── shell/            # AppShell01 (sidebar opcional ou shell público)
-    ├── forms/                # Wrappers integrados ao TanStack Form
+    ├── forms/                # AuthForm01, FormField01 e composições de formulário reutilizáveis
     ├── data-table/           # Componentes de tabela com TanStack Table
     └── blocks/               # Hero01, SectionFeatures01, PageHeader01 e estados de rota
 ```
@@ -48,8 +48,8 @@ packages/ui/src/
 - **`providers/theme-provider`** ([theme-provider.tsx](./src/components/providers/theme-provider.tsx)) — `ThemeProvider`, `useTheme` e tipo `Theme` com `ScriptOnce` para evitar flash de tema em SSR.
 - **`controls/theme-toggle`** ([theme-toggle.tsx](./src/components/controls/theme-toggle.tsx)) — `ThemeToggle`, botão acessível com suporte a modo compacto (`size="icon"`) ou com rótulo (`showLabel`). O rótulo padrão é “Alternar tema”; a receita de ação de header usa `variant="ghost"` e `size="icon"`.
 - **`layouts/shell/app-shell-01`** — shell de slots: com `sidebar` monta o `SidebarProvider` e a coluna ao lado; sem `sidebar` vira um shell público com `header`, conteúdo e `footer`. A rota escolhe o que montar em cada slot; é o único shell do monorepo.
-- **`layouts/sidebar/app-sidebar-01`** — sidebar do painel com grupos colapsáveis, marca e usuário; recebe `brand`/`navGroups`/`user` e exige `SidebarProvider`. Cada `AppSidebar01NavItem` aceita `icon` tanto no link quanto no sublink.
-- **`layouts/user-menu-01`** — menu do usuário compartilhado pelo rodapé da sidebar e pelo header; recebe `user`, `trigger`, `items` e a posição (`align`/`side`). O gatilho fica por conta do contexto.
+- **`layouts/sidebar/app-sidebar-01`** — sidebar do painel com grupos colapsáveis, marca e usuário; recebe `brand`/`navGroups`/`user`/`userMenuItems` e exige `SidebarProvider`. Cada `AppSidebar01NavItem` aceita `icon` tanto no link quanto no sublink.
+- **`layouts/user-menu-01`** — menu do usuário compartilhado pelo rodapé da sidebar e pelo header; recebe `user`, `trigger`, `items` e a posição (`align`/`side`). Cada item pode receber `onSelect` para executar sua ação; o gatilho fica por conta do contexto.
 - **`layouts/header/header-bar-01`** — chrome compartilhado dos headers: altura `h-(--app-header-height)`, borda inferior e `sticky` opcional com fundo translúcido. Recebe `children`, `className` e `sticky`.
 - **`layouts/header/app-header-01`** — header do painel com gatilho da sidebar, marca compacta no mobile, breadcrumb (`AppBreadcrumb01`) e ações; compõe o `HeaderBar01` e o `Navbar01` com os slots `left`/`center`/`right`.
 - **`layouts/header/inc/app-breadcrumb-01`** — trilha de navegação derivada do pathname e dos grupos da sidebar.
@@ -63,6 +63,9 @@ packages/ui/src/
 - **`layouts/root-document`** — documento HTML compartilhado (`<html>`, `HeadContent` e `Scripts`); recebe `language` e `children`.
 - **`lib/create-site-head`** — `createSiteHead(metadata, { appCss, image? })` devolve `meta`/`links` com Open Graph, Twitter e favicons.
 - **`layouts/container`**, **`layouts/icons`** e **`layouts/skip-link`** — largura compartilhada, SVGs de marca e link para pular ao conteúdo principal.
+- **`forms/auth-form-01`** — composição compartilhada para formulários de autenticação: card, feedback de envio, botão pendente e rodapé por props.
+- **`forms/form-field-01`** — campo de texto acessível com label e feedback de validação, usando `Field`/`Input` do design system.
+- **`forms/password-field-01`** — campo de senha com alternância acessível entre texto mascarado e visível; usa `autocomplete` recebido por props.
 - **`blocks/hero-01`** e **`blocks/section-features-01`** — blocos da home, com placeholders e ícones de marca.
 - **`blocks/page-header-01`** — cabeçalho padrão de página do painel com `title`, `description` e `actions`; substitui o markup repetido de `<section><header><h1>`.
 - **`blocks/route-state-01`** — `RouteNotFound01` e `RouteError01`: estados compartilhados de 404 e erro, com ações, reset e detalhes técnicos opcionais.

@@ -329,6 +329,9 @@ importers:
       '@stack2027/auth':
         specifier: workspace:*
         version: link:../../packages/auth
+      '@stack2027/contracts':
+        specifier: workspace:*
+        version: link:../../packages/contracts
       '@stack2027/db':
         specifier: workspace:*
         version: link:../../packages/db

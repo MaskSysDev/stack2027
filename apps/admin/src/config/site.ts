@@ -185,7 +185,7 @@ export const appShell01Data = {
   ],
 } as const satisfies Pick<AppSidebar01Props, "brand" | "navGroups">;
 
-/** Props das ações de conta no header da home pública (sem auth por enquanto). */
+/** Props das ações de conta para visitantes da home pública. */
 export const authActions01Data = {
   loginHref: "/login",
   loginLabel: "Entrar",

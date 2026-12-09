@@ -13,6 +13,7 @@
   "dependencies": {
     "@stack2027/api": "workspace:*",
     "@stack2027/auth": "workspace:*",
+    "@stack2027/contracts": "workspace:*",
     "@stack2027/db": "workspace:*",
     "@stack2027/ui": "workspace:*",
     "@tailwindcss/vite": "catalog:",

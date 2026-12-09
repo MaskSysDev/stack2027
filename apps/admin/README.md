@@ -23,10 +23,15 @@ apps/admin/
     │   └── globals.css       # Importa @stack2027/ui/globals.css
     ├── config/
     │   └── site.ts           # Config pública + props de home, header e sidebar
+    ├── lib/
+    │   ├── auth-client.ts    # Cliente Better Auth
+    │   └── redirect.ts       # Validação de destinos internos após autenticação
     ├── data/
     │   ├── dashboard.ts      # Indicadores estáticos do dashboard
-    │   ├── session.ts        # Usuário fictício da sidebar e do header
     │   └── users.ts          # Usuários fictícios da tabela
+    ├── server/
+    │   └── functions/
+    │       └── session.ts    # DTO mínimo da sessão para guards e layouts
     └── routes/
         ├── __root.tsx        # RootDocument + createSiteHead, ThemeProvider e estados de rota
         ├── _home.tsx         # Layout pathless das páginas públicas (AppShell01 sem sidebar)
@@ -34,8 +39,8 @@ apps/admin/
         │   ├── index.tsx     # Home: Hero01 + SectionFeatures01
         │   ├── about.tsx     # Página placeholder
         │   ├── contact.tsx   # Página placeholder
-        │   ├── login.tsx     # Placeholder da ação de entrar
-        │   └── register.tsx  # Placeholder da ação de cadastrar
+        │   ├── login.tsx     # Formulário de login com Better Auth
+        │   └── register.tsx  # Formulário de cadastro com Better Auth
         └── _admin/
             ├── route.tsx     # Layout pathless: AppShell01 com sidebar, AppHeader01 e menu do usuário
             ├── dashboard.tsx # Indicadores (PageHeader01 + AdminStatCard)
@@ -46,14 +51,14 @@ apps/admin/
 
 ## Rotas
 
-- `/` — home com os mesmos blocos do SiteSys (`Hero01` + `SectionFeatures01`), entrada para o painel e ações de entrar/cadastrar no header.
-- `/dashboard` — cards de indicadores com placeholders para valores ausentes.
-- `/users` — tabela de usuários com estado vazio e campos ausentes preenchidos por `—`.
-- `/login` e `/register` — placeholders das ações de conta exibidas no header da home; serão substituídos quando houver autenticação.
+- `/` — home com os mesmos blocos do SiteSys (`Hero01` + `SectionFeatures01`), acesso ao painel para usuários autenticados e ações de entrar/cadastrar para visitantes.
+- `/dashboard` — cards de indicadores com placeholders para valores ausentes; exige sessão válida.
+- `/users` — tabela estática de usuários, acessível a `admin` e `superadmin`; exige sessão válida.
+- `/login` e `/register` — formulários Better Auth padronizados com componentes compartilhados, validação Zod com feedback por campo, alternância para exibir senhas e retorno apenas para caminhos internos; erros de autenticação permanecem genéricos.
 
-As páginas públicas usam o layout pathless `_home` com `AppShell01` sem sidebar, o mesmo padrão do SiteSys; a home usa `HeaderAuthActions01` no header, com rotas e rótulos em `authActions01Data`. No mobile, as ações de conta saem do header e ficam empilhadas no rodapé do menu (`mobileFooter`), enquanto o desktop mantém os links ao lado do `ThemeToggle`. `/login` e `/register` são placeholders dentro desse layout, com o mesmo header/footer público e sem sidebar.
+As páginas públicas usam o layout pathless `_home` com `AppShell01` sem sidebar, o mesmo padrão do SiteSys. A home carrega a sessão no servidor e mostra o acesso ao painel para usuários autenticados; visitantes veem as ações de entrar/cadastrar. No mobile, essas ações ficam no rodapé do menu (`mobileFooter`).
 
-As rotas do painel usam o layout pathless `_admin` com `AppShell01`: a rota monta os slots `header`/`sidebar` e controla colapso no desktop e drawer no mobile (fechamento por `Esc`, overlay ou navegação). O `AppHeader01` compõe `HeaderBar01` + `Navbar01`, com ações `ghost`/`icon`; o `UserMenu01` aparece no rodapé da sidebar e como dropdown no header, com as mesmas ações. Páginas do painel começam com `PageHeader01` e montam o conteúdo sem `Container` — o shell já entrega largura e padding.
+As rotas do painel usam o layout pathless `_admin`, que consulta a sessão antes de renderizar, redireciona anônimos e usuários banidos e disponibiliza `session`/`actor` às páginas filhas. O item Usuários e a própria rota são restritos visualmente a `admin`/`superadmin`; a autorização de dados permanece nos endpoints e procedures. O `UserMenu01` usa a sessão real e sua ação Sair encerra a sessão, limpa o cache de queries e invalida o router. O shell mantém colapso no desktop e drawer no mobile; páginas começam com `PageHeader01` e montam o conteúdo sem `Container`.
 
 ## Marca e metadados
 
@@ -128,4 +133,4 @@ O schema Drizzle, as migrations e o seed pertencem ao [plano 001](../../plans/00
 
 - Componentes visuais compartilhados ficam em `packages/ui`; dados e páginas específicas deste app ficam em `src/`.
 - `src/config/site.ts` é a fonte da verdade dos dados públicos do AdminSys. É incluída no bundle do cliente: nunca inserir secrets, tokens, dados privados ou informações de tenant.
-- Todos os componentes recebem dados por props. Quando a API/RBAC existirem, substitua `src/data/` por loaders tRPC e adicione a guarda de sessão no layout `_admin`.
+- Componentes visuais recebem dados por props; os dados de dashboard e da tabela de usuários continuam estáticos até as fases de integração tRPC previstas no plano 001.

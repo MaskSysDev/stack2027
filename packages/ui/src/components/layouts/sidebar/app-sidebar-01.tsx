@@ -1,6 +1,9 @@
 import type { BrandLogo01Sources } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
 import { BrandLogo01 } from "@stack2027/ui/components/layouts/brand/brand-logo-01";
-import type { UserMenu01User } from "@stack2027/ui/components/layouts/user-menu-01";
+import type {
+  UserMenu01Item,
+  UserMenu01User,
+} from "@stack2027/ui/components/layouts/user-menu-01";
 import { UserMenu01 } from "@stack2027/ui/components/layouts/user-menu-01";
 import {
   Avatar,
@@ -61,6 +64,8 @@ export interface AppSidebar01Props {
   navGroups: readonly AppSidebar01NavGroup[];
   /** Usuário do rodapé; omitido esconde o bloco. */
   user?: AppSidebar01User;
+  /** Ações do menu do usuário no rodapé. */
+  userMenuItems?: readonly UserMenu01Item[];
 }
 
 const spring = { type: "spring", bounce: 0.18, duration: 0.45 } as const;
@@ -235,7 +240,13 @@ const ChildMenuItem = ({
   );
 };
 
-const NavUser = ({ user }: { user: AppSidebar01User }) => {
+const NavUser = ({
+  items,
+  user,
+}: {
+  items?: readonly UserMenu01Item[];
+  user: AppSidebar01User;
+}) => {
   const { isMobile } = useSidebar();
   const initials = getUserInitials(user.name);
 
@@ -245,6 +256,7 @@ const NavUser = ({ user }: { user: AppSidebar01User }) => {
         <UserMenu01
           align="end"
           contentClassName="w-(--anchor-width)"
+          items={items}
           side={isMobile ? "bottom" : "right"}
           trigger={
             <SidebarMenuButton
@@ -305,7 +317,12 @@ const SidebarHeaderBrand = ({ brand }: { brand: BrandLogo01Sources }) => {
  * dentro de um `SidebarProvider` (o `AppShell01` monta o provider quando
  * recebe esta sidebar no slot).
  */
-export function AppSidebar01({ brand, navGroups, user }: AppSidebar01Props) {
+export function AppSidebar01({
+  brand,
+  navGroups,
+  user,
+  userMenuItems,
+}: AppSidebar01Props) {
   const { isMobile, setOpenMobile } = useSidebar();
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
@@ -350,7 +367,7 @@ export function AppSidebar01({ brand, navGroups, user }: AppSidebar01Props) {
       </SidebarContent>
       {user ? (
         <SidebarFooter>
-          <NavUser user={user} />
+          <NavUser items={userMenuItems} user={user} />
         </SidebarFooter>
       ) : null}
       <SidebarRail />

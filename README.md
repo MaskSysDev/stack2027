@@ -38,7 +38,7 @@ stack2027/
 À medida que o boilerplate avançar, os seguintes módulos serão adicionados gradualmente (conforme [plans/README.md](./plans/README.md)):
 
 - **Packages:** `contracts`, `db`, `auth` e `api` já estão estruturados; as telas de tarefas e gestão real de usuários seguem nas próximas fases.
-- **Apps:** `server` (host dedicado da API/Auth) e `docs` (Fumadocs); `admin` já existe com layouts e dados estáticos, aguardando API/Auth.
+- **Apps:** `server` (host dedicado da API/Auth) e `docs` (Fumadocs); `admin` já integra Better Auth e tRPC, enquanto as telas de tarefas e gestão real de usuários seguem nas próximas fases.
 - **Variáveis de ambiente:** o `apps/admin` já usa **Varlock** (`apps/admin/.env.schema`); os demais pacotes importam esse contrato quando precisarem de variáveis.
 
 ### Convenção de nomes do banco
@@ -85,9 +85,9 @@ packages/ui/src/
     ├── providers/            # Contextos globais de UI — ex.: theme-provider.tsx
     ├── controls/             # Controles reutilizáveis independentes de layout — ex.: theme-toggle.tsx
     ├── layouts/              # Peças estruturais de página (navbars, sidebars, footers, shells)
-    ├── forms/                # Wrappers integrados ao TanStack Form
+    ├── forms/                # Componentes compartilhados de formulário (auth e campos)
     ├── data-table/           # Componentes de tabela com TanStack Table
-    └── blocks/               # Blocos compostos compartilhados (formulários de auth, estados vazios)
+    └── blocks/               # Blocos compostos compartilhados (conteúdo de páginas, estados vazios)
 ```
 
 ### Regras de organização

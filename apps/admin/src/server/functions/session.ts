@@ -12,9 +12,6 @@ export const getSession = createServerFn({ method: "GET" })
 
     const actor = toActorContext(context.session);
     return {
-      session: {
-        id: context.session.session.id,
-      },
       user: {
         id: context.session.user.id,
         name: context.session.user.name,

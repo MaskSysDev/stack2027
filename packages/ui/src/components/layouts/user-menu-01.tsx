@@ -31,6 +31,8 @@ export interface UserMenu01Item {
   icon?: ComponentType<SVGProps<SVGSVGElement>>;
   /** Rótulo da ação. */
   label: string;
+  /** Callback executado ao selecionar o item. */
+  onSelect?: () => void;
   /** Renderiza um separador antes do item. */
   separatorBefore?: boolean;
   /** Estilo destrutivo para ações como sair. */
@@ -120,7 +122,7 @@ export function UserMenu01({
               {index > 0 && item.separatorBefore ? (
                 <DropdownMenuSeparator />
               ) : null}
-              <DropdownMenuItem variant={item.variant}>
+              <DropdownMenuItem onClick={item.onSelect} variant={item.variant}>
                 {Icon ? <Icon aria-hidden="true" /> : null}
                 {item.label}
               </DropdownMenuItem>
