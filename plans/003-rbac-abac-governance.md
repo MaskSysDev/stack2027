@@ -1,6 +1,6 @@
 # Plano 003 - Governança de Roles, Permissões e Autorização
 
-> **Status:** `Em andamento — Fase 1`
+> **Status:** `Em andamento — Fase 2`
 > **App(s) afetado(s):** `apps/admin`
 > **Pacotes afetados:** `packages/contracts`, `packages/auth`, `packages/api`, `packages/ui`
 > **Pré-requisitos:** plano 000 concluído; plano 001 concluído; plano 002 concluído ou em execução com testes estabilizados

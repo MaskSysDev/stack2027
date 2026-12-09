@@ -1,6 +1,9 @@
+import type { ActorContext } from "@stack2027/contracts/abac";
 import type { Permission } from "@stack2027/contracts/rbac";
-import { hasPermission } from "@stack2027/contracts/rbac";
+import { hasPermission, roleSchema } from "@stack2027/contracts/rbac";
+import { user } from "@stack2027/db/schema/auth";
 import { initTRPC, TRPCError } from "@trpc/server";
+import { eq } from "drizzle-orm";
 
 import type { Context } from "./context";
 
@@ -11,7 +14,8 @@ const { router, procedure } = t;
 export { router };
 export const publicProcedure = procedure;
 
-export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
+/** Revalida identidade, role e banimento contra o banco em toda procedure protegida. */
+export const protectedProcedure = t.procedure.use(async ({ ctx, next }) => {
   if (!(ctx.session && ctx.actor)) {
     throw new TRPCError({
       code: "UNAUTHORIZED",
@@ -19,7 +23,40 @@ export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
     });
   }
 
-  if (ctx.actor.banned) {
+  const [currentUser] = await ctx.db
+    .select({
+      banned: user.banned,
+      emailVerified: user.emailVerified,
+      id: user.id,
+      role: user.role,
+    })
+    .from(user)
+    .where(eq(user.id, ctx.session.user.id))
+    .limit(1);
+
+  if (!currentUser) {
+    throw new TRPCError({
+      code: "UNAUTHORIZED",
+      message: "Faça login para continuar.",
+    });
+  }
+
+  const role = roleSchema.safeParse(currentUser.role);
+  if (!role.success) {
+    throw new TRPCError({
+      code: "FORBIDDEN",
+      message: "Papel da conta inválido.",
+    });
+  }
+
+  const actor: ActorContext = {
+    banned: currentUser.banned,
+    emailVerified: currentUser.emailVerified,
+    id: currentUser.id,
+    role: role.data,
+  };
+
+  if (actor.banned) {
     throw new TRPCError({
       code: "FORBIDDEN",
       message: "Conta banida.",
@@ -29,7 +66,7 @@ export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
   return next({
     ctx: {
       ...ctx,
-      actor: ctx.actor,
+      actor,
       session: ctx.session,
     },
   });

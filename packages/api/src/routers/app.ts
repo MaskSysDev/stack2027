@@ -1,3 +1,4 @@
+import { hasPermission } from "@stack2027/contracts/rbac";
 import { task } from "@stack2027/db/schema/tasks";
 import { and, eq, sql } from "drizzle-orm";
 
@@ -35,8 +36,9 @@ export const appRouter = router({
         .from(task)
         .where(personalConditions);
 
-      const isGlobal =
-        ctx.actor.role === "admin" || ctx.actor.role === "superadmin";
+      const isGlobal = hasPermission(ctx.actor.role, {
+        dashboard: ["read-global"],
+      });
       const globalSummary = isGlobal
         ? await ctx.db
             .select({
