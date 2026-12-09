@@ -16,8 +16,8 @@ export interface AuthEnvironment {
 
 /**
  * Cria a instância oficial de autenticação para um banco Drizzle fornecido.
- * O cadastro público força o papel `user`; papéis elevados só podem ser
- * concedidos por fluxos administrativos protegidos por RBAC/ABAC.
+ * O plugin Admin limita o papel do cadastro público ao padrão `user`; papéis
+ * elevados só podem ser concedidos por fluxos administrativos autorizados.
  */
 export function createAuth(env: AuthEnvironment, database: Database) {
   return betterAuth({
@@ -53,18 +53,6 @@ export function createAuth(env: AuthEnvironment, database: Database) {
       customRules: {
         "/sign-in/email": { window: 60, max: 5 },
         "/sign-up/email": { window: 60, max: 3 },
-      },
-    },
-    databaseHooks: {
-      user: {
-        create: {
-          before: async (user) => ({
-            data: {
-              ...user,
-              role: "user",
-            },
-          }),
-        },
       },
     },
     plugins: [

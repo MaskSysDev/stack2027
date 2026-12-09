@@ -90,7 +90,7 @@ O contrato das variáveis usa **Varlock** e vive em `.env.schema`: ele valida ti
 
 Precedência de carga: `.env.schema` < `.env` < `.env.local` < `.env.[NODE_ENV]` < `.env.[NODE_ENV].local` < `process.env`.
 
-Crie o `.env.local` a partir do exemplo e preencha os segredos (`BETTER_AUTH_SECRET` com 32+ caracteres e as credenciais de seed):
+Crie o `.env.local` a partir do exemplo e preencha `BETTER_AUTH_SECRET` com ao menos 32 caracteres e `SEED_SUPERADMIN_EMAIL`. A senha do primeiro `superadmin` é solicitada de forma interativa pelo CLI do Better Auth e não fica armazenada no arquivo de ambiente.
 
 ```bash
 cp apps/admin/.env.example apps/admin/.env.local
@@ -115,11 +115,23 @@ O PostgreSQL de desenvolvimento é definido em [`packages/db/docker-compose.yml`
 
 O schema Drizzle, as migrations e o seed pertencem ao [plano 001](../../plans/001-admin-auth-rbac-abac-tasks.md).
 
+> **Atenção:** a migration `20261209041802_eager_landau` remove tabelas legadas singulares sem copiar os registros. Aplique-a somente ao banco local vazio; para bancos existentes, siga uma estratégia de migração com backup revisada antes de executar `db:migrate`. Consulte o [README de `@stack2027/db`](../../packages/db/README.md).
+
+Depois de aplicar as migrations, crie o primeiro `superadmin` usando a API oficial do Better Auth:
+
+```bash
+pnpm --filter @stack2027/db db:migrate
+pnpm --filter admin run auth:seed-superadmin
+```
+
+Se a conta já existir como `superadmin`, o comando não altera o banco. Se o e-mail existir com outro papel, o seed falha sem promovê-lo; para outros usuários já cadastrados, o CLI pede confirmação. A senha é solicitada de forma interativa e não é passada como argumento do processo.
+
 ---
 
 ## Scripts Disponíveis
 
 - `pnpm run auth:generate` — gera o schema de Better Auth a partir da configuração do app
+- `pnpm run auth:seed-superadmin` — cria o primeiro `superadmin` via Better Auth Admin CLI; requer `SEED_SUPERADMIN_EMAIL` e pede a senha interativamente
 - `pnpm run dev` — inicia o servidor de desenvolvimento (`vp dev`)
 - `pnpm run env:generate` — gera `src/env.ts` a partir de `.env.schema`
 - `pnpm run build` — gera o build de cliente e servidor (`vp build`)

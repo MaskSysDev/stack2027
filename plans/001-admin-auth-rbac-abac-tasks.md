@@ -32,7 +32,7 @@ Transformar o `apps/admin` (atualmente apenas layout com dados estáticos em `sr
 - Migrar e evoluir `@stack2027/api` a partir de `packages-examples/api`, com procedures tRPC (`publicProcedure`, `protectedProcedure`, `requirePermission`), `taskRouter` e `userRouter` com paginação/ordenação/filtros server-side.
 - Criar camada reutilizável de tabela em `@stack2027/ui/components/data-table/*` sobre `@tanstack/react-table` e `@stack2027/ui/components/ui/table`.
 - Integrar Varlock (`.env.schema` + `@varlock/vite-integration`), endpoints `/api/auth/$` e `/api/trpc/$`, `@tanstack/react-query` + `@trpc/tanstack-react-query` + `@tanstack/react-router-ssr-query`, guards de rota (`_admin/route.tsx`), telas `/login` e `/register`, `/tasks` (CRUD) e `/users` no `apps/admin`.
-- Criar script de seed idempotente para o primeiro `superadmin` e tarefas iniciais de desenvolvimento.
+- Criar bootstrap idempotente para o primeiro `superadmin`; tarefas de exemplo serão criadas pela interface `/tasks`, sem inserção automática de conteúdo de demonstração.
 
 ### Fora do escopo (não implementar neste plano)
 
@@ -192,7 +192,7 @@ packages/auth/
   - `rateLimit: { enabled: true, storage: "database", customRules: { "/api/auth/sign-in/email": { window: 60, max: 5 }, "/api/auth/sign-up/email": { window: 60, max: 3 } } }` (ajustar em ambiente de teste se necessário).
 - **Cadastro seguro**:
   - `emailAndPassword: { enabled: true, minPasswordLength: 8, maxPasswordLength: 128 }`
-  - `databaseHooks.user.create.before`: garantir que qualquer cadastro público sem contexto administrativo receba `role: "user"` e nunca aceite `role: "admin"` / `"superadmin"` vindo do payload público.
+  - O plugin Admin do Better Auth deve manter `role` fora dos campos aceitos no cadastro público (`input: false`) e usar `defaultRole: "user"`; o endpoint administrativo protegido pode atribuir papéis após a autorização RBAC/ABAC.
 - **Plugins**:
   - `admin({ ac, roles: { superadmin, admin: adminRole, user: userRole }, defaultRole: "user", adminRoles: ["superadmin", "admin"] })` importado de `"better-auth/plugins/admin"` (tree-shaking conforme skill do Better Auth).
   - `tanstackStartCookies()` de `"better-auth/tanstack-start"` **como último plugin**.
@@ -272,7 +272,7 @@ packages/api/
   5. Criar `src/schema/tasks.ts` com a tabela física `tasks` (`uuid` PK, `ownerId`, `assigneeId`, `status`, `priority`, `visibility`, `isLocked`, `dueDate`, timestamps) e `taskRelations` (`defineRelationsPart`).
   6. Criar `src/relations.ts` e `src/client.ts` (`createDb`).
   7. Subir o Postgres local (`pnpm --filter @stack2027/db db:start`) e gerar/aplicar migrations (`db:generate` / `db:migrate` ou `db:push` em dev).
-- O seed do primeiro `superadmin` será integrado ao fluxo oficial do Better Auth depois que o pacote de autenticação estiver disponível; `@stack2027/db` não depende de Better Auth nem calcula hashes de senha.
+- O bootstrap do primeiro `superadmin` fica em `apps/admin/scripts/seed-superadmin.mjs` e usa o CLI oficial do Better Auth com senha interativa; `@stack2027/db` não depende de Better Auth nem calcula hashes de senha.
 - **Critério de conclusão:** Banco PostgreSQL rodando, schema migrado sem erros e `pnpm --filter @stack2027/db check-types` verde.
 
 ---
@@ -287,7 +287,7 @@ packages/api/
      - `createAccessControl` com `defaultStatements` + statements customizados (`task`, `dashboard`) sincronizados com `@stack2027/contracts/rbac`.
      - Exportar `ac`, `superadminRole`, `adminRole`, `userRole` e o mapa `roles`.
   3. Implementar `src/server.ts`:
-     - `createAuth(env, database)` com `drizzleAdapter`, `emailAndPassword`, `admin({ ac, roles, ... })` de `better-auth/plugins/admin`, `rateLimit`, `databaseHooks.user.create.before` travando `role: "user"` no fluxo público, e `tanstackStartCookies()` no final.
+     - `createAuth(env, database)` com `drizzleAdapter`, `emailAndPassword`, `admin({ ac, roles, defaultRole: "user", ... })` de `better-auth/plugins/admin`, rate limit e `tanstackStartCookies()` no final. O schema do plugin impede que o cadastro público envie `role`; hooks globais não devem sobrescrever papéis concedidos pelo endpoint administrativo.
      - Exportar tipos `Auth`, `Session`, `AuthUser`.
   4. Implementar `src/client.ts`:
      - Fábrica `createAuthClientInstance(baseURL?)` usando `createAuthClient` de `better-auth/react` + `adminClient` de `better-auth/client/plugins` com `{ ac, roles }`.
@@ -339,7 +339,7 @@ packages/api/
   - `apps/admin/src/routes/api/auth/$.ts`, `src/routes/api/trpc/$.ts`
   - `apps/admin/src/router.tsx` e `src/routes/__root.tsx`
 - **Passos:**
-  1. Revisar o `apps/admin/.env.schema` criado no plano 000 e acrescentar variáveis que surgirem nas fases anteriores, garantindo `NODE_ENV`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `DATABASE_URL`, `SEED_SUPERADMIN_EMAIL` e `SEED_SUPERADMIN_PASSWORD`; manter o `.env.example` com placeholders seguros.
+  1. Revisar o `apps/admin/.env.schema` criado no plano 000 e acrescentar variáveis que surgirem nas fases anteriores, garantindo `NODE_ENV`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `DATABASE_URL` e `SEED_SUPERADMIN_EMAIL`; a senha é solicitada de forma interativa e não fica em variável de ambiente. Manter o `.env.example` com placeholders seguros.
   2. Ativar `varlockVitePlugin({ ssrInjectMode: "auto-load" })` em `apps/admin/vite.config.ts`.
   3. Instanciar `db` e `auth` em `src/server/services.ts` (server-only) e criar `createContext` para o tRPC em `src/server/context.ts`.
   4. Montar as server routes `/api/auth/$` e `/api/trpc/$` em `apps/admin/src/routes/api/`.
@@ -421,28 +421,31 @@ packages/api/
 
 Antes de marcar este plano como `Concluído`, o agente executor deve testar e comprovar todos os cenários abaixo:
 
-| Cenário                                                                                            | Comportamento Esperado                                                          |
-| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Request SSR anônimo para `GET /dashboard`, `/tasks`, `/users`                                      | Redireciona para `/login` sem vazar dados no HTML nem no payload serializado.   |
-| Chamada direta à API tRPC sem cookie (`task.list`, `task.create`, `user.list`)                     | Retorna `UNAUTHORIZED` (`401`).                                                 |
-| Usuário `user` chamando `user.list` ou `user.setRole` diretamente via HTTP                         | Retorna `FORBIDDEN` (`403`).                                                    |
-| Usuário `user` A tentando `task.getById` / `update` / `delete` em task privada do usuário `user` B | Retorna `FORBIDDEN` (`403`) — proteção contra IDOR.                             |
-| Usuário `user` enviando `ownerId` de outro usuário ou `isLocked: true` em `task.create`/`update`   | Servidor ignora/rejeita e mantém `ownerId === actor.id`.                        |
-| Usuário `user` tentando editar/excluir task sua marcada com `isLocked: true`                       | Retorna `FORBIDDEN` (`403`) pela regra ABAC.                                    |
-| Usuário `admin` tentando alterar role ou banir `superadmin` ou outro `admin`                       | Retorna `FORBIDDEN` (`403`) pela regra ABAC de hierarquia.                      |
-| Usuário `admin` tentando promover um `user` para `admin` ou `superadmin`                           | Retorna `FORBIDDEN` (`403`) — apenas `superadmin` promove acima de `user`.      |
-| Usuário banido (`banned: true`) com sessão prévia fazendo request à API ou rota                    | Sessão rejeitada (`FORBIDDEN` / redirect para `/login`).                        |
-| Payload de `/register` tentando injetar `role: "superadmin"`                                       | Hook `databaseHooks.user.create.before` força `role: "user"`.                   |
-| Redirecionamento `/login?redirect=https://evil.com`                                                | `sanitizeRedirect` descarta URL externa e redireciona para `/dashboard` ou `/`. |
+| Cenário                                                                                            | Comportamento Esperado                                                                   |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Request SSR anônimo para `GET /dashboard`, `/tasks`, `/users`                                      | Redireciona para `/login` sem vazar dados no HTML nem no payload serializado.            |
+| Chamada direta à API tRPC sem cookie (`task.list`, `task.create`, `user.list`)                     | Retorna `UNAUTHORIZED` (`401`).                                                          |
+| Usuário `user` chamando `user.list` ou `user.setRole` diretamente via HTTP                         | Retorna `FORBIDDEN` (`403`).                                                             |
+| Usuário `user` A tentando `task.getById` / `update` / `delete` em task privada do usuário `user` B | Retorna `FORBIDDEN` (`403`) — proteção contra IDOR.                                      |
+| Usuário `user` enviando `ownerId` de outro usuário ou `isLocked: true` em `task.create`/`update`   | Servidor ignora/rejeita e mantém `ownerId === actor.id`.                                 |
+| Usuário `user` tentando editar/excluir task sua marcada com `isLocked: true`                       | Retorna `FORBIDDEN` (`403`) pela regra ABAC.                                             |
+| Usuário `admin` tentando alterar role ou banir `superadmin` ou outro `admin`                       | Retorna `FORBIDDEN` (`403`) pela regra ABAC de hierarquia.                               |
+| Usuário `admin` tentando promover um `user` para `admin` ou `superadmin`                           | Retorna `FORBIDDEN` (`403`) — apenas `superadmin` promove acima de `user`.               |
+| Usuário banido (`banned: true`) com sessão prévia fazendo request à API ou rota                    | Sessão rejeitada (`FORBIDDEN` / redirect para `/login`).                                 |
+| Payload de `/register` tentando injetar `role: "superadmin"`                                       | O campo `role` é ignorado/rejeitado no schema público e o papel padrão permanece `user`. |
+| Redirecionamento `/login?redirect=https://evil.com`                                                | `sanitizeRedirect` descarta URL externa e redireciona para `/dashboard` ou `/`.          |
 
 ---
 
 ## 6. Checklist Final de Aceite
 
-- [ ] `pnpm check` (`ultracite check` + `vp run -r check-types`) 100% aprovado em todo o workspace.
-- [ ] Testes unitários de RBAC + ABAC em `@stack2027/contracts` passando.
-- [ ] Migrations aplicadas e seed de `superadmin` implementado via API oficial do Better Auth (sem senhas hardcoded ou `.env` versionado).
-- [ ] Sem barrel files (`index.ts`) nos pacotes criados.
-- [ ] Dependências compartilhadas centralizadas no `catalog:` do `pnpm-workspace.yaml`.
-- [ ] `apps/admin/README.md` e `README.md` raiz atualizados refletindo os novos pacotes e rotas.
-- [ ] Nenhum commit realizado sem autorização explícita do usuário.
+- [x] `pnpm check` (`ultracite check` + `vp run -r check-types`) 100% aprovado em todo o workspace.
+- [x] Testes unitários de RBAC + ABAC em `@stack2027/contracts` passando.
+- [x] Migrations aplicadas e seed de `superadmin` implementado via API oficial do Better Auth (sem senhas hardcoded ou `.env` versionado).
+- [x] Sem barrel files (`index.ts`) nos pacotes criados.
+- [x] Dependências compartilhadas centralizadas no `catalog:` do `pnpm-workspace.yaml`.
+- [x] `apps/admin/README.md` e `README.md` raiz atualizados refletindo os novos pacotes e rotas.
+- [x] Nenhum commit realizado sem autorização explícita do usuário.
+- [x] Matriz de segurança da seção 5 verificada cenário por cenário via SSR e HTTP.
+- [x] Smoke autenticado no navegador da rota `/users` com papel `admin`/`superadmin`, cobrindo listagem e ações autorizadas.
+- [ ] Migration `20261209041802_eager_landau` revisada para preservar dados antes de aplicá-la em bancos com tabelas singulares preenchidas.

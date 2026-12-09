@@ -48,7 +48,7 @@ function AuthForm01({
           <CardDescription>{description}</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={onSubmit}>
+          <form method="post" onSubmit={onSubmit}>
             <FieldGroup>
               {children}
               {error ? (

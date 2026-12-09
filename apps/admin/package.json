@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "auth:generate": "varlock run -- pnpm dlx auth@1.7.22 generate --config src/server/services.ts --output ../../packages/db/src/schema/auth.ts --yes",
+    "auth:seed-superadmin": "varlock run -- node scripts/seed-superadmin.mjs",
     "build": "vp build",
     "check-types": "vp build && tsc --noEmit",
     "dev": "vp dev",

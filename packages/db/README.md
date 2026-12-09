@@ -18,6 +18,8 @@ O contrato de `NODE_ENV` e `DATABASE_URL` vem de [apps/admin/.env.schema](../../
 
 Com o Docker em execução, os comandos podem ser executados da raiz:
 
+> **Atenção:** a migration `20261209041802_eager_landau` remove as tabelas legadas singulares (`user`, `session`, `account`, `verification`, `task`) sem copiar seus registros. Use-a somente em um banco local vazio; não a aplique a um banco legado preenchido sem uma estratégia de migração e backup revisada.
+
 ```bash
 pnpm --filter @stack2027/db db:start
 pnpm --filter @stack2027/db db:generate
@@ -32,4 +34,4 @@ Os arquivos em `src/migrations/` são gerados pelo Drizzle Kit e não devem ser 
 
 Arquivos dedicados ao schema de uma tabela usam o mesmo nome plural (`tasks.ts`); arquivos que agrupam vários modelos podem ser nomeados pelo domínio, como `auth.ts`.
 
-O pacote não depende de Better Auth nem calcula hashes de senha. O seed do primeiro `superadmin` será integrado ao fluxo oficial de Better Auth quando o pacote de autenticação e seu host estiverem disponíveis.
+O pacote não depende de Better Auth nem calcula hashes de senha. O bootstrap do primeiro `superadmin` fica no AdminSys e usa o comando oficial `auth:seed-superadmin`, que chama o Better Auth Admin CLI e solicita a senha interativamente.

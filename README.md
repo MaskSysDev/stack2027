@@ -67,6 +67,17 @@ Para o banco local do AdminSys (requer Docker em execução):
 pnpm db:start
 ```
 
+Após o banco ficar saudável, aplique as migrations e crie o primeiro `superadmin`:
+
+> **Atenção:** a migration `20261209041802_eager_landau` remove tabelas legadas singulares sem copiar os registros. Execute os comandos abaixo somente em um banco local vazio; antes de usar um banco existente, prepare uma migração de dados e backup revisados.
+
+```bash
+pnpm --filter @stack2027/db db:migrate
+pnpm --filter admin run auth:seed-superadmin
+```
+
+O seed usa a API oficial do Better Auth; informe `SEED_SUPERADMIN_EMAIL` no `.env.local` do AdminSys. A senha é solicitada interativamente e não deve ser versionada.
+
 ---
 
 ## Design System (`@stack2027/ui`)

@@ -2,6 +2,8 @@ import type { AppRouter } from "@stack2027/api/routers/app";
 import { QueryCache, QueryClient } from "@tanstack/react-query";
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequest } from "@tanstack/react-start/server";
 import { createTRPCClient, httpBatchLink } from "@trpc/client";
 import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import { lazy, Suspense } from "react";
@@ -15,6 +17,17 @@ const ReactQueryDevtools = lazy(() =>
     default: module.ReactQueryDevtools,
   }))
 );
+
+const getTrpcLinkOptions = createIsomorphicFn()
+  .server(() => {
+    const request = getRequest();
+
+    return {
+      headers: { cookie: request.headers.get("cookie") ?? "" },
+      url: new URL("/api/trpc", request.url).toString(),
+    };
+  })
+  .client(() => ({ url: "/api/trpc" }));
 
 export function getRouter() {
   const queryClient = new QueryClient({
@@ -32,11 +45,7 @@ export function getRouter() {
   });
 
   const trpcClient = createTRPCClient<AppRouter>({
-    links: [
-      httpBatchLink({
-        url: "/api/trpc",
-      }),
-    ],
+    links: [httpBatchLink(getTrpcLinkOptions())],
   });
 
   const trpc = createTRPCOptionsProxy({
