@@ -210,6 +210,9 @@ catalogs:
     '@tanstack/react-start':
       specifier: ^1.170.1
       version: 1.170.1
+    '@trpc/server':
+      specifier: ^11.36.7
+      version: 11.36.7
     '@types/pg':
       specifier: ^8.23.1
       version: 8.23.1
@@ -439,6 +442,34 @@ importers:
       web-vitals:
         specifier: ^6.2.3
         version: 6.2.3
+
+  packages/api:
+    dependencies:
+      '@stack2027/auth':
+        specifier: workspace:*
+        version: link:../auth
+      '@stack2027/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+      '@stack2027/db':
+        specifier: workspace:*
+        version: link:../db
+      '@trpc/server':
+        specifier: 'catalog:'
+        version: 11.36.7(typescript@6.0.3)
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 1.0.0-rc.5(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@stack2027/config':
+        specifier: workspace:*
+        version: link:../config
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
 
   packages/auth:
     dependencies:
@@ -2102,6 +2133,27 @@ packages:
     engines: {node: '>=12', npm: '>=6'}
     peerDependencies:
       '@testing-library/dom': '>=7.21.4'
+
+  '@trpc/server@11.36.7':
+    resolution: {integrity: sha512-9DTctn7OzuW7JG42JSLs/9GJmUZsKcDLS6UIlY9wu8086KzlWo+qfWw4MmauNPFn+uIFnTa9Y6V8+T/VXARJvg==}
+    peerDependencies:
+      '@types/aws-lambda': '*'
+      '@types/express': '*'
+      '@types/ws': '*'
+      fastify: '*'
+      next: '*'
+      typescript: '>=5.7.2'
+    peerDependenciesMeta:
+      '@types/aws-lambda':
+        optional: true
+      '@types/express':
+        optional: true
+      '@types/ws':
+        optional: true
+      fastify:
+        optional: true
+      next:
+        optional: true
 
   '@ts-morph/common@0.29.1':
     resolution: {integrity: sha512-P6hGYQ+taPsxmoY4svs0uFNiaLdOPDE+F5FqTBwoA76x8HmEggQXbEhSo78ZsyrGzUxbQfdr/5P7lHYUHF0r2Q==}
@@ -6002,6 +6054,10 @@ snapshots:
   '@testing-library/user-event@14.6.13(@testing-library/dom@10.4.2)':
     dependencies:
       '@testing-library/dom': 10.4.2
+
+  '@trpc/server@11.36.7(typescript@6.0.3)':
+    dependencies:
+      typescript: 6.0.3
 
   '@ts-morph/common@0.29.1':
     dependencies:

@@ -1,0 +1,28 @@
+{
+  "name": "@stack2027/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./context": "./src/context.ts",
+    "./trpc": "./src/trpc.ts",
+    "./routers/app": "./src/routers/app.ts",
+    "./routers/task": "./src/routers/task.ts",
+    "./routers/user": "./src/routers/user.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@stack2027/auth": "workspace:*",
+    "@stack2027/contracts": "workspace:*",
+    "@stack2027/db": "workspace:*",
+    "@trpc/server": "catalog:",
+    "drizzle-orm": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@stack2027/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}
