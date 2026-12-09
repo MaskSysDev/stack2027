@@ -2,7 +2,7 @@
 
 Aplicação administrativa **AdminSys** construída com **TanStack Start**, **TanStack Router**, **React 19** e **Tailwind CSS v4**, consumindo o design system `@stack2027/ui`.
 
-> Nesta etapa há apenas layouts e componentes. Home, dashboard, usuários e sessão usam dados estáticos em `src/config/site.ts` e `src/data/` — sem banco de dados, API, auth ou RBAC.
+> A infraestrutura funcional já inclui PostgreSQL, Drizzle, Better Auth, RBAC/ABAC e tRPC com TanStack Query. As telas ainda podem usar dados estáticos em `src/data/` até a migração completa das rotas prevista no plano 001.
 
 ---
 
@@ -115,7 +115,9 @@ O schema Drizzle, as migrations e o seed pertencem ao [plano 001](../../plans/00
 
 ## Scripts Disponíveis
 
+- `pnpm run auth:generate` — gera o schema de Better Auth a partir da configuração do app
 - `pnpm run dev` — inicia o servidor de desenvolvimento (`vp dev`)
+- `pnpm run env:generate` — gera `src/env.ts` a partir de `.env.schema`
 - `pnpm run build` — gera o build de cliente e servidor (`vp build`)
 - `pnpm run serve` — pré-visualiza o build de produção (`vp preview`)
 - `pnpm run check-types` — executa build de rotas/tipos e `tsc --noEmit`

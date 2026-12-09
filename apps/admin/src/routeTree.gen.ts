@@ -19,6 +19,8 @@ import { Route as HomeContactRouteImport } from './routes/_home/contact'
 import { Route as HomeLoginRouteImport } from './routes/_home/login'
 import { Route as HomeRegisterRouteImport } from './routes/_home/register'
 import { Route as AdminEmBreveSectionRouteImport } from './routes/_admin/em-breve.$section'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiTrpcSplatRouteImport } from './routes/api/trpc/$'
 
 const AdminRouteRoute = AdminRouteRouteImport.update({
   id: '/_admin',
@@ -68,6 +70,16 @@ const AdminEmBreveSectionRoute = AdminEmBreveSectionRouteImport.update({
   path: '/em-breve/$section',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTrpcSplatRoute = ApiTrpcSplatRouteImport.update({
+  id: '/api/trpc/$',
+  path: '/api/trpc/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof HomeIndexRoute
@@ -78,6 +90,8 @@ export interface FileRoutesByFullPath {
   '/login': typeof HomeLoginRoute
   '/register': typeof HomeRegisterRoute
   '/em-breve/$section': typeof AdminEmBreveSectionRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/trpc/$': typeof ApiTrpcSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof HomeIndexRoute
@@ -88,6 +102,8 @@ export interface FileRoutesByTo {
   '/login': typeof HomeLoginRoute
   '/register': typeof HomeRegisterRoute
   '/em-breve/$section': typeof AdminEmBreveSectionRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/trpc/$': typeof ApiTrpcSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -101,6 +117,8 @@ export interface FileRoutesById {
   '/_home/register': typeof HomeRegisterRoute
   '/_home/': typeof HomeIndexRoute
   '/_admin/em-breve/$section': typeof AdminEmBreveSectionRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/trpc/$': typeof ApiTrpcSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -113,6 +131,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/em-breve/$section'
+    | '/api/auth/$'
+    | '/api/trpc/$'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -123,6 +143,8 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/em-breve/$section'
+    | '/api/auth/$'
+    | '/api/trpc/$'
   id:
     | '__root__'
     | '/_admin'
@@ -135,11 +157,15 @@ export interface FileRouteTypes {
     | '/_home/register'
     | '/_home/'
     | '/_admin/em-breve/$section'
+    | '/api/auth/$'
+    | '/api/trpc/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AdminRouteRoute: typeof AdminRouteRouteWithChildren
   HomeRoute: typeof HomeRouteWithChildren
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiTrpcSplatRoute: typeof ApiTrpcSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -214,6 +240,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEmBreveSectionRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/trpc/$': {
+      id: '/api/trpc/$'
+      path: '/api/trpc/$'
+      fullPath: '/api/trpc/$'
+      preLoaderRoute: typeof ApiTrpcSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -254,6 +294,8 @@ const HomeRouteWithChildren = HomeRoute._addFileChildren(HomeRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   AdminRouteRoute: AdminRouteRouteWithChildren,
   HomeRoute: HomeRouteWithChildren,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiTrpcSplatRoute: ApiTrpcSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

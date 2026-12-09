@@ -12,12 +12,14 @@ Boilerplate em monorepo criado para iniciar novos projetos com **TypeScript**, *
 stack2027/
 ├── apps/
 │   ├── web/                  # SiteSys — site público (TanStack Start + React)
-│   └── admin/                # AdminSys — home pública + dashboard e usuários (somente layout)
+│   └── admin/                # AdminSys — home pública + painel com Better Auth e tRPC
 ├── packages/
 │   ├── config/               # Presets compartilhados de TypeScript (base, react, node)
 │   ├── contracts/            # Contratos puros (zod, RBAC/ABAC, schemas de tasks/users)
 │   ├── db/                   # PostgreSQL + schemas, relações e cliente Drizzle
-│   └── ui/                   # Design System compartilhado (shadcn/ui sobre Base UI)
+│   ├── ui/                   # Design System compartilhado (shadcn/ui sobre Base UI)
+│   ├── auth/                 # Better Auth, RBAC e ponte ABAC
+│   └── api/                  # Procedures e routers tRPC
 ├── apps-examples/            # Referências de apps para migração gradual
 └── packages-examples/        # Referências de pacotes (api, auth, db) para migração gradual
 ```
@@ -35,7 +37,7 @@ stack2027/
 
 À medida que o boilerplate avançar, os seguintes módulos serão adicionados gradualmente (conforme [plans/README.md](./plans/README.md)):
 
-- **Packages:** `contracts` (schemas, RBAC/ABAC) e `db` (Drizzle + PostgreSQL) estão estruturados; `auth` (Better Auth + RBAC) e `api` (tRPC) seguem nas próximas fases.
+- **Packages:** `contracts`, `db`, `auth` e `api` já estão estruturados; as telas de tarefas e gestão real de usuários seguem nas próximas fases.
 - **Apps:** `server` (host dedicado da API/Auth) e `docs` (Fumadocs); `admin` já existe com layouts e dados estáticos, aguardando API/Auth.
 - **Variáveis de ambiente:** o `apps/admin` já usa **Varlock** (`apps/admin/.env.schema`); os demais pacotes importam esse contrato quando precisarem de variáveis.
 

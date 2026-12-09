@@ -1,3 +1,4 @@
+import type { AppRouter } from "@stack2027/api/routers/app";
 import {
   RouteError01,
   RouteNotFound01,
@@ -6,13 +7,24 @@ import { RootDocument } from "@stack2027/ui/components/layouts/root-document";
 import { ThemeProvider } from "@stack2027/ui/components/providers/theme-provider";
 import { Button, buttonVariants } from "@stack2027/ui/components/ui/button";
 import { createSiteHead } from "@stack2027/ui/lib/create-site-head";
+import type { QueryClient } from "@tanstack/react-query";
 import type { ErrorComponentProps } from "@tanstack/react-router";
-import { createRootRoute, Link, Outlet } from "@tanstack/react-router";
+import {
+  createRootRouteWithContext,
+  Link,
+  Outlet,
+} from "@tanstack/react-router";
+import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import { House, LayoutDashboard } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import appCss from "@/styles/globals.css?url";
 
-export const Route = createRootRoute({
+interface RouterAppContext {
+  queryClient: QueryClient;
+  trpc: TRPCOptionsProxy<AppRouter>;
+}
+
+export const Route = createRootRouteWithContext<RouterAppContext>()({
   head: () => createSiteHead(siteConfig.metadata, { appCss }),
   component: RootComponent,
   errorComponent: RootErrorComponent,
