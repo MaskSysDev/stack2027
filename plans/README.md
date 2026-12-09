@@ -68,12 +68,12 @@ O repositório aplica a regra `noBarrelFile` do Ultracite/Biome. Portanto, novos
 | ------------------------------------------ | --------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [000](./000-bootstrap-environment.md)      | Bootstrap de Ambiente e Baseline                    | `Pendente` | Toolchain, `.env.schema`/`.env.example` no `apps/admin`, validação do Docker/PostgreSQL local e baseline `pnpm check`.                                                                   |
 | [001](./001-admin-auth-rbac-abac-tasks.md) | Autenticação, RBAC/ABAC e CRUD de Tasks no AdminSys | `Pendente` | Contratos, `@stack2027/db`, `@stack2027/auth` (Better Auth `superadmin`/`admin`/`user` + ABAC), `@stack2027/api` (tRPC), Auth UI e CRUD de `tasks` + gestão de `/users` em `apps/admin`. |
+| [002](./002-testing-and-ci.md)             | Estratégia de Testes e CI                           | `Pendente` | `vp test` (Vitest embutido), Testing Library, Playwright (Chromium), PostgreSQL isolado e GitHub Actions como gate de qualidade.                                                         |
+| `003-audit-log-and-security-hardening.md`  | Auditoria e Hardening de Segurança                  | Planejado  | Tabela e trilha de auditoria, middlewares, rate limiting persistente e rotação/revogação de sessões.                                                                                     |
+| `004-web-auth-and-shared-account.md`       | Autenticação Compartilhada no SiteSys               | Planejado  | Integração do núcleo `@stack2027/auth` + `@stack2027/api` no app público, perfil e recuperação de senha.                                                                                 |
+| `005-multi-tenant-unit-context.md`         | Contexto Multi-tenant e ABAC                        | Planejado  | Extensão opcional de atributos com `organizationId`, `storeId` ou `unitId`.                                                                                                              |
+| `006-domain-modules-blueprints.md`         | Blueprints de Módulos de Domínio                    | Planejado  | Módulos plugáveis sobre os contratos comuns, como catálogo, pedidos, agendamentos e mídia.                                                                                               |
 
-### Roadmap Sugerido de Próximos Planos
-
-- **`002-audit-log-and-security-hardening.md`**: Tabela e trilha de auditoria (`audit_log`) via `databaseHooks` do Better Auth e middlewares tRPC, rate limiting persistente em banco e rotação/revogação de sessões.
-- **`003-web-auth-and-shared-account.md`**: Integração do mesmo núcleo `@stack2027/auth` + `@stack2027/api` no app público `apps/web` (SiteSys) com fluxo de login, perfil do cliente e recuperação de senha.
-- **`004-multi-tenant-unit-context.md`**: Extensão opcional de atributos ABAC com `organizationId` / `storeId` / `unitId` para suportar múltiplas lojas, barbearias, lanchonetes ou canais de vídeo na mesma base.
-- **`005-domain-modules-blueprints.md`**: Blueprints de módulos plugáveis sobre o mesmo contrato (`catalog`, `orders`, `appointments`, `media-library`).
+> Planos com o nome em `código` ainda não existem no repositório; viram link quando o arquivo for criado.
 
 > Para criar novos planos compatíveis com agentes de IA, utilize [o template padrão](./_template.md).
