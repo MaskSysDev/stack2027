@@ -1,6 +1,6 @@
 # Plano 001 — Autenticação Better Auth, RBAC + ABAC (`superadmin`, `admin`, `user`) e CRUD de Tasks no `admin`
 
-> **Status:** `Em andamento — Fase 7`
+> **Status:** `Concluído`
 > **App afetado:** `apps/admin` (AdminSys — porta `3002`)  
 > **Pacotes criados/atualizados:** `@stack2027/contracts`, `@stack2027/db`, `@stack2027/auth`, `@stack2027/api`, `@stack2027/ui` (primitivas/blocos reutilizáveis se faltarem)  
 > **Pré-requisitos:** [plano 000 — Bootstrap de Ambiente e Baseline](./000-bootstrap-environment.md) concluído (Docker, `.env` e `pnpm check` verdes)  
@@ -448,4 +448,4 @@ Antes de marcar este plano como `Concluído`, o agente executor deve testar e co
 - [x] Nenhum commit realizado sem autorização explícita do usuário.
 - [x] Matriz de segurança da seção 5 verificada cenário por cenário via SSR e HTTP.
 - [x] Smoke autenticado no navegador da rota `/users` com papel `admin`/`superadmin`, cobrindo listagem e ações autorizadas.
-- [ ] Migration `20261209041802_eager_landau` revisada para preservar dados antes de aplicá-la em bancos com tabelas singulares preenchidas.
+- [x] Migration `20261209174853_dapper_blazing_skull` revisada: cria somente as tabelas e constraints plurais atuais, sem remover tabelas ou copiar dados; banco local já contém as seis tabelas esperadas.

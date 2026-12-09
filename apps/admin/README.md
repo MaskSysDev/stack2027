@@ -115,7 +115,7 @@ O PostgreSQL de desenvolvimento é definido em [`packages/db/docker-compose.yml`
 
 O schema Drizzle, as migrations e o seed pertencem ao [plano 001](../../plans/001-admin-auth-rbac-abac-tasks.md).
 
-> **Atenção:** a migration `20261209041802_eager_landau` remove tabelas legadas singulares sem copiar os registros. Aplique-a somente ao banco local vazio; para bancos existentes, siga uma estratégia de migração com backup revisada antes de executar `db:migrate`. Consulte o [README de `@stack2027/db`](../../packages/db/README.md).
+> **Atenção:** a migration `20261209174853_dapper_blazing_skull` cria as tabelas plurais atuais sem remover registros. Para banco legado com schemas singulares, prepare uma migração de dados explícita e um backup revisado antes de aplicar mudanças novas. Consulte o [README de `@stack2027/db`](../../packages/db/README.md).
 
 Depois de aplicar as migrations, crie o primeiro `superadmin` usando a API oficial do Better Auth:
 

@@ -18,7 +18,7 @@ O contrato de `NODE_ENV` e `DATABASE_URL` vem de [apps/admin/.env.schema](../../
 
 Com o Docker em execução, os comandos podem ser executados da raiz:
 
-> **Atenção:** a migration `20261209041802_eager_landau` remove as tabelas legadas singulares (`user`, `session`, `account`, `verification`, `task`) sem copiar seus registros. Use-a somente em um banco local vazio; não a aplique a um banco legado preenchido sem uma estratégia de migração e backup revisada.
+> **Atenção:** a migration `20261209174853_dapper_blazing_skull` cria as tabelas plurais atuais (`users`, `sessions`, `accounts`, `verifications`, `tasks`) e não remove registros. Em banco legado com schemas singulares, revise/prepare uma migração de dados explícita antes de aplicar mudanças novas.
 
 ```bash
 pnpm --filter @stack2027/db db:start
