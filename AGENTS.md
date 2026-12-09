@@ -32,6 +32,15 @@
 - `globals.css`: manter `@theme inline` com os nomes repetidos (`--font-sans: var(--font-sans)` etc.) — é o mapeamento das utilidades, não duplicação. `.dark` contém só cores + `color-scheme`.
 - Neste projeto, `<img>` com `width`/`height` explícitos é correto (regra `useImageSize`); não usar `<Image>` do Next.js.
 
+## Documentação, tipos e comentários
+
+- **TypeScript é a fonte da verdade dos tipos.** Contratos, unions, enums, status, DTOs e assinaturas vivem no código (idealmente em `@stack2027/contracts`, com `zod` + `z.infer`). READMEs e planos documentam comportamento e **referenciam** o símbolo/arquivo; não copiam a definição.
+- **Não duplicar listas fechadas em Markdown** (`Role`, `TaskStatus`, `TASK_PRIORITIES` etc.): a fonte é o `as const`/`z.enum` e o tipo derivado. Se a doc precisar exibir a lista, aponte para o contrato ou gere a partir dele. Planos podem declarar o contrato **antes** de o código existir; depois, passam a referenciar o símbolo em vez de manter cópia.
+- **JSDoc em APIs públicas e decisões:** explique o porquê, invariantes e efeitos colaterais (ex.: "`ownerId` é sempre `ctx.actor.id`; valor do cliente é ignorado"). Não repita o tipo em prosa nem comente o óbvio.
+- **Comentários instrutivos e explicativos em português do Brasil**, com identificadores e código em inglês. Comente o que o tipo não expressa: regra de negócio, edge case, motivo da escolha.
+- **READMEs sempre atualizados:** mudou comando, rota, variável de ambiente, pacote, estágio ou estrutura? Atualize o `README.md` da raiz e o do workspace afetado na mesma entrega. README desatualizado reprova a tarefa.
+- **Documentação executável:** comandos em README/planos devem ser copiáveis e refletir o `package.json` real; exemplos de código precisam compilar com os tipos exportados.
+
 ## Skills (`.agents/skills/`)
 
 - **Precedência:** este `AGENTS.md`, o código existente e `packages/ui` vencem qualquer skill. Skill é referência, não autoridade: se ela pedir algo que contraria uma regra daqui (ex.: trocar o Dialog de `@stack2027/ui` por `<dialog>` nativo, usar API de Next.js), siga o `AGENTS.md` e diga o que descartou.
@@ -58,7 +67,7 @@
 - Primitivas shadcn: `npx shadcn@latest add input dialog -c packages/ui` a partir da raiz.
 - Dependências compartilhadas usam `catalog:` de `pnpm-workspace.yaml`, não versões repetidas nos packages.
 - `pnpm fix`/`ultracite fix` formata SVGs em `public/`; revise o diff dos assets e adicione `<title>` quando o linter pedir.
-- Antes de declarar pronto: `pnpm check` 5/5, smoke das rotas afetadas, conferir tema claro/escuro, skip link, foco e drawer mobile. Depois, entregar o resumo e a proposta de commits (ver **Git e revisão**).
+- Antes de declarar pronto: `pnpm check` 5/5, smoke das rotas afetadas, conferir tema claro/escuro, skip link, foco e drawer mobile, e READMEs da raiz/workspace tocados revisados. Depois, entregar o resumo e a proposta de commits (ver **Git e revisão**).
 
 ## Git e revisão
 

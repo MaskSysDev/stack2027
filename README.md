@@ -103,6 +103,12 @@ Para evitar conflitos entre ferramentas, o repositório adota papéis bem defini
 - **Vite+ (`vp`):** orquestrador de **dev, build e task runner** (`vp run -r ...`).
 - **Idioma do código:** identificadores e código em **inglês**; comentários e documentação em **português do Brasil**.
 
+### Documentação e tipos
+
+- **TypeScript é a fonte da verdade dos tipos:** contratos, enums e assinaturas ficam no código; READMEs e planos referenciam esses símbolos em vez de duplicá-los.
+- **Comentários e JSDoc em português do Brasil** explicam decisões, invariantes e edge cases; identificadores e código ficam em inglês.
+- **READMEs sempre atualizados:** qualquer mudança em comandos, rotas, variáveis de ambiente ou estrutura atualiza a documentação na mesma entrega.
+
 ---
 
 ## Scripts Disponíveis

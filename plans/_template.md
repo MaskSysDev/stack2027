@@ -29,6 +29,7 @@ Descrever claramente o problema resolvido, o resultado esperado ao final da exec
 - **Dados e UI (`TanStack Query` + `DataTable`):** `validateSearch` + `loaderDeps`/`ensureQueryData`, estratégia de invalidação de cache e uso de `@stack2027/ui/components/data-table/*` (`manualPagination`/`manualSorting`/`manualFiltering`) quando houver listagem.
 - **Regras de autorização (RBAC + ABAC):** papéis, permissões e atributos avaliados no servidor.
 - **Segurança:** validação de entrada, prevenção de IDOR/CSRF/vazamento em SSR, `queryClient.clear()` no logout, variáveis de ambiente via Varlock.
+- **Tipos e documentação:** TypeScript é a fonte da verdade; o plano referencia contratos (`@stack2027/contracts/...`) em vez de duplicar tipos. JSDoc/comentários em pt-BR explicam intenção e invariantes.
 
 ## 4. Plano de Execução por Fases
 
@@ -51,4 +52,4 @@ Descrever claramente o problema resolvido, o resultado esperado ao final da exec
 - [ ] Testes de autorização positiva e negativa (`401` não autenticado, `403` sem papel/atributo).
 - [ ] Tema claro/escuro, responsividade mobile e acessibilidade conferidos (incluindo tabela/paginação/filtros se houver).
 - [ ] Nenhuma variável sensível exposta em `src/config/*` ou no bundle do cliente.
-- [ ] `README.md` dos workspaces alterados atualizados (sem commitar sem pedido do usuário).
+- [ ] `README.md` da raiz e dos workspaces alterados atualizados (comandos, variáveis, rotas, estágio); nenhum tipo duplicado em Markdown — TypeScript é a fonte da verdade (sem commitar sem pedido do usuário).

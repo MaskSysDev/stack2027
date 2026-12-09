@@ -25,6 +25,8 @@ Antes de executar qualquer plano desta pasta, o agente **deve** seguir esta orde
 4. **Validar antes de concluir:**
    - Executar `pnpm check` (`ultracite check` + `vp run -r check-types`) e garantir 100% de aprovação.
    - Executar smoke tests das rotas, fluxos de autenticação, negação de acesso (`401`/`403`) e CRUD.
+   - Atualizar o `README.md` da raiz e do workspace tocado (comandos, variáveis, rotas, estágio) na mesma entrega; documentação desatualizada reprova o plano.
+   - Não duplicar tipos em Markdown: TypeScript é a fonte da verdade; referencie `@stack2027/contracts/*` e os símbolos reais.
 5. **Respeitar o fluxo de Git:**
    - **Nunca commitar** ou fazer `git add` sem pedido explícito do usuário.
    - Entregar ao final: arquivos tocados, resumo das mudanças, resultado da validação e proposta de divisão de commits.
