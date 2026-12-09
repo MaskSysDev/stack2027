@@ -3,6 +3,7 @@
 > **Status:** `Pendente`  
 > **App afetado:** `apps/admin` (AdminSys — porta `3002`)  
 > **Pacotes criados/atualizados:** `@stack2027/contracts`, `@stack2027/db`, `@stack2027/auth`, `@stack2027/api`, `@stack2027/ui` (primitivas/blocos reutilizáveis se faltarem)  
+> **Pré-requisitos:** [plano 000 — Bootstrap de Ambiente e Baseline](./000-bootstrap-environment.md) concluído (Docker, `.env` e `pnpm check` verdes)  
 > **Referências no repositório:** `packages-examples/{db,auth,api}`, `apps-examples/web`, [AGENTS.md](../AGENTS.md)
 
 ---
@@ -121,10 +122,10 @@ Baseado em `packages-examples/db`, atualizado para a versão de `drizzle-orm` do
 
 ```text
 packages/db/
-├── package.json              # exports: ./client, ./schema/auth, ./schema/task, ./relations, ./config
+├── package.json              # exports: ./client, ./schema/auth, ./schema/task, ./relations, ./config; scripts db:start/db:stop/db:down/db:generate/db:migrate/db:push/db:seed
 ├── tsconfig.json             # extends @stack2027/config/tsconfig.node.json
 ├── drizzle.config.ts
-├── docker-compose.yml        # PostgreSQL 18 (porta 5432)
+├── docker-compose.yml        # PostgreSQL 18 (porta 5432) conforme contrato do plano 000
 └── src/
     ├── config.ts             # DatabaseConfig { DATABASE_URL: string }
     ├── client.ts             # createDb(env) com drizzle(pool/url, { relations })
@@ -236,9 +237,10 @@ packages/api/
 
 - **Arquivos alvo:**
   - `pnpm-workspace.yaml`
+  - `apps/admin/package.json` e `apps/web/package.json` (remover pins locais que devem virar `catalog:`)
   - `packages/contracts/*`
 - **Passos:**
-  1. Verificar e sincronizar no `catalog:` em `pnpm-workspace.yaml` as dependências que serão compartilhadas entre pacotes e apps (mantendo alinhamento com as versões já resolvidas no `pnpm-workspace.yaml` e `pnpm-lock.yaml`, sem hardcode desalinhado):
+  1. Verificar e sincronizar no `catalog:` em `pnpm-workspace.yaml` as dependências que serão compartilhadas entre pacotes e apps (mantendo alinhamento com as versões já resolvidas no `pnpm-workspace.yaml` e `pnpm-lock.yaml`, sem hardcode desalinhado). Dependências pinadas por design em `packages/ui` (ex.: `@base-ui/react`, `@shadcn/react`, `cmdk`) **não** entram no catálogo:
      - `@better-auth/core` e `@better-auth/drizzle-adapter` (mesma versão de `better-auth` no `catalog:`)
      - `@tanstack/react-query` e `@tanstack/react-query-devtools` (alinhado ao `apps/web`)
      - `@tanstack/react-form` (unificar entrada já usada em `apps/admin` e `apps/web`)
@@ -331,7 +333,7 @@ packages/api/
   - `apps/admin/src/routes/api/auth/$.ts`, `src/routes/api/trpc/$.ts`
   - `apps/admin/src/router.tsx` e `src/routes/__root.tsx`
 - **Passos:**
-  1. Configurar `.env.schema` (seguindo `apps-examples/web/.env.schema`) com `NODE_ENV`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (`http://localhost:3002`), `DATABASE_URL` e adicionar `.env.example` com placeholders seguros.
+  1. Revisar o `apps/admin/.env.schema` criado no plano 000 e acrescentar variáveis que surgirem nas fases anteriores, garantindo `NODE_ENV`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `DATABASE_URL`, `SEED_SUPERADMIN_EMAIL` e `SEED_SUPERADMIN_PASSWORD`; manter o `.env.example` com placeholders seguros.
   2. Ativar `varlockVitePlugin({ ssrInjectMode: "auto-load" })` em `apps/admin/vite.config.ts`.
   3. Instanciar `db` e `auth` em `src/server/services.ts` (server-only) e criar `createContext` para o tRPC em `src/server/context.ts`.
   4. Montar as server routes `/api/auth/$` e `/api/trpc/$` em `apps/admin/src/routes/api/`.
