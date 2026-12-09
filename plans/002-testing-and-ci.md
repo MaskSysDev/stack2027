@@ -4,7 +4,7 @@
 > **App(s) afetado(s):** `apps/web`, `apps/admin`  
 > **Pacotes afetados:** raiz, `packages/contracts`, `packages/db`, `packages/auth`, `packages/api`, `packages/ui`  
 > **Pré-requisitos:** plano 000 concluído; plano 001 concluído ou em execução com comandos estáveis  
-> **Plano seguinte:** `003-audit-log-and-security-hardening.md` (roadmap, ainda não criado)
+> **Plano seguinte:** [003 - Governança de Roles, Permissões e Autorização](./003-rbac-abac-governance.md)
 
 ---
 
