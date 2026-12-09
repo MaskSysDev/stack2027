@@ -12,7 +12,7 @@ Pacote **puro** de contratos do boilerplate: depende apenas de `zod` e roda no s
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `@stack2027/contracts/errors`     | `ERROR_CODES`, `ERROR_MESSAGES`, `ERROR_HTTP_STATUS`, `DomainError`                                                                     |
 | `@stack2027/contracts/rbac`       | `ROLES`, `ROLE_LEVEL`, `STATEMENTS`, `ROLE_PERMISSIONS`, `hasPermission`, `hasRoleAtLeast`                                              |
-| `@stack2027/contracts/abac`       | `ActorContext`, atributos de task/usuário, `canAccessTask`, `canManageUser` e `PolicyDecision`                                          |
+| `@stack2027/contracts/abac`       | `ActorContext`, atributos de task/usuário/sessão, `canAccessTask`, `canManageUser`, `canManageSession` e `PolicyDecision`               |
 | `@stack2027/contracts/auth`       | `signInInputSchema`, `signUpPayloadSchema`, `signUpInputSchema` e limites de senha                                                      |
 | `@stack2027/contracts/tasks`      | Constantes e schemas de task (`createTaskSchema`, `updateTaskSchema`, `tasksFilterSchema`, `taskDtoSchema`)                             |
 | `@stack2027/contracts/users`      | Schemas de gestão de usuários (`usersFilterSchema`, `createUserSchema`, `updateUserRoleSchema`, `toggleUserBanSchema`, `userDtoSchema`) |

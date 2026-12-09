@@ -1,12 +1,18 @@
 import type {
   ActorContext,
+  SessionTargetAttributes,
   TaskResourceAttributes,
   UserTargetAttributes,
 } from "@stack2027/contracts/abac";
-import { canAccessTask, canManageUser } from "@stack2027/contracts/abac";
+import {
+  canAccessTask,
+  canManageSession,
+  canManageUser,
+} from "@stack2027/contracts/abac";
 import type { ErrorCode } from "@stack2027/contracts/errors";
 import type {
   Role,
+  SessionAction,
   TaskAction,
   UserAdminAction,
 } from "@stack2027/contracts/rbac";
@@ -53,6 +59,17 @@ export function assertUserAdminPolicy(
   nextRole?: Role
 ) {
   const decision = canManageUser(actor, action, target, nextRole);
+  if (!decision.allowed) {
+    throw new AuthorizationError(decision.code, decision.message);
+  }
+}
+
+export function assertSessionPolicy(
+  actor: ActorContext,
+  action: SessionAction,
+  target?: SessionTargetAttributes
+) {
+  const decision = canManageSession(actor, action, target);
   if (!decision.allowed) {
     throw new AuthorizationError(decision.code, decision.message);
   }

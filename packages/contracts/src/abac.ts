@@ -1,6 +1,6 @@
 import type { ErrorCode } from "./errors";
 import { ERROR_CODES, ERROR_MESSAGES } from "./errors";
-import type { Role, TaskAction, UserAdminAction } from "./rbac";
+import type { Role, SessionAction, TaskAction, UserAdminAction } from "./rbac";
 import { hasPermission, ROLE_LEVEL } from "./rbac";
 import type { TaskStatus, TaskVisibility } from "./tasks";
 
@@ -10,6 +10,11 @@ export interface ActorContext {
   emailVerified: boolean;
   id: string;
   role: Role;
+  scope?: {
+    organizationId?: string;
+    storeId?: string;
+    unitId?: string;
+  };
 }
 
 /**
@@ -31,6 +36,12 @@ export interface UserTargetAttributes {
   banned: boolean;
   id: string;
   role: Role;
+}
+
+export interface SessionTargetAttributes {
+  id: string;
+  ownerId: string;
+  ownerRole: Role;
 }
 
 export type PolicyDecision =
@@ -282,6 +293,56 @@ export function canManageUser(
         "Apenas um superadmin pode promover contas para admin ou superadmin."
       );
     }
+  }
+
+  return allow();
+}
+
+/**
+ * Decide se o ator pode listar ou revogar uma sessão.
+ *
+ * Sessões próprias são permitidas para papéis que possuem a ação. Para sessões
+ * de terceiros, aplica-se a hierarquia do proprietário e a conta banida não
+ * possui autorização.
+ */
+export function canManageSession(
+  actor: ActorContext,
+  action: SessionAction,
+  target?: SessionTargetAttributes
+): PolicyDecision {
+  if (actor.banned) {
+    return deny(
+      ERROR_CODES.FORBIDDEN,
+      "Conta banida. Entre em contato com um administrador."
+    );
+  }
+
+  if (!hasPermission(actor.role, { session: [action] })) {
+    return deny(ERROR_CODES.FORBIDDEN);
+  }
+
+  if (action === "list") {
+    return allow();
+  }
+
+  if (!target) {
+    return deny(ERROR_CODES.NOT_FOUND, "Sessão não encontrada.");
+  }
+
+  if (target.ownerId === actor.id) {
+    return action === "delete"
+      ? deny(
+          ERROR_CODES.FORBIDDEN,
+          "Você não pode excluir a própria sessão atual."
+        )
+      : allow();
+  }
+
+  if (ROLE_LEVEL[actor.role] <= ROLE_LEVEL[target.ownerRole]) {
+    return deny(
+      ERROR_CODES.FORBIDDEN,
+      "Você só pode gerenciar sessões de usuários de nível hierárquico inferior."
+    );
   }
 
   return allow();

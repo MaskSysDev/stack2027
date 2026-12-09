@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type {
   ActorContext,
+  SessionTargetAttributes,
   TaskResourceAttributes,
   UserTargetAttributes,
 } from "./abac";
-import { canAccessTask, canManageUser } from "./abac";
+import { canAccessTask, canManageSession, canManageUser } from "./abac";
 import { ERROR_CODES } from "./errors";
 
 function actor(overrides: Partial<ActorContext> = {}): ActorContext {
@@ -36,6 +37,17 @@ function target(
   overrides: Partial<UserTargetAttributes> = {}
 ): UserTargetAttributes {
   return { id: "user-b", role: "user", banned: false, ...overrides };
+}
+
+function sessionTarget(
+  overrides: Partial<SessionTargetAttributes> = {}
+): SessionTargetAttributes {
+  return {
+    id: "session-b",
+    ownerId: "user-b",
+    ownerRole: "user",
+    ...overrides,
+  };
 }
 
 describe("canAccessTask", () => {
@@ -330,5 +342,72 @@ describe("canManageUser", () => {
 
     expect(decision.allowed).toBe(false);
     expect(decision.allowed ? null : decision.code).toBe(ERROR_CODES.NOT_FOUND);
+  });
+});
+
+describe("canManageSession", () => {
+  it("nega sessões a usuário comum", () => {
+    expect(canManageSession(actor(), "list").allowed).toBe(false);
+  });
+
+  it("permite admin listar sessões e revogar a própria sessão", () => {
+    expect(canManageSession(actor({ role: "admin" }), "list").allowed).toBe(
+      true
+    );
+    expect(
+      canManageSession(
+        actor({ role: "admin" }),
+        "revoke",
+        sessionTarget({ ownerId: "user-a" })
+      ).allowed
+    ).toBe(true);
+  });
+
+  it("aplica hierarquia ao revogar sessão de terceiros", () => {
+    expect(
+      canManageSession(
+        actor({ role: "admin" }),
+        "revoke",
+        sessionTarget({ ownerRole: "admin" })
+      ).allowed
+    ).toBe(false);
+    expect(
+      canManageSession(
+        actor({ role: "admin" }),
+        "revoke",
+        sessionTarget({ ownerRole: "superadmin" })
+      ).allowed
+    ).toBe(false);
+    expect(
+      canManageSession(
+        actor({ role: "superadmin" }),
+        "revoke",
+        sessionTarget({ ownerRole: "admin" })
+      ).allowed
+    ).toBe(true);
+  });
+
+  it("impede conta banida e exige alvo para revoke/delete", () => {
+    expect(
+      canManageSession(
+        actor({ role: "superadmin", banned: true }),
+        "revoke",
+        sessionTarget()
+      ).allowed
+    ).toBe(false);
+
+    const missing = canManageSession(actor({ role: "superadmin" }), "delete");
+    expect(missing.allowed).toBe(false);
+    expect(missing.allowed ? null : missing.code).toBe(ERROR_CODES.NOT_FOUND);
+  });
+
+  it("impede a exclusão da própria sessão atual", () => {
+    expect(
+      canManageSession(
+        actor({ role: "superadmin" }),
+        "delete",
+        sessionTarget({ ownerId: "user-a", ownerRole: "superadmin" })
+      ).allowed
+    ).toBe(false);
   });
 });
