@@ -1,0 +1,35 @@
+{
+  "name": "@stack2027/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./client": "./src/client.ts",
+    "./config": "./src/config.ts",
+    "./relations": "./src/relations.ts",
+    "./schema/auth": "./src/schema/auth.ts",
+    "./schema/task": "./src/schema/task.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "db:down": "docker compose down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:start": "docker compose up -d",
+    "db:stop": "docker compose stop",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@stack2027/contracts": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "pg": "catalog:"
+  },
+  "devDependencies": {
+    "@stack2027/config": "workspace:*",
+    "@types/pg": "catalog:",
+    "drizzle-kit": "catalog:",
+    "typescript": "catalog:",
+    "varlock": "catalog:"
+  }
+}

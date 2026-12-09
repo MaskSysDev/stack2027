@@ -122,7 +122,7 @@ Baseado em `packages-examples/db`, atualizado para a versão de `drizzle-orm` do
 
 ```text
 packages/db/
-├── package.json              # exports: ./client, ./schema/auth, ./schema/task, ./relations, ./config; scripts db:start/db:stop/db:down/db:generate/db:migrate/db:push/db:seed
+├── package.json              # exports: ./client, ./schema/auth, ./schema/task, ./relations, ./config; scripts db:start/db:stop/db:down/db:generate/db:migrate/db:push
 ├── tsconfig.json             # extends @stack2027/config/tsconfig.node.json
 ├── .env.schema               # @import do apps/admin (NODE_ENV, DATABASE_*) + @generateTsTypes para ./src/env.ts
 ├── .env.example              # placeholders de DATABASE_URL
@@ -133,7 +133,6 @@ packages/db/
     ├── config.ts             # DatabaseConfig { DATABASE_URL: string }
     ├── client.ts             # createDb(env) com drizzle(pool/url, { relations })
     ├── relations.ts          # agrega authRelations + taskRelations via defineRelationsPart
-    ├── seed.ts               # script idempotente para primeiro superadmin + tasks de dev
     └── schema/
         ├── auth.ts           # user (com role, banned, banReason, banExpires), session (com impersonatedBy), account, verification
         └── task.ts           # tabela task com ownerId -> user.id (cascade) e assigneeId -> user.id (set null)
@@ -265,12 +264,13 @@ packages/api/
   - `packages/db/*` (migrando e adaptando `packages-examples/db`)
 - **Passos:**
   1. Criar `packages/db/package.json` com subpaths explícitos (`./client`, `./config`, `./relations`, `./schema/auth`, `./schema/task`), scripts `db:*` e dependências via `catalog:`.
-  2. Criar `packages/db/.env.schema` importando do app que detém o contrato (`@import(../../apps/admin/, pick=[NODE_ENV, DATABASE_*])`) e gerando `./src/env.ts`; adicionar `.env.example` com placeholders e `.gitignore` do pacote cobrindo `.env` e `/src/env.ts`. Sem esse schema, `drizzle-kit` e o seed não enxergam `DATABASE_URL`.
+  2. Criar `packages/db/.env.schema` importando do app que detém o contrato (`@import(../../apps/admin/, pick=[NODE_ENV, DATABASE_*])`) e gerando `./src/env.ts`; adicionar `.env.example` com placeholders e `.gitignore` do pacote cobrindo `.env` e `/src/env.ts`. Sem esse schema, `drizzle-kit` não enxerga `DATABASE_URL`.
   3. Copiar e adaptar `docker-compose.yml` e `drizzle.config.ts` de `packages-examples/db`, ajustando conformidade com Biome/Ultracite (aspas duplas, ponto e vírgula, `verbatimModuleSyntax`). O `drizzle.config.ts` deve manter `import "varlock/auto-load"`.
   4. Criar `src/schema/auth.ts` com `user` (`role`, `banned`, `banReason`, `banExpires`), `session` (`impersonatedBy`), `account`, `verification` e `authRelations` (`defineRelationsPart`).
   5. Criar `src/schema/task.ts` com a tabela `task` (`uuid` PK, `ownerId`, `assigneeId`, `status`, `priority`, `visibility`, `isLocked`, `dueDate`, timestamps) e `taskRelations` (`defineRelationsPart`).
-  6. Criar `src/relations.ts`, `src/client.ts` (`createDb`) e `src/seed.ts` (seed idempotente lendo `SEED_SUPERADMIN_EMAIL` e `SEED_SUPERADMIN_PASSWORD` do ambiente para criar o primeiro `superadmin` em dev, sem hardcode de senha em produção).
+  6. Criar `src/relations.ts` e `src/client.ts` (`createDb`).
   7. Subir o Postgres local (`pnpm --filter @stack2027/db db:start`) e gerar/aplicar migrations (`db:generate` / `db:migrate` ou `db:push` em dev).
+- O seed do primeiro `superadmin` será integrado ao fluxo oficial do Better Auth depois que o pacote de autenticação estiver disponível; `@stack2027/db` não depende de Better Auth nem calcula hashes de senha.
 - **Critério de conclusão:** Banco PostgreSQL rodando, schema migrado sem erros e `pnpm --filter @stack2027/db check-types` verde.
 
 ---
@@ -439,7 +439,7 @@ Antes de marcar este plano como `Concluído`, o agente executor deve testar e co
 
 - [ ] `pnpm check` (`ultracite check` + `vp run -r check-types`) 100% aprovado em todo o workspace.
 - [ ] Testes unitários de RBAC + ABAC em `@stack2027/contracts` passando.
-- [ ] Migrations aplicadas e seed de `superadmin` documentado (sem senhas hardcoded ou `.env` versionado).
+- [ ] Migrations aplicadas e seed de `superadmin` implementado via API oficial do Better Auth (sem senhas hardcoded ou `.env` versionado).
 - [ ] Sem barrel files (`index.ts`) nos pacotes criados.
 - [ ] Dependências compartilhadas centralizadas no `catalog:` do `pnpm-workspace.yaml`.
 - [ ] `apps/admin/README.md` e `README.md` raiz atualizados refletindo os novos pacotes e rotas.

@@ -16,7 +16,7 @@ stack2027/
 ├── packages/
 │   ├── config/               # Presets compartilhados de TypeScript (base, react, node)
 │   ├── contracts/            # Contratos puros (zod, RBAC/ABAC, schemas de task/user)
-│   ├── db/                   # Contrato local do PostgreSQL (docker compose; Drizzle no plano 001)
+│   ├── db/                   # PostgreSQL + schemas, relações e cliente Drizzle
 │   └── ui/                   # Design System compartilhado (shadcn/ui sobre Base UI)
 ├── apps-examples/            # Referências de apps para migração gradual
 └── packages-examples/        # Referências de pacotes (api, auth, db) para migração gradual
@@ -28,13 +28,14 @@ stack2027/
 - **[apps/admin/README.md](./apps/admin/README.md)** — AdminSys em TanStack Start (`http://localhost:3002`)
 - **[packages/config/README.md](./packages/config/README.md)** — presets de TypeScript (`base`, `react`, `node`)
 - **[packages/contracts/README.md](./packages/contracts/README.md)** — contratos puros, RBAC/ABAC e schemas
+- **[packages/db/README.md](./packages/db/README.md)** — PostgreSQL local e acesso tipado via Drizzle
 - **[packages/ui/README.md](./packages/ui/README.md)** — design system `@stack2027/ui`, camadas e importações
 
 ### Evolução Planejada
 
 À medida que o boilerplate avançar, os seguintes módulos serão adicionados gradualmente (conforme [plans/README.md](./plans/README.md)):
 
-- **Packages:** `contracts` (schemas, RBAC/ABAC), `db` (Drizzle + PostgreSQL), `auth` (Better Auth + RBAC), `api` (tRPC).
+- **Packages:** `contracts` (schemas, RBAC/ABAC) e `db` (Drizzle + PostgreSQL) estão estruturados; `auth` (Better Auth + RBAC) e `api` (tRPC) seguem nas próximas fases.
 - **Apps:** `server` (host dedicado da API/Auth) e `docs` (Fumadocs); `admin` já existe com layouts e dados estáticos, aguardando API/Auth.
 - **Variáveis de ambiente:** o `apps/admin` já usa **Varlock** (`apps/admin/.env.schema`); os demais pacotes importam esse contrato quando precisarem de variáveis.
 
