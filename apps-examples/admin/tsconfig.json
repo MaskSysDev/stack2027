@@ -1,0 +1,10 @@
+{
+  "extends": "@stack2027/config/tsconfig.react.json",
+  "include": ["**/*.ts", "**/*.tsx"],
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@stack2027/ui/*": ["../../packages/ui/src/*"]
+    }
+  }
+}
