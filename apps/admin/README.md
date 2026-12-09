@@ -73,6 +73,46 @@ A aplicação sobe por padrão em `http://localhost:3002`.
 
 ---
 
+## Ambiente
+
+O contrato das variáveis usa **Varlock** e vive em `.env.schema`: ele valida tipos, gera os tipos de `src/env.ts` e mascara valores sensíveis na saída. A lista de variáveis é a do schema — não duplique aqui.
+
+| Arquivo        | Papel                                                                                  |
+| -------------- | -------------------------------------------------------------------------------------- |
+| `.env.schema`  | Contrato versionado (tipos, obrigatoriedade e defaults de desenvolvimento).            |
+| `.env.example` | Placeholders sem segredo para quem não usa o Varlock; não é carregado automaticamente. |
+| `.env.local`   | Valores locais e segredos reais, ignorado pelo Git. Use este arquivo em vez de `.env`. |
+| `src/env.ts`   | Tipos gerados pelo Varlock, ignorados pelo Git.                                        |
+
+Precedência de carga: `.env.schema` < `.env` < `.env.local` < `.env.[NODE_ENV]` < `.env.[NODE_ENV].local` < `process.env`.
+
+Crie o `.env.local` a partir do exemplo e preencha os segredos (`BETTER_AUTH_SECRET` com 32+ caracteres e as credenciais de seed):
+
+```bash
+cp apps/admin/.env.example apps/admin/.env.local
+```
+
+Valide o contrato a partir da raiz:
+
+```bash
+pnpm exec varlock load -p apps/admin
+```
+
+## Banco de Dados Local
+
+O PostgreSQL de desenvolvimento é definido em [`packages/db/docker-compose.yml`](../../packages/db/docker-compose.yml): imagem `postgres:18`, container `stack2027-postgres`, database `stack2027`, usuário `postgres`, porta `5432`, volume `stack2027_postgres_data` e healthcheck via `pg_isready`. O `DATABASE_URL` correspondente é o default do `.env.schema`.
+
+| Comando         | Efeito                                                    |
+| --------------- | --------------------------------------------------------- |
+| `pnpm db:start` | Sobe o container em background e dispara o healthcheck.   |
+| `pnpm db:stop`  | Para o container sem remover os dados.                    |
+| `pnpm db:down`  | Remove o container e a rede; o volume de dados permanece. |
+| `pnpm db:logs`  | Acompanha os logs do Postgres.                            |
+
+O schema Drizzle, as migrations e o seed pertencem ao [plano 001](../../plans/001-admin-auth-rbac-abac-tasks.md).
+
+---
+
 ## Scripts Disponíveis
 
 - `pnpm run dev` — inicia o servidor de desenvolvimento (`vp dev`)
