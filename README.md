@@ -77,10 +77,11 @@ packages/ui/src/
 ### Regras de organização
 
 1. **`ui/` é exclusivo do `shadcn` CLI:** adicione novas primitivas a partir da raiz do monorepo com:
+
    ```bash
    npx shadcn@latest add dialog input table -c packages/ui
    ```
-2. **Controles independentes vão para `controls/`:** componentes como `ThemeToggle`, futuros seletores de tema ou idioma (`locale-switcher`) ficam em `controls/` em vez de serem divididos pelo tipo visual (*toggle* vs. *dropdown*).
+2. **Controles independentes vão para `controls/`:** componentes como `ThemeToggle`, futuros seletores de tema ou idioma (`locale-switcher`) ficam em `controls/` em vez de serem divididos pelo tipo visual (_toggle_ vs. _dropdown_).
 3. **Estrutura de página vai para `layouts/`:** navbars, headers, footers, sidebars e shells ficam em `layouts/`. Só crie subpastas internas quando um bloco crescer (ex.: `layouts/sidebar/` com vários arquivos auxiliares).
 4. **Blocos específicos de um único produto** devem ficar dentro do próprio app consumidor (ex.: `apps/web/src/components`), nunca em `packages/ui`.
 

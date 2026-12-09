@@ -5,11 +5,8 @@ import {
 import { RootDocument } from "@stack2027/ui/components/layouts/root-document";
 import { ThemeProvider } from "@stack2027/ui/components/providers/theme-provider";
 import { createSiteHead } from "@stack2027/ui/lib/create-site-head";
-import {
-  createRootRoute,
-  type ErrorComponentProps,
-  Outlet,
-} from "@tanstack/react-router";
+import type { ErrorComponentProps } from "@tanstack/react-router";
+import { createRootRoute, Outlet } from "@tanstack/react-router";
 import { siteConfig } from "@/config/site";
 import appCss from "@/styles/globals.css?url";
 

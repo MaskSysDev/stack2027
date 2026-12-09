@@ -40,14 +40,14 @@ export function AppShell01({
     return (
       <div
         className={cn(
-          "flex min-h-svh w-full flex-col bg-background",
+          "bg-background flex min-h-svh w-full flex-col",
           className
         )}
       >
         <SkipLink />
         {header}
         <main
-          className="relative flex w-full flex-1 flex-col bg-muted dark:bg-background"
+          className="bg-muted dark:bg-background relative flex w-full flex-1 flex-col"
           id="main-content"
           tabIndex={-1}
         >
@@ -69,7 +69,7 @@ export function AppShell01({
           tabIndex={-1}
         >
           {header}
-          <div className="fade-in-0 mx-auto flex w-full max-w-(--app-wrapper-max-width) flex-1 animate-in flex-col fill-mode-both p-4 duration-300 motion-reduce:animate-none sm:p-6">
+          <div className="fade-in-0 animate-in fill-mode-both mx-auto flex w-full max-w-(--app-wrapper-max-width) flex-1 flex-col p-4 duration-300 motion-reduce:animate-none sm:p-6">
             {children}
           </div>
           {footer}

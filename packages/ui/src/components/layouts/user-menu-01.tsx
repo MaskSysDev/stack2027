@@ -15,12 +15,8 @@ import {
 import { getUserInitials } from "@stack2027/ui/lib/user-initials";
 import { cn } from "@stack2027/ui/lib/utils";
 import { BadgeCheck, LogOut, Settings } from "lucide-react";
-import {
-  type ComponentType,
-  Fragment,
-  type ReactElement,
-  type SVGProps,
-} from "react";
+import type { ComponentType, ReactElement, SVGProps } from "react";
+import { Fragment } from "react";
 
 /** Usuário exibido no menu. */
 export interface UserMenu01User {
@@ -107,7 +103,7 @@ export function UserMenu01({
               <div className="grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
                 {user.email ? (
-                  <span className="truncate text-muted-foreground text-xs">
+                  <span className="text-muted-foreground truncate text-xs">
                     {user.email}
                   </span>
                 ) : null}

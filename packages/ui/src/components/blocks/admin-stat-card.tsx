@@ -19,21 +19,21 @@ export function AdminStatCard({
   const displayValue = value === undefined || value === "" ? "—" : value;
 
   return (
-    <article className="rounded-xl border border-border/60 bg-card p-5 shadow-sm">
+    <article className="border-border/60 bg-card rounded-xl border p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
-        <p className="font-medium text-muted-foreground text-sm">{label}</p>
+        <p className="text-muted-foreground text-sm font-medium">{label}</p>
         {icon ? (
           <span aria-hidden="true" className="text-xl leading-none">
             {icon}
           </span>
         ) : null}
       </div>
-      <p className="mt-3 font-semibold text-2xl tabular-nums">{displayValue}</p>
+      <p className="mt-3 text-2xl font-semibold tabular-nums">{displayValue}</p>
       {trend ? (
-        <p className="mt-2 font-medium text-primary text-xs">{trend}</p>
+        <p className="text-primary mt-2 text-xs font-medium">{trend}</p>
       ) : null}
       {hint ? (
-        <p className="mt-1 text-muted-foreground text-xs">{hint}</p>
+        <p className="text-muted-foreground mt-1 text-xs">{hint}</p>
       ) : null}
     </article>
   );

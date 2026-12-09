@@ -23,9 +23,9 @@ export function HeaderBar01({
   return (
     <header
       className={cn(
-        "flex h-(--app-header-height) w-full shrink-0 items-center border-border/60 border-b",
+        "border-border/60 flex h-(--app-header-height) w-full shrink-0 items-center border-b",
         sticky &&
-          "sticky top-0 z-50 bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/50",
+          "bg-background/95 supports-backdrop-filter:bg-background/50 sticky top-0 z-50 backdrop-blur-sm",
         className
       )}
     >

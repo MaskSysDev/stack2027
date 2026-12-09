@@ -1,5 +1,6 @@
 import { cn } from "@stack2027/ui/lib/utils";
-import { cva, type VariantProps } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import type { HTMLAttributes } from "react";
 
 const containerVariants = cva("p-4", {

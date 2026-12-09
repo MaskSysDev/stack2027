@@ -32,13 +32,13 @@ export function UserTable({ emptyMessage, users = [] }: UserTableProps) {
   if (users.length === 0) {
     return (
       <div
-        className="rounded-xl border border-border/60 border-dashed p-10 text-center"
+        className="border-border/60 rounded-xl border border-dashed p-10 text-center"
         role="status"
       >
-        <p className="font-medium text-foreground">
+        <p className="text-foreground font-medium">
           Nenhum usuário para exibir
         </p>
-        <p className="mt-1 text-muted-foreground text-sm">
+        <p className="text-muted-foreground mt-1 text-sm">
           {emptyMessage ?? "Os usuários aparecerão aqui quando houver dados."}
         </p>
       </div>
@@ -49,7 +49,7 @@ export function UserTable({ emptyMessage, users = [] }: UserTableProps) {
     <div className="overflow-x-auto">
       <table className="w-full min-w-[640px] text-left text-sm">
         <caption className="sr-only">Lista de usuários do sistema</caption>
-        <thead className="border-border/60 border-b text-muted-foreground text-xs uppercase tracking-wide">
+        <thead className="border-border/60 text-muted-foreground border-b text-xs tracking-wide uppercase">
           <tr>
             <th className="px-3 py-2 font-medium" scope="col">
               Nome
@@ -71,22 +71,22 @@ export function UserTable({ emptyMessage, users = [] }: UserTableProps) {
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border/60">
+        <tbody className="divide-border/60 divide-y">
           {users.map((user) => (
             <tr key={user.id}>
-              <th className="p-3 font-medium text-foreground" scope="row">
+              <th className="text-foreground p-3 font-medium" scope="row">
                 {user.name?.trim() || PLACEHOLDER}
               </th>
-              <td className="p-3 text-muted-foreground">
+              <td className="text-muted-foreground p-3">
                 {user.email?.trim() || PLACEHOLDER}
               </td>
-              <td className="p-3 text-muted-foreground">
+              <td className="text-muted-foreground p-3">
                 {user.role?.trim() || PLACEHOLDER}
               </td>
-              <td className="p-3 text-muted-foreground">
+              <td className="text-muted-foreground p-3">
                 {formatStatus(user.status)}
               </td>
-              <td className="p-3 text-muted-foreground">
+              <td className="text-muted-foreground p-3">
                 {user.lastSeenAt?.trim() || PLACEHOLDER}
               </td>
               <td className="p-3">

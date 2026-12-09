@@ -74,7 +74,7 @@ const ActivePill = () => {
 
   return (
     <motion.span
-      className="absolute inset-0 -z-10 rounded-md bg-sidebar-accent shadow-xs ring-1 ring-sidebar-border/60"
+      className="bg-sidebar-accent ring-sidebar-border/60 absolute inset-0 -z-10 rounded-md shadow-xs ring-1"
       layoutId={`sidebar-active-pill-${isMobile ? "mobile" : "desktop"}`}
       transition={spring}
     />
@@ -173,7 +173,7 @@ const NavMenuBranch = ({
         <span>{item.label}</span>
         <ChevronLeft
           aria-hidden="true"
-          className="ml-auto size-4 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-open/collapsible:-rotate-90 motion-reduce:transition-none"
+          className="text-muted-foreground ml-auto size-4 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-data-open/collapsible:-rotate-90 motion-reduce:transition-none"
         />
       </CollapsibleTrigger>
       <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
@@ -257,7 +257,7 @@ const NavUser = ({ user }: { user: AppSidebar01User }) => {
                   {initials}
                 </AvatarFallback>
               </Avatar>
-              <div className="grid flex-1 text-left text-muted-foreground text-sm leading-tight">
+              <div className="text-muted-foreground grid flex-1 text-left text-sm leading-tight">
                 <span className="truncate font-medium">{user.name}</span>
                 {user.email ? (
                   <span className="truncate text-xs">{user.email}</span>
@@ -265,7 +265,7 @@ const NavUser = ({ user }: { user: AppSidebar01User }) => {
               </div>
               <ChevronsUpDown
                 aria-hidden="true"
-                className="ml-auto size-4 text-muted-foreground"
+                className="text-muted-foreground ml-auto size-4"
               />
             </SidebarMenuButton>
           }
@@ -283,7 +283,7 @@ const SidebarHeaderBrand = ({ brand }: { brand: BrandLogo01Sources }) => {
   }, [setOpenMobile]);
 
   return (
-    <SidebarHeader className="h-(--app-header-height) flex-row items-center justify-between gap-2 pl-4 group-data-[collapsible=icon]:pl-2 dark:bg-primary">
+    <SidebarHeader className="dark:bg-primary h-(--app-header-height) flex-row items-center justify-between gap-2 pl-4 group-data-[collapsible=icon]:pl-2">
       <BrandLogo01 brand={brand} compact={state === "collapsed"} />
       {isMobile ? (
         <Button

@@ -108,7 +108,7 @@ const MainNavItem = ({
     if (!targetHref) {
       return (
         <NavigationMenuItem>
-          <span className="inline-flex h-9 cursor-not-allowed items-center gap-2 px-4 font-medium text-muted-foreground text-sm opacity-50">
+          <span className="text-muted-foreground inline-flex h-9 cursor-not-allowed items-center gap-2 px-4 text-sm font-medium opacity-50">
             {Icon ? <Icon aria-hidden="true" className="size-4" /> : null}
             {link.label}
           </span>

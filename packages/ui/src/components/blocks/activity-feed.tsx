@@ -20,8 +20,8 @@ export function ActivityFeed({
   title = "Atividade recente",
 }: ActivityFeedProps) {
   return (
-    <section className="rounded-xl border border-border/60 bg-card p-5 shadow-sm">
-      <h2 className="font-semibold text-foreground">{title}</h2>
+    <section className="border-border/60 bg-card rounded-xl border p-5 shadow-sm">
+      <h2 className="text-foreground font-semibold">{title}</h2>
 
       {items.length > 0 ? (
         <ol className="mt-4 space-y-4">
@@ -29,19 +29,19 @@ export function ActivityFeed({
             <li className="flex gap-3" key={item.id}>
               <span
                 aria-hidden="true"
-                className="mt-1.5 size-2 shrink-0 rounded-full bg-primary"
+                className="bg-primary mt-1.5 size-2 shrink-0 rounded-full"
               />
               <div className="min-w-0">
-                <p className="font-medium text-foreground text-sm">
+                <p className="text-foreground text-sm font-medium">
                   {item.title}
                 </p>
                 {item.description ? (
-                  <p className="mt-0.5 text-muted-foreground text-sm">
+                  <p className="text-muted-foreground mt-0.5 text-sm">
                     {item.description}
                   </p>
                 ) : null}
                 {item.timestamp ? (
-                  <span className="mt-1 block text-muted-foreground text-xs">
+                  <span className="text-muted-foreground mt-1 block text-xs">
                     {item.timestamp}
                   </span>
                 ) : null}
@@ -50,7 +50,7 @@ export function ActivityFeed({
           ))}
         </ol>
       ) : (
-        <p className="mt-4 text-muted-foreground text-sm" role="status">
+        <p className="text-muted-foreground mt-4 text-sm" role="status">
           {emptyMessage}
         </p>
       )}

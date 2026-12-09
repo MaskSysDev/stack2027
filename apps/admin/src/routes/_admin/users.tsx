@@ -22,7 +22,7 @@ function UsersPage() {
         title="Usuários"
       />
 
-      <div className="rounded-xl border border-border/60 bg-card p-4 shadow-sm">
+      <div className="border-border/60 bg-card rounded-xl border p-4 shadow-sm">
         <UserTable users={mockUsers} />
       </div>
     </section>

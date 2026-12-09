@@ -24,13 +24,13 @@ export function NavMenuLink01({
         {Icon ? (
           <Icon
             aria-hidden="true"
-            className="mt-0.5 size-4 shrink-0 text-muted-foreground"
+            className="text-muted-foreground mt-0.5 size-4 shrink-0"
           />
         ) : null}
         <span className="flex min-w-0 flex-col">
           <span className="text-sm">{link.label}</span>
           {link.description ? (
-            <span className="line-clamp-2 text-muted-foreground text-xs">
+            <span className="text-muted-foreground line-clamp-2 text-xs">
               {link.description}
             </span>
           ) : null}
@@ -42,14 +42,14 @@ export function NavMenuLink01({
   return (
     <span className={cn("flex items-center gap-x-2", className)}>
       {Icon ? (
-        <span className="flex aspect-square size-12 shrink-0 items-center justify-center rounded-md border bg-card shadow-sm">
+        <span className="bg-card flex aspect-square size-12 shrink-0 items-center justify-center rounded-md border shadow-sm">
           <Icon aria-hidden="true" className="size-5" />
         </span>
       ) : null}
       <span className="flex min-w-0 flex-col items-start justify-center">
         <span className="font-medium">{link.label}</span>
         {link.description ? (
-          <span className="line-clamp-2 text-muted-foreground text-xs">
+          <span className="text-muted-foreground line-clamp-2 text-xs">
             {link.description}
           </span>
         ) : null}

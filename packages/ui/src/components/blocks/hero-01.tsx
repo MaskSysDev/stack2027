@@ -65,16 +65,16 @@ export function Hero01({
     >
       <Container className="flex flex-col items-center gap-8" size="2xl">
         {badge === null ? null : (
-          <span className="inline-flex items-center rounded-full border border-border/60 bg-muted px-3 py-1 font-medium text-muted-foreground text-xs">
+          <span className="border-border/60 bg-muted text-muted-foreground inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium">
             {badge?.trim() || "Em desenvolvimento"}
           </span>
         )}
 
         <div className="max-w-2xl space-y-4">
-          <h1 className="font-bold text-4xl tracking-tight sm:text-6xl">
+          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
             {headline?.trim() || "Bem-vindo"}
           </h1>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-muted-foreground text-lg leading-relaxed">
             {description?.trim() || "Descrição em breve."}
           </p>
         </div>

@@ -57,7 +57,7 @@ export function WebHeader01({
           ) : (
             displayName && (
               <Link
-                className="font-semibold text-foreground text-xl tracking-tight hover:opacity-80"
+                className="text-foreground text-xl font-semibold tracking-tight hover:opacity-80"
                 to="/"
               >
                 {displayName}

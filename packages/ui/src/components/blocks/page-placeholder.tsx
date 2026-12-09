@@ -50,11 +50,11 @@ export function PagePlaceholder({
               <h1 className="sr-only">{title}</h1>
               <EmptyTitle
                 aria-hidden="true"
-                className="mask-b-from-20% mask-b-to-80% font-extrabold text-7xl tracking-tight sm:text-9xl"
+                className="mask-b-from-20% mask-b-to-80% text-7xl font-extrabold tracking-tight sm:text-9xl"
               >
                 {code}
               </EmptyTitle>
-              <EmptyTitle className="-mt-4 font-bold text-2xl tracking-tight sm:text-3xl">
+              <EmptyTitle className="-mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
                 {title}
               </EmptyTitle>
             </>
@@ -66,18 +66,18 @@ export function PagePlaceholder({
                 </EmptyMedia>
               ) : null}
               {badge ? (
-                <span className="inline-flex items-center rounded-full border border-border/60 bg-muted px-3 py-1 font-medium text-muted-foreground text-xs">
+                <span className="border-border/60 bg-muted text-muted-foreground inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium">
                   {badge}
                 </span>
               ) : null}
-              <h1 className="font-bold text-3xl tracking-tight">{title}</h1>
+              <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
             </>
           )}
           {description ? (
             <EmptyDescription
               className={cn(
                 "text-muted-foreground leading-relaxed",
-                code ? "max-w-md text-base text-foreground/80" : "max-w-xl"
+                code ? "text-foreground/80 max-w-md text-base" : "max-w-xl"
               )}
             >
               {description}

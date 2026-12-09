@@ -28,12 +28,12 @@ export function SectionFeatures01({
         {title || description ? (
           <div className="mx-auto mb-16 max-w-2xl text-center">
             {title ? (
-              <h2 className="font-bold text-3xl tracking-tight sm:text-4xl">
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
                 {title}
               </h2>
             ) : null}
             {description ? (
-              <p className="mt-3 text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground mt-3 leading-relaxed">
                 {description}
               </p>
             ) : null}
@@ -47,21 +47,21 @@ export function SectionFeatures01({
 
               return (
                 <article
-                  className="rounded-xl border border-border/60 bg-card p-6 shadow-sm"
+                  className="border-border/60 bg-card rounded-xl border p-6 shadow-sm"
                   key={feature.title}
                 >
                   {Icon ? (
                     <div
                       aria-hidden="true"
-                      className="mb-4 inline-flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary"
+                      className="bg-primary/10 text-primary mb-4 inline-flex size-10 items-center justify-center rounded-lg"
                     >
                       <Icon className="size-5" />
                     </div>
                   ) : null}
-                  <h3 className="font-semibold text-foreground">
+                  <h3 className="text-foreground font-semibold">
                     {feature.title}
                   </h3>
-                  <p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+                  <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
                     {feature.description?.trim() || "Descrição em breve."}
                   </p>
                 </article>
@@ -70,7 +70,7 @@ export function SectionFeatures01({
           </div>
         ) : (
           <p
-            className="text-center text-muted-foreground text-sm"
+            className="text-muted-foreground text-center text-sm"
             role="status"
           >
             Nenhuma funcionalidade para exibir.

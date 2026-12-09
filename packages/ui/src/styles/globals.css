@@ -183,6 +183,7 @@
 /* Utilitários do projeto. */
 @utility no-scrollbar {
   -ms-overflow-style: none; /* IE and Edge */
+  /* biome-ignore lint/suspicious/useBaseline: Progressive enhancement for Firefox; other browsers ignore it. */
   scrollbar-width: none; /* Firefox */
   /* Hide scrollbar for Chrome, Safari and Opera */
   &::-webkit-scrollbar {
@@ -208,7 +209,9 @@
   }
 
   html {
+    /* biome-ignore lint/suspicious/useBaseline: Progressive enhancement for Firefox; other browsers ignore it. */
     scrollbar-color: var(--border) transparent;
+    /* biome-ignore lint/suspicious/useBaseline: Progressive enhancement for Firefox; other browsers ignore it. */
     scrollbar-width: thin;
     @apply font-sans motion-safe:scroll-smooth;
   }

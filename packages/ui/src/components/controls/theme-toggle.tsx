@@ -1,8 +1,6 @@
 import { useTheme } from "@stack2027/ui/components/providers/theme-provider";
-import {
-  Button,
-  type buttonVariants,
-} from "@stack2027/ui/components/ui/button";
+import type { buttonVariants } from "@stack2027/ui/components/ui/button";
+import { Button } from "@stack2027/ui/components/ui/button";
 import type { VariantProps } from "class-variance-authority";
 import { Moon, Sun } from "lucide-react";
 import { useCallback } from "react";
@@ -47,11 +45,11 @@ export function ThemeToggle({
       <span className="relative inline-flex size-4 shrink-0 items-center justify-center">
         <Sun
           aria-hidden="true"
-          className="size-4 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0"
+          className="size-4 scale-100 rotate-0 transition-transform dark:scale-0 dark:-rotate-90"
         />
         <Moon
           aria-hidden="true"
-          className="absolute size-4 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100"
+          className="absolute size-4 scale-0 rotate-90 transition-transform dark:scale-100 dark:rotate-0"
         />
       </span>
       {showLabel ? <span>{label}</span> : null}

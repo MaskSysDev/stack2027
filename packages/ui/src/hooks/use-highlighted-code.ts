@@ -1,7 +1,8 @@
 /** biome-ignore-all lint/suspicious/noShadow: This variable shadows another variable with the same name in the outer scope. */
 /** biome-ignore-all lint/suspicious/noEmptyBlockStatements: Unexpected empty block. */
 import { loadHighlighter } from "@stack2027/ui/lib/highlighter";
-import { type ReactNode, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export function useHighlightedCode(value: string, language: string) {
   // A trailing newline would render as an extra empty line.

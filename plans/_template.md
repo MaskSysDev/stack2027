@@ -14,10 +14,12 @@ Descrever claramente o problema resolvido, o resultado esperado ao final da exec
 ## 2. Escopo e Não-Escopo
 
 ### Dentro do escopo
+
 - Item 1
 - Item 2
 
 ### Fora do escopo (não antecipar)
+
 - Item que pertence a um plano futuro
 
 ## 3. Decisões de Arquitetura e Contratos
@@ -31,6 +33,7 @@ Descrever claramente o problema resolvido, o resultado esperado ao final da exec
 ## 4. Plano de Execução por Fases
 
 ### Fase 1 — Nome da Fase
+
 - **Arquivos alvo:** listar caminhos exatos.
 - **Passos executáveis:**
   1. Passo objetivo 1.
@@ -38,6 +41,7 @@ Descrever claramente o problema resolvido, o resultado esperado ao final da exec
 - **Critério de conclusão da fase:** comando ou verificação objetiva.
 
 ### Fase 2 — Nome da Fase
+
 - ...
 
 ## 5. Checklist de Validação Final

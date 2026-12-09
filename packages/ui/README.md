@@ -80,11 +80,17 @@ Com sidebar (painel):
 
 ```tsx
 <AppShell01
-  header={<AppHeader01 brand={brand} navGroups={navGroups} actions={<ThemeToggle />} />}
+  header={
+    <AppHeader01
+      brand={brand}
+      navGroups={navGroups}
+      actions={<ThemeToggle />}
+    />
+  }
   sidebar={<AppSidebar01 brand={brand} navGroups={navGroups} user={user} />}
 >
   <Outlet />
-</AppShell01>
+</AppShell01>;
 ```
 
 Sem sidebar (rotas públicas do mesmo app):
@@ -95,17 +101,17 @@ Sem sidebar (rotas públicas do mesmo app):
   header={<WebHeader01 {...header01Data} />}
 >
   <Outlet />
-</AppShell01>
+</AppShell01>;
 ```
 
 `AppHeader01` usa `SidebarTrigger` e, por isso, precisa do `SidebarProvider` criado pelo `AppShell01` com sidebar. Fora desse contexto, use `WebHeader01` ou `AppHeader01` com `showSidebarTrigger={false}`.
 
 ### Contrato de largura e padding
 
-| Modo | Largura/padding | Página |
-| --- | --- | --- |
-| Com sidebar (painel) | o shell entrega `max-w-(--app-wrapper-max-width)` (80rem) e `p-4 sm:p-6` | usa `<section className="space-y-6">` + `PageHeader01`, sem `Container` |
-| Sem sidebar (público) | children full-bleed; o shell não aplica largura máxima | cada bloco aplica `Container size="2xl"` (96rem); fundos de seção ficam fora do container |
+| Modo                  | Largura/padding                                                          | Página                                                                                    |
+| --------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| Com sidebar (painel)  | o shell entrega `max-w-(--app-wrapper-max-width)` (80rem) e `p-4 sm:p-6` | usa `<section className="space-y-6">` + `PageHeader01`, sem `Container`                   |
+| Sem sidebar (público) | children full-bleed; o shell não aplica largura máxima                   | cada bloco aplica `Container size="2xl"` (96rem); fundos de seção ficam fora do container |
 
 As duas larguras são intencionais: o chrome/blocos públicos respiram em 96rem, enquanto o conteúdo do painel fica mais estreito para leitura e tabelas. Não unifique sem revisar o visual das duas aplicações.
 
@@ -122,7 +128,7 @@ No `Navbar01`, o centro costuma receber `MainNav01`. O `navPosition` do `MainNav
   left={<BrandLogo01 brand={brand} />}
   center={<MainNav01 links={navLinks} navPosition="end" />}
   right={<ThemeToggle />}
-/>
+/>;
 ```
 
 ### Submenus
@@ -132,12 +138,7 @@ No `Navbar01`, o centro costuma receber `MainNav01`. O `navPosition` do `MainNav
 O `icon` é opcional em qualquer nível e segue o padrão `size-4` da sidebar: aparece no link de topo, no trigger e nos subitens, no desktop e no mobile. Nos subitens, `icon` ou `description` fazem o painel virar um card em duas colunas (`NavMenuLink01`); sem esses campos, o submenu continua compacto em lista.
 
 ```ts
-import {
-  House,
-  LayoutDashboard,
-  PanelsTopLeft,
-  Users,
-} from "lucide-react";
+import { House, LayoutDashboard, PanelsTopLeft, Users } from "lucide-react";
 
 const navLinks = [
   { href: "/", icon: House, label: "Início" },
@@ -171,7 +172,7 @@ O mesmo layout pode ser usado em headers de card sem o `Container` da navbar:
     center={<Badge variant="secondary">12 ativos</Badge>}
     right={<Button size="sm">Novo</Button>}
   />
-</CardHeader>
+</CardHeader>;
 ```
 
 ---

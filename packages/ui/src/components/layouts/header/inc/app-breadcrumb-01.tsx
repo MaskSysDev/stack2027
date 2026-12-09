@@ -106,7 +106,7 @@ export function AppBreadcrumb01({ brand, navGroups }: AppBreadcrumb01Props) {
   const trail = findTrail(navGroups, pathname);
 
   if (trail.length === 0) {
-    return <span className="font-semibold text-foreground">{brand.alt}</span>;
+    return <span className="text-foreground font-semibold">{brand.alt}</span>;
   }
 
   return (

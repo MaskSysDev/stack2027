@@ -1,5 +1,6 @@
 import { cn } from "@stack2027/ui/lib/utils";
-import { Link, type LinkProps } from "@tanstack/react-router";
+import type { LinkProps } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 
 /** Caminhos dos SVGs de marca por tema. */
 export interface BrandLogo01Sources {
@@ -44,7 +45,7 @@ export function BrandLogo01({
     <Link
       aria-label={alt}
       className={cn(
-        "flex shrink-0 items-center rounded-md outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring/50",
+        "focus-visible:ring-ring/50 flex shrink-0 items-center rounded-md transition-opacity outline-none hover:opacity-80 focus-visible:ring-2",
         className
       )}
       onClick={onClick}

@@ -1,4 +1,5 @@
-import { type SVGProps, useId } from "react";
+import type { SVGProps } from "react";
+import { useId } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -357,7 +358,7 @@ export function V0Icon(props: IconProps) {
 }
 
 export function ViteIcon(props: IconProps) {
-  const gradientId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const gradientId = useId().replace(/[^a-zA-Z0-9_-]/gu, "");
 
   return (
     <svg

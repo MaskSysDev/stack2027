@@ -23,6 +23,7 @@ Transformar o `apps/admin` (atualmente apenas layout com dados estáticos em `sr
 ## 2. Escopo e Não-Escopo
 
 ### Dentro do escopo
+
 - Atualizar `pnpm-workspace.yaml` (`catalog:` e pacotes ativos, se necessário; verificar `apps/*` e `packages/*` já presentes).
 - Criar `@stack2027/contracts` com schemas Zod, tipos de domínio, matriz RBAC e tipos/avaliador puro de ABAC.
 - Migrar e evoluir `@stack2027/db` a partir de `packages-examples/db`, adicionando campos do plugin `admin` do Better Auth na tabela `user`/`session` e a tabela `task` relacionada ao usuário.
@@ -33,6 +34,7 @@ Transformar o `apps/admin` (atualmente apenas layout com dados estáticos em `sr
 - Criar script de seed idempotente para o primeiro `superadmin` e tarefas iniciais de desenvolvimento.
 
 ### Fora do escopo (não implementar neste plano)
+
 - Integração de autenticação/API no `apps/web` (SiteSys) — ficará para plano posterior usando os mesmos pacotes.
 - Host separado `apps/server` ou documentação `apps/docs` (Fumadocs).
 - Multi-tenancy completo (`organization` / `storeId` no banco) — apenas preparar os contratos ABAC com ponto de extensão limpo (`scope?: { tenantId?: string }`).
@@ -134,6 +136,7 @@ packages/db/
 ```
 
 #### Requisitos críticos do schema
+
 - **Tabela `user`** (compatível com Better Auth + plugin `admin`):
   - Campos padrão (`id`, `name`, `email`, `emailVerified`, `image`, `createdAt`, `updatedAt`).
   - Campos do plugin `admin`: `role` (`text`, default `"user"`, not null), `banned` (`boolean`, default `false`, not null), `banReason` (`text`), `banExpires` (`timestamp`).
@@ -172,6 +175,7 @@ packages/auth/
 ```
 
 #### Configurações de segurança obrigatórias no `createAuth(env, database)`
+
 - **Adapter**: `drizzleAdapter(database, { provider: "pg", schema })` usando `@stack2027/db/schema/auth`.
 - **Origens e CSRF**: `baseURL: env.BETTER_AUTH_URL`, `trustedOrigins: [env.BETTER_AUTH_URL, ...extraTrustedOrigins]`, `advanced.disableCSRFCheck: false` (padrão seguro).
 - **Segredo**: `secret: env.BETTER_AUTH_SECRET` (mínimo 32 caracteres validado via Varlock).
@@ -208,6 +212,7 @@ packages/api/
 ```
 
 #### Garantias de segurança nas procedures
+
 - `protectedProcedure`: exige `ctx.session` e `ctx.actor`, além de verificar `!ctx.actor.banned` (usuário banido recebe `FORBIDDEN` mesmo que tenha cookie residual antes da expiração).
 - `requirePermission(permissions)`: middleware RBAC que verifica o mapa de permissões do papel do ator antes de executar o resolver.
 - **Task Router (`routers/task.ts`)**:
@@ -356,7 +361,7 @@ packages/api/
      - Ligar a ação "Sair" do `UserMenu01` ao `authClient.signOut()` + `queryClient.clear()` + `router.invalidate()` + redirect para `/login`.
      - Filtrar dinamicamente os itens da sidebar exibidos na UI conforme `actor.role` (ex.: item `Usuários` em `/users` só aparece para `superadmin` e `admin` — mantendo a trava real também no `beforeLoad` de `/_admin/users.tsx` e no tRPC!).
   2. **Telas `/login` e `/register`:**
-     - Validar search param `?redirect=` com função `sanitizeRedirect` (aceita apenas path relativo interno começando com `/` e diferente de `//`, prevenindo *Open Redirect*).
+     - Validar search param `?redirect=` com função `sanitizeRedirect` (aceita apenas path relativo interno começando com `/` e diferente de `//`, prevenindo _Open Redirect_).
      - No `beforeLoad` de `/login` e `/register`: se já houver sessão válida, redirecionar para `search.redirect` ou `/dashboard`.
      - Construir formulários acessíveis com `@tanstack/react-form` + `@stack2027/contracts/auth` (`zod`) + componentes de `@stack2027/ui` (`Card`, `Field`, `Input`, `Button`, `Label`), em português do Brasil e com feedback genérico em erros de credencial (sem enumeração de contas).
   3. **Header da home pública (`_home.tsx`):**
@@ -408,19 +413,19 @@ packages/api/
 
 Antes de marcar este plano como `Concluído`, o agente executor deve testar e comprovar todos os cenários abaixo:
 
-| Cenário | Comportamento Esperado |
-| --- | --- |
-| Request SSR anônimo para `GET /dashboard`, `/tasks`, `/users` | Redireciona para `/login` sem vazar dados no HTML nem no payload serializado. |
-| Chamada direta à API tRPC sem cookie (`task.list`, `task.create`, `user.list`) | Retorna `UNAUTHORIZED` (`401`). |
-| Usuário `user` chamando `user.list` ou `user.setRole` diretamente via HTTP | Retorna `FORBIDDEN` (`403`). |
-| Usuário `user` A tentando `task.getById` / `update` / `delete` em task privada do usuário `user` B | Retorna `FORBIDDEN` (`403`) — proteção contra IDOR. |
-| Usuário `user` enviando `ownerId` de outro usuário ou `isLocked: true` em `task.create`/`update` | Servidor ignora/rejeita e mantém `ownerId === actor.id`. |
-| Usuário `user` tentando editar/excluir task sua marcada com `isLocked: true` | Retorna `FORBIDDEN` (`403`) pela regra ABAC. |
-| Usuário `admin` tentando alterar role ou banir `superadmin` ou outro `admin` | Retorna `FORBIDDEN` (`403`) pela regra ABAC de hierarquia. |
-| Usuário `admin` tentando promover um `user` para `admin` ou `superadmin` | Retorna `FORBIDDEN` (`403`) — apenas `superadmin` promove acima de `user`. |
-| Usuário banido (`banned: true`) com sessão prévia fazendo request à API ou rota | Sessão rejeitada (`FORBIDDEN` / redirect para `/login`). |
-| Payload de `/register` tentando injetar `role: "superadmin"` | Hook `databaseHooks.user.create.before` força `role: "user"`. |
-| Redirecionamento `/login?redirect=https://evil.com` | `sanitizeRedirect` descarta URL externa e redireciona para `/dashboard` ou `/`. |
+| Cenário                                                                                            | Comportamento Esperado                                                          |
+| -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Request SSR anônimo para `GET /dashboard`, `/tasks`, `/users`                                      | Redireciona para `/login` sem vazar dados no HTML nem no payload serializado.   |
+| Chamada direta à API tRPC sem cookie (`task.list`, `task.create`, `user.list`)                     | Retorna `UNAUTHORIZED` (`401`).                                                 |
+| Usuário `user` chamando `user.list` ou `user.setRole` diretamente via HTTP                         | Retorna `FORBIDDEN` (`403`).                                                    |
+| Usuário `user` A tentando `task.getById` / `update` / `delete` em task privada do usuário `user` B | Retorna `FORBIDDEN` (`403`) — proteção contra IDOR.                             |
+| Usuário `user` enviando `ownerId` de outro usuário ou `isLocked: true` em `task.create`/`update`   | Servidor ignora/rejeita e mantém `ownerId === actor.id`.                        |
+| Usuário `user` tentando editar/excluir task sua marcada com `isLocked: true`                       | Retorna `FORBIDDEN` (`403`) pela regra ABAC.                                    |
+| Usuário `admin` tentando alterar role ou banir `superadmin` ou outro `admin`                       | Retorna `FORBIDDEN` (`403`) pela regra ABAC de hierarquia.                      |
+| Usuário `admin` tentando promover um `user` para `admin` ou `superadmin`                           | Retorna `FORBIDDEN` (`403`) — apenas `superadmin` promove acima de `user`.      |
+| Usuário banido (`banned: true`) com sessão prévia fazendo request à API ou rota                    | Sessão rejeitada (`FORBIDDEN` / redirect para `/login`).                        |
+| Payload de `/register` tentando injetar `role: "superadmin"`                                       | Hook `databaseHooks.user.create.before` força `role: "user"`.                   |
+| Redirecionamento `/login?redirect=https://evil.com`                                                | `sanitizeRedirect` descarta URL externa e redireciona para `/dashboard` ou `/`. |
 
 ---
 

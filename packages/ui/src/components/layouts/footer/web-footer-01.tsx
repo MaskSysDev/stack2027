@@ -29,14 +29,14 @@ export function WebFooter01({
   year = new Date().getFullYear(),
 }: WebFooter01Props) {
   return (
-    <footer className="w-full border-border/60 border-t bg-background text-muted-foreground">
+    <footer className="border-border/60 bg-background text-muted-foreground w-full border-t">
       <Container
         className="flex flex-col items-center justify-between gap-3 py-6 sm:flex-row"
         size="2xl"
       >
         <p className="text-center text-sm sm:text-left">
           &copy; {year}{" "}
-          <span className="font-semibold text-foreground">{siteName}</span>.
+          <span className="text-foreground font-semibold">{siteName}</span>.
           Todos os direitos reservados.
         </p>
 
@@ -47,7 +47,7 @@ export function WebFooter01({
           >
             {links.map((link) => (
               <Link
-                className="text-sm transition-colors hover:text-foreground"
+                className="hover:text-foreground text-sm transition-colors"
                 key={link.href}
                 to={link.href}
               >
@@ -59,7 +59,7 @@ export function WebFooter01({
 
               return (
                 <a
-                  className="inline-flex items-center text-sm transition-colors hover:text-foreground"
+                  className="hover:text-foreground inline-flex items-center text-sm transition-colors"
                   href={link.href}
                   key={link.href}
                   rel="noopener"

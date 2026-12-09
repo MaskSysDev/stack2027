@@ -34,14 +34,14 @@ Antes de executar qualquer plano desta pasta, o agente **deve** seguir esta orde
 
 Para que o boilerplate suporte múltiplos produtos sem acoplamento, cada pacote em `packages/` tem responsabilidade única e fronteira explícita:
 
-| Pacote | Responsabilidade | O que **PODE** importar | O que **NÃO PODE** importar |
-| --- | --- | --- | --- |
-| `@stack2027/config` | Presets de `tsconfig` (`base`, `react`, `node`) e configurações estáticas de tooling. | Nenhum código de runtime. | Apps ou pacotes de domínio. |
-| `@stack2027/contracts` | Contratos puros de domínio: schemas `zod`, DTOs, códigos de erro, definição declarativa de papéis/permissões (RBAC) e políticas/atributos (ABAC). | `zod` e tipos puros TypeScript. | Drizzle, Better Auth server, tRPC, React, `process.env`. |
-| `@stack2027/db` | Conexão PostgreSQL + Drizzle ORM, schemas de tabelas, `relations`, migrations e fábrica `createDb(env)`. | `drizzle-orm`, `pg`, `@stack2027/contracts`. | Better Auth, tRPC, React, UI. |
-| `@stack2027/auth` | Configuração do Better Auth (`createAuth`), adapter Drizzle, plugin `admin` + `createAccessControl`, client helpers e motor de avaliação **RBAC + ABAC** (`evaluatePolicy` / `assertPolicy`). | `better-auth`, `@stack2027/db`, `@stack2027/contracts`. | tRPC, componentes React de UI. |
-| `@stack2027/api` | Camada de API tipada (tRPC): contexto (`session`, `db`, `actor`), middlewares de autenticação/autorização e routers de domínio (`tasks`, `users`, futuros módulos). | `@trpc/server`, `@stack2027/auth`, `@stack2027/db`, `@stack2027/contracts`. | React, componentes de `packages/ui`, rotas do app. |
-| `@stack2027/ui` | Design system compartilhado (shadcn/ui sobre Base UI), shells, layouts, wrappers de form (`@tanstack/react-form`), tabela reutilizável (`@tanstack/react-table` em `components/data-table/`) e blocos props-driven. | React, `@base-ui/react`, TanStack Router/Table/Form, `@stack2027/contracts` (apenas tipos/schemas de apresentação quando necessário). | `@stack2027/db`, `@stack2027/auth` server, `@stack2027/api` server, secrets. |
+| Pacote                 | Responsabilidade                                                                                                                                                                                                    | O que **PODE** importar                                                                                                               | O que **NÃO PODE** importar                                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `@stack2027/config`    | Presets de `tsconfig` (`base`, `react`, `node`) e configurações estáticas de tooling.                                                                                                                               | Nenhum código de runtime.                                                                                                             | Apps ou pacotes de domínio.                                                  |
+| `@stack2027/contracts` | Contratos puros de domínio: schemas `zod`, DTOs, códigos de erro, definição declarativa de papéis/permissões (RBAC) e políticas/atributos (ABAC).                                                                   | `zod` e tipos puros TypeScript.                                                                                                       | Drizzle, Better Auth server, tRPC, React, `process.env`.                     |
+| `@stack2027/db`        | Conexão PostgreSQL + Drizzle ORM, schemas de tabelas, `relations`, migrations e fábrica `createDb(env)`.                                                                                                            | `drizzle-orm`, `pg`, `@stack2027/contracts`.                                                                                          | Better Auth, tRPC, React, UI.                                                |
+| `@stack2027/auth`      | Configuração do Better Auth (`createAuth`), adapter Drizzle, plugin `admin` + `createAccessControl`, client helpers e motor de avaliação **RBAC + ABAC** (`evaluatePolicy` / `assertPolicy`).                       | `better-auth`, `@stack2027/db`, `@stack2027/contracts`.                                                                               | tRPC, componentes React de UI.                                               |
+| `@stack2027/api`       | Camada de API tipada (tRPC): contexto (`session`, `db`, `actor`), middlewares de autenticação/autorização e routers de domínio (`tasks`, `users`, futuros módulos).                                                 | `@trpc/server`, `@stack2027/auth`, `@stack2027/db`, `@stack2027/contracts`.                                                           | React, componentes de `packages/ui`, rotas do app.                           |
+| `@stack2027/ui`        | Design system compartilhado (shadcn/ui sobre Base UI), shells, layouts, wrappers de form (`@tanstack/react-form`), tabela reutilizável (`@tanstack/react-table` em `components/data-table/`) e blocos props-driven. | React, `@base-ui/react`, TanStack Router/Table/Form, `@stack2027/contracts` (apenas tipos/schemas de apresentação quando necessário). | `@stack2027/db`, `@stack2027/auth` server, `@stack2027/api` server, secrets. |
 
 ### Regra de Ouro sobre Exports (`noBarrelFile`)
 
@@ -56,15 +56,15 @@ O repositório aplica a regra `noBarrelFile` do Ultracite/Biome. Portanto, novos
 - **TanStack Table (`@stack2027/ui/components/data-table/*`):**
   - Manter `components/data-table/` em `@stack2027/ui` 100% **props-driven** sobre `@tanstack/react-table` e `ui/table`, sem importar `trpc`, `auth` ou rotas.
   - Usar paginação, ordenação e filtros **server-side** (`manualPagination`, `manualSorting`, `manualFiltering`) com contrato paginado padrão em `@stack2027/contracts` (`{ items, total, page, pageSize, pageCount }`).
-  - Usar *search params* validados com `zod` (`validateSearch`) como fonte de verdade de filtros, ordenação e página (resetando `page: 1` ao alterar filtros/busca).
+  - Usar _search params_ validados com `zod` (`validateSearch`) como fonte de verdade de filtros, ordenação e página (resetando `page: 1` ao alterar filtros/busca).
   - Aplicar RBAC/ABAC no SQL (filtro de linhas no servidor) e na camada de colunas/ações da UI (apenas UX).
 
 ---
 
 ## Índice de Planos
 
-| ID | Título | Status | Escopo Principal |
-| --- | --- | --- | --- |
+| ID                                         | Título                                              | Status     | Escopo Principal                                                                                                                                                                         |
+| ------------------------------------------ | --------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [001](./001-admin-auth-rbac-abac-tasks.md) | Autenticação, RBAC/ABAC e CRUD de Tasks no AdminSys | `Pendente` | Contratos, `@stack2027/db`, `@stack2027/auth` (Better Auth `superadmin`/`admin`/`user` + ABAC), `@stack2027/api` (tRPC), Auth UI e CRUD de `tasks` + gestão de `/users` em `apps/admin`. |
 
 ### Roadmap Sugerido de Próximos Planos

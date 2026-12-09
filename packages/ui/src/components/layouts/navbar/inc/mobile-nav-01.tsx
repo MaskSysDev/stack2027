@@ -25,13 +25,8 @@ import {
 import { cn } from "@stack2027/ui/lib/utils";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronLeft, Menu, X } from "lucide-react";
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import type { ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const linkClassName =
   "inline-flex items-center gap-2 rounded-md px-3 py-2 text-muted-foreground text-sm transition-colors hover:bg-muted hover:text-foreground";
@@ -68,7 +63,7 @@ const MobileNavBranch = ({
       <CollapsibleTrigger
         className={cn(
           groupTriggerClassName,
-          branchActive && "bg-muted/50 font-medium text-foreground"
+          branchActive && "bg-muted/50 text-foreground font-medium"
         )}
       >
         <span className="flex items-center gap-2">
@@ -81,7 +76,7 @@ const MobileNavBranch = ({
         />
       </CollapsibleTrigger>
       <CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 data-ending-style:h-0 data-starting-style:h-0 motion-reduce:transition-none">
-        <div className="mt-1 flex flex-col gap-1 border-border/60 border-l pl-3">
+        <div className="border-border/60 mt-1 flex flex-col gap-1 border-l pl-3">
           {items.map((item) => {
             const targetHref = isNavigableHref(item.href)
               ? item.href
@@ -214,7 +209,7 @@ export function MobileNav01({
   } else if (displayName) {
     brandContent = (
       <Link
-        className="font-semibold text-foreground text-lg tracking-tight hover:opacity-80"
+        className="text-foreground text-lg font-semibold tracking-tight hover:opacity-80"
         onClick={handleClose}
         to="/"
       >
@@ -243,7 +238,7 @@ export function MobileNav01({
         showCloseButton={false}
         side="right"
       >
-        <SheetHeader className="flex h-(--app-header-height) flex-row items-center justify-between gap-2 border-border/60 border-b p-0 pr-2 pl-4 dark:bg-primary">
+        <SheetHeader className="border-border/60 dark:bg-primary flex h-(--app-header-height) flex-row items-center justify-between gap-2 border-b p-0 pr-2 pl-4">
           {brandContent}
           <SheetTitle className={cn(hasBrand && "sr-only")}>Menu</SheetTitle>
           <SheetDescription className="sr-only">
