@@ -11,7 +11,7 @@
   "dependencies": {
     "@stack2027/ui": "workspace:*",
     "@tailwindcss/vite": "catalog:",
-    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-form": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-router-ssr-query": "catalog:",
     "@tanstack/react-start": "catalog:",

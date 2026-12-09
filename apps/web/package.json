@@ -11,7 +11,7 @@
   "dependencies": {
     "@stack2027/ui": "workspace:*",
     "@tailwindcss/vite": "catalog:",
-    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-form": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-router-ssr-query": "catalog:",
     "@tanstack/react-start": "catalog:",
@@ -23,7 +23,7 @@
   },
   "devDependencies": {
     "@stack2027/config": "workspace:*",
-    "@tanstack/react-query-devtools": "^5.108.6",
+    "@tanstack/react-query-devtools": "catalog:",
     "@tanstack/react-router-devtools": "catalog:",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
