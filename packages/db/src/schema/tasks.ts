@@ -2,7 +2,7 @@ import {
   TASK_PRIORITIES,
   TASK_STATUSES,
   TASK_VISIBILITIES,
-} from "@stack2027/contracts/task";
+} from "@stack2027/contracts/tasks";
 import { defineRelationsPart } from "drizzle-orm";
 import {
   boolean,
@@ -16,7 +16,7 @@ import {
 import { user } from "./auth";
 
 export const task = pgTable(
-  "task",
+  "tasks",
   {
     id: uuid("id").defaultRandom().primaryKey(),
     title: text("title").notNull(),

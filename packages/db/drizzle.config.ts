@@ -10,7 +10,7 @@ if (!databaseUrl) {
 }
 
 export default defineConfig({
-  schema: ["./src/schema/auth.ts", "./src/schema/task.ts"],
+  schema: ["./src/schema/auth.ts", "./src/schema/tasks.ts"],
   out: "./src/migrations",
   dialect: "postgresql",
   schemaFilter: ["public"],

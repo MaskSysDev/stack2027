@@ -1,6 +1,6 @@
 # `@stack2027/db` (`packages/db`)
 
-Pacote de PostgreSQL e Drizzle ORM. O schema de autenticação segue o contrato do Better Auth; tarefas usam os valores definidos em `@stack2027/contracts/task`.
+Pacote de PostgreSQL e Drizzle ORM. Nomes físicos de tabelas seguem inglês, `snake_case` e plural (`users`, `sessions`, `accounts`, `verifications`, `tasks`). As chaves de modelo do Better Auth permanecem singulares para o adapter (`user`, `session`, `account`, `verification`). Tarefas usam os valores definidos em `@stack2027/contracts/tasks`.
 
 ## Imports
 
@@ -10,7 +10,7 @@ Importe pelos subpaths explícitos, sem barrel files:
 - `@stack2027/db/config` — `DatabaseConfig`
 - `@stack2027/db/relations` — relações Drizzle agregadas
 - `@stack2027/db/schema/auth` — tabelas e relações de autenticação
-- `@stack2027/db/schema/task` — tabela e relações de tarefas
+- `@stack2027/db/schema/tasks` — tabela e relações de tarefas
 
 ## Ambiente local
 
@@ -23,10 +23,13 @@ pnpm --filter @stack2027/db db:start
 pnpm --filter @stack2027/db db:generate
 pnpm --filter @stack2027/db db:migrate
 pnpm --filter @stack2027/db check-types
+pnpm db:studio
 ```
 
 `db:push` está disponível para desenvolvimento local; ambientes compartilhados devem aplicar migrations revisadas.
 
 Os arquivos em `src/migrations/` são gerados pelo Drizzle Kit e não devem ser formatados manualmente.
+
+Arquivos dedicados ao schema de uma tabela usam o mesmo nome plural (`tasks.ts`); arquivos que agrupam vários modelos podem ser nomeados pelo domínio, como `auth.ts`.
 
 O pacote não depende de Better Auth nem calcula hashes de senha. O seed do primeiro `superadmin` será integrado ao fluxo oficial de Better Auth quando o pacote de autenticação e seu host estiverem disponíveis.

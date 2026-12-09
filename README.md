@@ -15,7 +15,7 @@ stack2027/
 │   └── admin/                # AdminSys — home pública + dashboard e usuários (somente layout)
 ├── packages/
 │   ├── config/               # Presets compartilhados de TypeScript (base, react, node)
-│   ├── contracts/            # Contratos puros (zod, RBAC/ABAC, schemas de task/user)
+│   ├── contracts/            # Contratos puros (zod, RBAC/ABAC, schemas de tasks/users)
 │   ├── db/                   # PostgreSQL + schemas, relações e cliente Drizzle
 │   └── ui/                   # Design System compartilhado (shadcn/ui sobre Base UI)
 ├── apps-examples/            # Referências de apps para migração gradual
@@ -38,6 +38,10 @@ stack2027/
 - **Packages:** `contracts` (schemas, RBAC/ABAC) e `db` (Drizzle + PostgreSQL) estão estruturados; `auth` (Better Auth + RBAC) e `api` (tRPC) seguem nas próximas fases.
 - **Apps:** `server` (host dedicado da API/Auth) e `docs` (Fumadocs); `admin` já existe com layouts e dados estáticos, aguardando API/Auth.
 - **Variáveis de ambiente:** o `apps/admin` já usa **Varlock** (`apps/admin/.env.schema`); os demais pacotes importam esse contrato quando precisarem de variáveis.
+
+### Convenção de nomes do banco
+
+Novas tabelas físicas usam nomes em inglês, `snake_case` e no plural; arquivos dedicados ao schema de uma tabela também usam o nome plural (`tasks.ts`). O schema de Better Auth mantém as chaves de modelo singulares exigidas pelo adapter e mapeia essas chaves às tabelas físicas plurais. Consulte [AGENTS.md](./AGENTS.md) e o [README de `@stack2027/db`](./packages/db/README.md).
 
 ---
 
@@ -129,10 +133,12 @@ Para evitar conflitos entre ferramentas, o repositório adota papéis bem defini
 - `pnpm run build` — gera o build de produção de todos os apps
 - `pnpm run check` — executa `ultracite check` e `check-types` em todo o workspace
 - `pnpm run check-types` — valida tipos TypeScript em todos os pacotes e apps
+- `pnpm test` — executa os testes definidos nos workspaces
 - `pnpm db:start` — sobe o PostgreSQL local (`packages/db/docker-compose.yml`) em background
 - `pnpm db:stop` — para o PostgreSQL local sem remover os dados
 - `pnpm db:down` — remove o container do PostgreSQL; o volume de dados permanece
 - `pnpm db:logs` — acompanha os logs do PostgreSQL
+- `pnpm db:studio` — abre o Drizzle Studio conectado ao banco local
 - `pnpm run lint` — executa verificações de lint/formatação (`ultracite check`)
 - `pnpm run format` / `pnpm run fix` — corrige formatação e lint (`ultracite fix`)
 - `pnpm run prepare` — inicializa os hooks do Git com Husky

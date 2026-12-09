@@ -8,17 +8,19 @@ Pacote **puro** de contratos do boilerplate: depende apenas de `zod` e roda no s
 
 ## Subpaths
 
-| Import                            | Conteúdo                                                                                                                               |
-| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `@stack2027/contracts/errors`     | `ERROR_CODES`, `ERROR_MESSAGES`, `ERROR_HTTP_STATUS`, `DomainError`                                                                    |
-| `@stack2027/contracts/rbac`       | `ROLES`, `ROLE_LEVEL`, `STATEMENTS`, `ROLE_PERMISSIONS`, `hasPermission`, `hasRoleAtLeast`                                             |
-| `@stack2027/contracts/abac`       | `ActorContext`, atributos de task/usuário, `canAccessTask`, `canManageUser` e `PolicyDecision`                                         |
-| `@stack2027/contracts/auth`       | `signInInputSchema`, `signUpPayloadSchema`, `signUpInputSchema` e limites de senha                                                     |
-| `@stack2027/contracts/task`       | Constantes e schemas de task (`createTaskSchema`, `updateTaskSchema`, `taskFilterSchema`, `taskDtoSchema`)                             |
-| `@stack2027/contracts/user`       | Schemas de gestão de usuários (`userFilterSchema`, `createUserSchema`, `updateUserRoleSchema`, `toggleUserBanSchema`, `userDtoSchema`) |
-| `@stack2027/contracts/pagination` | `paginationQuerySchema`, `SORT_DIRECTIONS` e `PaginatedResult<T>`                                                                      |
+| Import                            | Conteúdo                                                                                                                                |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `@stack2027/contracts/errors`     | `ERROR_CODES`, `ERROR_MESSAGES`, `ERROR_HTTP_STATUS`, `DomainError`                                                                     |
+| `@stack2027/contracts/rbac`       | `ROLES`, `ROLE_LEVEL`, `STATEMENTS`, `ROLE_PERMISSIONS`, `hasPermission`, `hasRoleAtLeast`                                              |
+| `@stack2027/contracts/abac`       | `ActorContext`, atributos de task/usuário, `canAccessTask`, `canManageUser` e `PolicyDecision`                                          |
+| `@stack2027/contracts/auth`       | `signInInputSchema`, `signUpPayloadSchema`, `signUpInputSchema` e limites de senha                                                      |
+| `@stack2027/contracts/tasks`      | Constantes e schemas de task (`createTaskSchema`, `updateTaskSchema`, `tasksFilterSchema`, `taskDtoSchema`)                             |
+| `@stack2027/contracts/users`      | Schemas de gestão de usuários (`usersFilterSchema`, `createUserSchema`, `updateUserRoleSchema`, `toggleUserBanSchema`, `userDtoSchema`) |
+| `@stack2027/contracts/pagination` | `paginationQuerySchema`, `SORT_DIRECTIONS` e `PaginatedResult<T>`                                                                       |
 
 Sem barrel files: importe pelo subpath exato.
+
+Contratos de um registro permanecem singulares (`createUserSchema`, `userDtoSchema`); filtros, escopos e ordenação de coleções usam plural (`usersFilterSchema`, `USERS_SORT_FIELDS`, `tasksFilterSchema`).
 
 ---
 

@@ -6,15 +6,15 @@ import {
 } from "./auth";
 import {
   createTaskSchema,
-  taskFilterSchema,
   taskIdSchema,
+  tasksFilterSchema,
   updateTaskSchema,
-} from "./task";
+} from "./tasks";
 import {
   createUserSchema,
   toggleUserBanSchema,
-  userFilterSchema,
-} from "./user";
+  usersFilterSchema,
+} from "./users";
 
 describe("task schemas", () => {
   it("aplica os defaults de criação", () => {
@@ -46,7 +46,7 @@ describe("task schemas", () => {
   });
 
   it("preenche os defaults do filtro e aceita datas ISO com fuso", () => {
-    const parsed = taskFilterSchema.parse({});
+    const parsed = tasksFilterSchema.parse({});
 
     expect(parsed.page).toBe(1);
     expect(parsed.pageSize).toBe(10);
@@ -66,8 +66,8 @@ describe("task schemas", () => {
   });
 
   it("limita o pageSize máximo", () => {
-    expect(taskFilterSchema.safeParse({ pageSize: 101 }).success).toBe(false);
-    expect(taskFilterSchema.parse({ pageSize: "25" }).pageSize).toBe(25);
+    expect(tasksFilterSchema.safeParse({ pageSize: 101 }).success).toBe(false);
+    expect(tasksFilterSchema.parse({ pageSize: "25" }).pageSize).toBe(25);
   });
 });
 
@@ -84,10 +84,10 @@ describe("user schemas", () => {
   });
 
   it("aceita banned como booleano ou string de search param", () => {
-    expect(userFilterSchema.parse({ banned: "true" }).banned).toBe(true);
-    expect(userFilterSchema.parse({ banned: "false" }).banned).toBe(false);
-    expect(userFilterSchema.parse({ banned: true }).banned).toBe(true);
-    expect(userFilterSchema.parse({}).banned).toBeUndefined();
+    expect(usersFilterSchema.parse({ banned: "true" }).banned).toBe(true);
+    expect(usersFilterSchema.parse({ banned: "false" }).banned).toBe(false);
+    expect(usersFilterSchema.parse({ banned: true }).banned).toBe(true);
+    expect(usersFilterSchema.parse({}).banned).toBeUndefined();
   });
 
   it("exige motivo ao banir e permite desbanir sem motivo", () => {

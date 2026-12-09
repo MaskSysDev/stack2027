@@ -27,7 +27,7 @@ Transformar o `apps/admin` (atualmente apenas layout com dados estáticos em `sr
 
 - Atualizar `pnpm-workspace.yaml` (`catalog:` e pacotes ativos, se necessário; verificar `apps/*` e `packages/*` já presentes).
 - Criar `@stack2027/contracts` com schemas Zod, tipos de domínio, matriz RBAC e tipos/avaliador puro de ABAC.
-- Migrar e evoluir `@stack2027/db` a partir de `packages-examples/db`, adicionando campos do plugin `admin` do Better Auth na tabela `user`/`session` e a tabela `task` relacionada ao usuário.
+- Migrar e evoluir `@stack2027/db` a partir de `packages-examples/db`, adicionando campos do plugin `admin` do Better Auth nas tabelas físicas `users`/`sessions` e a tabela `tasks` relacionada ao usuário.
 - Migrar e evoluir `@stack2027/auth` a partir de `packages-examples/auth`, configurando Better Auth (`emailAndPassword`, `admin` plugin, `tanstackStartCookies`, hardening de segurança) e o motor de decisão `evaluatePolicy` / `assertPolicy` (RBAC + ABAC).
 - Migrar e evoluir `@stack2027/api` a partir de `packages-examples/api`, com procedures tRPC (`publicProcedure`, `protectedProcedure`, `requirePermission`), `taskRouter` e `userRouter` com paginação/ordenação/filtros server-side.
 - Criar camada reutilizável de tabela em `@stack2027/ui/components/data-table/*` sobre `@tanstack/react-table` e `@stack2027/ui/components/ui/table`.
@@ -58,15 +58,15 @@ Pacote **100% puro** (depende apenas de `zod`; roda tanto no servidor quanto no 
 
 ```text
 packages/contracts/
-├── package.json              # exports: ./auth, ./rbac, ./abac, ./task, ./user, ./errors
+├── package.json              # exports: ./auth, ./rbac, ./abac, ./tasks, ./users, ./errors
 ├── tsconfig.json             # extends @stack2027/config/tsconfig.base.json
 └── src/
     ├── errors.ts             # Códigos padronizados de erro de domínio (UNAUTHORIZED, FORBIDDEN, NOT_FOUND, CONFLICT, VALIDATION_ERROR)
     ├── rbac.ts               # Roles ("superadmin" | "admin" | "user"), recursos e ações (statements)
     ├── abac.ts               # Tipos Actor, PolicyAction, PolicyDecision e avaliadores puros de política
     ├── auth.ts               # Schemas Zod de signInInputSchema, signUpInputSchema (pt-BR messages)
-    ├── task.ts               # Schemas Zod de Task (create, update, filter, id, status, priority, visibility)
-    └── user.ts               # Schemas Zod de gestão de usuários (list, create, updateRole, toggleBan)
+    ├── tasks.ts              # Schemas Zod de tasks (create, update, collection filter, id, status, priority, visibility)
+    └── users.ts              # Schemas Zod de gestão de usuários (list, create, updateRole, toggleBan)
 ```
 
 #### Contratos principais
@@ -108,11 +108,11 @@ packages/contracts/
        - Hierarquia estrita: um ator só pode gerenciar (`set-role`, `ban`, `delete`, `set-password`, `revoke`) um alvo se `ROLE_LEVEL[actor.role] > ROLE_LEVEL[target.role]` (ou seja, `admin` **não** pode alterar/banir outro `admin` nem um `superadmin`; apenas `superadmin` gerencia `admin`).
        - Promoção: apenas `superadmin` pode atribuir `nextRole === "admin"` ou `nextRole === "superadmin"`.
 
-3. **Contrato de Task (`src/task.ts`)**:
+3. **Contrato de Task (`src/tasks.ts`)**:
    - `TASK_STATUSES = ["todo", "in_progress", "done", "archived"] as const`
    - `TASK_PRIORITIES = ["low", "medium", "high"] as const`
    - `TASK_VISIBILITIES = ["private", "team"] as const`
-   - Schemas: `createTaskSchema`, `updateTaskSchema`, `taskFilterSchema` (status, priority, scope: `"mine" | "assigned" | "all"`, search, page, pageSize), `taskIdSchema` (`z.uuid()`).
+   - Schemas: `createTaskSchema`, `updateTaskSchema`, `tasksFilterSchema` (status, priority, scope: `"mine" | "assigned" | "all"`, search, page, pageSize), `taskIdSchema` (`z.uuid()`).
 
 ---
 
@@ -122,7 +122,7 @@ Baseado em `packages-examples/db`, atualizado para a versão de `drizzle-orm` do
 
 ```text
 packages/db/
-├── package.json              # exports: ./client, ./schema/auth, ./schema/task, ./relations, ./config; scripts db:start/db:stop/db:down/db:generate/db:migrate/db:push
+├── package.json              # exports: ./client, ./schema/auth, ./schema/tasks, ./relations, ./config; scripts db:start/db:stop/db:down/db:generate/db:migrate/db:push
 ├── tsconfig.json             # extends @stack2027/config/tsconfig.node.json
 ├── .env.schema               # @import do apps/admin (NODE_ENV, DATABASE_*) + @generateTsTypes para ./src/env.ts
 ├── .env.example              # placeholders de DATABASE_URL
@@ -134,18 +134,20 @@ packages/db/
     ├── client.ts             # createDb(env) com drizzle(pool/url, { relations })
     ├── relations.ts          # agrega authRelations + taskRelations via defineRelationsPart
     └── schema/
-        ├── auth.ts           # user (com role, banned, banReason, banExpires), session (com impersonatedBy), account, verification
-        └── task.ts           # tabela task com ownerId -> user.id (cascade) e assigneeId -> user.id (set null)
+        ├── auth.ts           # modelos Better Auth user/session/account/verification em tabelas físicas plurais
+        └── tasks.ts          # tabela tasks com ownerId -> users.id (cascade) e assigneeId -> users.id (set null)
 ```
 
 #### Requisitos críticos do schema
 
-- **Tabela `user`** (compatível com Better Auth + plugin `admin`):
+Os nomes físicos das tabelas são plurais (`users`, `sessions`, `accounts`, `verifications`, `tasks`). As chaves de modelo Better Auth continuam singulares no schema do adapter; não defina `modelName` como o nome físico da tabela.
+
+- **Modelo Better Auth `user` / tabela física `users`** (compatível com o plugin `admin`):
   - Campos padrão (`id`, `name`, `email`, `emailVerified`, `image`, `createdAt`, `updatedAt`).
   - Campos do plugin `admin`: `role` (`text`, default `"user"`, not null), `banned` (`boolean`, default `false`, not null), `banReason` (`text`), `banExpires` (`timestamp`).
-- **Tabela `session`**:
+- **Modelo Better Auth `session` / tabela física `sessions`**:
   - Campos padrão + `impersonatedBy` (`text`, nullable) para suporte ao plugin `admin`.
-- **Tabela `task`**:
+- **Tabela física `tasks`**:
   - `id`: `uuid("id").defaultRandom().primaryKey()`
   - `title`: `text("title").notNull()`
   - `description`: `text("description")`
@@ -179,7 +181,7 @@ packages/auth/
 
 #### Configurações de segurança obrigatórias no `createAuth(env, database)`
 
-- **Adapter**: `drizzleAdapter(database, { provider: "pg", schema })` usando `@stack2027/db/schema/auth`.
+- **Adapter**: `drizzleAdapter(database, { provider: "pg", schema })` usando `@stack2027/db/schema/auth`; preserve as chaves canônicas singulares (`user`, `session`, `account`, `verification`) embora os nomes físicos das tabelas sejam plurais.
 - **Origens e CSRF**: `baseURL: env.BETTER_AUTH_URL`, `trustedOrigins: [env.BETTER_AUTH_URL, ...extraTrustedOrigins]`, `advanced.disableCSRFCheck: false` (padrão seguro).
 - **Segredo**: `secret: env.BETTER_AUTH_SECRET` (mínimo 32 caracteres validado via Varlock).
 - **Cookies e Sessão**:
@@ -251,8 +253,8 @@ packages/api/
      - `@varlock/vite-integration`
      - `drizzle-kit` (mesma versão de `drizzle-orm` no `catalog:`)
      - `pg`
-  2. Criar `packages/contracts/package.json` (sem barrel files, `exports` por subpath `./errors`, `./rbac`, `./abac`, `./auth`, `./task`, `./user`) e `tsconfig.json` estendendo `@stack2027/config/tsconfig.base.json`.
-  3. Implementar `errors.ts`, `rbac.ts`, `abac.ts`, `auth.ts`, `task.ts` e `user.ts` com JSDoc em pt-BR e código em inglês.
+  2. Criar `packages/contracts/package.json` (sem barrel files, `exports` por subpath `./errors`, `./rbac`, `./abac`, `./auth`, `./tasks`, `./users`) e `tsconfig.json` estendendo `@stack2027/config/tsconfig.base.json`.
+  3. Implementar `errors.ts`, `rbac.ts`, `abac.ts`, `auth.ts`, `tasks.ts` e `users.ts` com JSDoc em pt-BR e código em inglês.
   4. Adicionar testes unitários puros com `vp test` (Vitest embutido no Vite+) cobrindo a matriz RBAC e todas as bordas ABAC (`superadmin`, `admin`, `user`, `isLocked`, `ownerId`, `assigneeId`, `banned`, hierarquia de `setRole`/`ban`).
 - **Critério de conclusão:** `pnpm install` resolvido e `pnpm --filter @stack2027/contracts check-types` + testes unitários de políticas passando.
 
@@ -263,11 +265,11 @@ packages/api/
 - **Arquivos alvo:**
   - `packages/db/*` (migrando e adaptando `packages-examples/db`)
 - **Passos:**
-  1. Criar `packages/db/package.json` com subpaths explícitos (`./client`, `./config`, `./relations`, `./schema/auth`, `./schema/task`), scripts `db:*` e dependências via `catalog:`.
+  1. Criar `packages/db/package.json` com subpaths explícitos (`./client`, `./config`, `./relations`, `./schema/auth`, `./schema/tasks`), scripts `db:*` e dependências via `catalog:`.
   2. Criar `packages/db/.env.schema` importando do app que detém o contrato (`@import(../../apps/admin/, pick=[NODE_ENV, DATABASE_*])`) e gerando `./src/env.ts`; adicionar `.env.example` com placeholders e `.gitignore` do pacote cobrindo `.env` e `/src/env.ts`. Sem esse schema, `drizzle-kit` não enxerga `DATABASE_URL`.
   3. Copiar e adaptar `docker-compose.yml` e `drizzle.config.ts` de `packages-examples/db`, ajustando conformidade com Biome/Ultracite (aspas duplas, ponto e vírgula, `verbatimModuleSyntax`). O `drizzle.config.ts` deve manter `import "varlock/auto-load"`.
-  4. Criar `src/schema/auth.ts` com `user` (`role`, `banned`, `banReason`, `banExpires`), `session` (`impersonatedBy`), `account`, `verification` e `authRelations` (`defineRelationsPart`).
-  5. Criar `src/schema/task.ts` com a tabela `task` (`uuid` PK, `ownerId`, `assigneeId`, `status`, `priority`, `visibility`, `isLocked`, `dueDate`, timestamps) e `taskRelations` (`defineRelationsPart`).
+  4. Criar `src/schema/auth.ts` com os modelos Better Auth `user` (`role`, `banned`, `banReason`, `banExpires`), `session` (`impersonatedBy`), `account`, `verification` mapeados às tabelas físicas plurais, e `authRelations` (`defineRelationsPart`).
+  5. Criar `src/schema/tasks.ts` com a tabela física `tasks` (`uuid` PK, `ownerId`, `assigneeId`, `status`, `priority`, `visibility`, `isLocked`, `dueDate`, timestamps) e `taskRelations` (`defineRelationsPart`).
   6. Criar `src/relations.ts` e `src/client.ts` (`createDb`).
   7. Subir o Postgres local (`pnpm --filter @stack2027/db db:start`) e gerar/aplicar migrations (`db:generate` / `db:migrate` ou `db:push` em dev).
 - O seed do primeiro `superadmin` será integrado ao fluxo oficial do Better Auth depois que o pacote de autenticação estiver disponível; `@stack2027/db` não depende de Better Auth nem calcula hashes de senha.

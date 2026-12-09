@@ -24,6 +24,8 @@
 - Componentes recebem dados por **props**. Dados estáticos ficam em `src/config/site.ts` e `src/data/` de cada app.
 - `src/config/*` é público (entra no bundle do cliente): nunca incluir secrets, tokens, tenant ou dados de owner.
 - `@stack2027/ui`: **sem barrel files**; importar por subpath (`@stack2027/ui/components/...`). `ui/` é exclusivo do shadcn CLI; `controls/`, `layouts/` e `blocks/` seguem o README do pacote.
+- Banco: novos nomes físicos de tabela usam inglês, `snake_case` e plural (por exemplo, `users` e `tasks`); arquivos dedicados ao schema de uma tabela também usam o nome plural (`tasks.ts`). Para Better Auth, preserve as chaves de modelo canônicas singulares (`user`, `session`, `account`, `verification`) no schema do adapter, mesmo quando as tabelas físicas forem plurais.
+- Contratos: operações e DTOs de um registro ficam no singular (`createUserSchema`, `UserDto`); filtros, escopos e campos de ordenação de coleções usam plural (`usersFilterSchema`, `USERS_SORT_FIELDS`, `tasksFilterSchema`). Módulos que agrupam contratos de coleções usam nomes plurais (`users.ts`, `tasks.ts`) e subpaths correspondentes.
 - Rotas: `_home` para páginas públicas nos dois apps; `_admin` para `dashboard`/`users`; `login` e `register` são placeholders top-level.
 - As ações "Entrar"/"Criar conta" ficam apenas no header da home do AdminSys, não no header do dashboard.
 - Dado ausente recebe placeholder (ex.: `—`, estado vazio) em vez de valor inventado.

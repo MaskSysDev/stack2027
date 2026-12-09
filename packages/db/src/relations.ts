@@ -7,7 +7,7 @@ import {
   user,
   verification,
 } from "./schema/auth";
-import { task, taskRelations } from "./schema/task";
+import { task, taskRelations } from "./schema/tasks";
 
 const schema = { user, session, account, verification, task };
 

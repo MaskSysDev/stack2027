@@ -2,7 +2,7 @@ import type { ErrorCode } from "./errors";
 import { ERROR_CODES, ERROR_MESSAGES } from "./errors";
 import type { Role, TaskAction, UserAdminAction } from "./rbac";
 import { hasPermission, ROLE_LEVEL } from "./rbac";
-import type { TaskStatus, TaskVisibility } from "./task";
+import type { TaskStatus, TaskVisibility } from "./tasks";
 
 /** Identidade mínima do ator usada pelas regras de autorização. */
 export interface ActorContext {

@@ -9,8 +9,8 @@
     "./errors": "./src/errors.ts",
     "./pagination": "./src/pagination.ts",
     "./rbac": "./src/rbac.ts",
-    "./task": "./src/task.ts",
-    "./user": "./src/user.ts"
+    "./tasks": "./src/tasks.ts",
+    "./users": "./src/users.ts"
   },
   "scripts": {
     "check-types": "tsc --noEmit",

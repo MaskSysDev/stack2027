@@ -16,10 +16,10 @@ export type TaskPriority = (typeof TASK_PRIORITIES)[number];
 export const TASK_VISIBILITIES = ["private", "team"] as const;
 export type TaskVisibility = (typeof TASK_VISIBILITIES)[number];
 
-export const TASK_SCOPES = ["mine", "assigned", "all"] as const;
-export type TaskScope = (typeof TASK_SCOPES)[number];
+export const TASKS_SCOPES = ["mine", "assigned", "all"] as const;
+export type TasksScope = (typeof TASKS_SCOPES)[number];
 
-export const TASK_SORT_FIELDS = [
+export const TASKS_SORT_FIELDS = [
   "createdAt",
   "updatedAt",
   "dueDate",
@@ -27,7 +27,7 @@ export const TASK_SORT_FIELDS = [
   "status",
   "priority",
 ] as const;
-export type TaskSortField = (typeof TASK_SORT_FIELDS)[number];
+export type TasksSortField = (typeof TASKS_SORT_FIELDS)[number];
 
 export const taskIdSchema = z.uuid("Identificador de tarefa inválido.");
 export const taskStatusSchema = z.enum(TASK_STATUSES, {
@@ -39,10 +39,10 @@ export const taskPrioritySchema = z.enum(TASK_PRIORITIES, {
 export const taskVisibilitySchema = z.enum(TASK_VISIBILITIES, {
   message: "Visibilidade inválida.",
 });
-export const taskScopeSchema = z.enum(TASK_SCOPES, {
+export const tasksScopeSchema = z.enum(TASKS_SCOPES, {
   message: "Escopo de listagem inválido.",
 });
-export const taskSortFieldSchema = z.enum(TASK_SORT_FIELDS, {
+export const tasksSortFieldSchema = z.enum(TASKS_SORT_FIELDS, {
   message: "Campo de ordenação inválido.",
 });
 export const sortDirectionSchema = z.enum(SORT_DIRECTIONS, {
@@ -102,13 +102,13 @@ export const updateTaskSchema = z
  * Filtros de listagem usados como fonte de verdade tanto nos search params
  * da rota quanto na procedure tRPC (`scope: "all"` é validado por RBAC).
  */
-export const taskFilterSchema = paginationQuerySchema.extend({
+export const tasksFilterSchema = paginationQuerySchema.extend({
   status: taskStatusSchema.optional(),
   priority: taskPrioritySchema.optional(),
   visibility: taskVisibilitySchema.optional(),
-  scope: taskScopeSchema.default("mine"),
+  scope: tasksScopeSchema.default("mine"),
   q: z.string().trim().max(100).optional(),
-  sortBy: taskSortFieldSchema.default("createdAt"),
+  sortBy: tasksSortFieldSchema.default("createdAt"),
   sortDir: sortDirectionSchema.default("desc"),
 });
 
@@ -136,5 +136,5 @@ export const taskDtoSchema = z.object({
 
 export type CreateTaskInput = z.infer<typeof createTaskSchema>;
 export type UpdateTaskInput = z.infer<typeof updateTaskSchema>;
-export type TaskFilterInput = z.infer<typeof taskFilterSchema>;
+export type TasksFilterInput = z.infer<typeof tasksFilterSchema>;
 export type TaskDto = z.infer<typeof taskDtoSchema>;

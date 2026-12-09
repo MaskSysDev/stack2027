@@ -14,13 +14,15 @@
     "db:logs": "docker compose -f packages/db/docker-compose.yml logs -f postgres",
     "db:start": "docker compose -f packages/db/docker-compose.yml up -d",
     "db:stop": "docker compose -f packages/db/docker-compose.yml stop",
+    "db:studio": "pnpm --filter @stack2027/db db:studio",
     "dev": "vp run -r dev",
     "dev:admin": "vp run --filter admin dev",
     "dev:web": "vp run --filter web dev",
     "fix": "ultracite fix",
     "format": "ultracite fix",
     "lint": "ultracite check",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test": "vp run -r test"
   },
   "dependencies": {
     "zod": "catalog:"

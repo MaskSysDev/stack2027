@@ -8,7 +8,7 @@
     "./config": "./src/config.ts",
     "./relations": "./src/relations.ts",
     "./schema/auth": "./src/schema/auth.ts",
-    "./schema/task": "./src/schema/task.ts"
+    "./schema/tasks": "./src/schema/tasks.ts"
   },
   "scripts": {
     "check-types": "tsc --noEmit",

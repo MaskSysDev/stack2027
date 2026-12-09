@@ -48,7 +48,7 @@ Para que o boilerplate suporte múltiplos produtos sem acoplamento, cada pacote 
 
 ### Regra de Ouro sobre Exports (`noBarrelFile`)
 
-O repositório aplica a regra `noBarrelFile` do Ultracite/Biome. Portanto, novos pacotes (`contracts`, `db`, `auth`, `api`) **não devem** usar `index.ts` re-exportando múltiplos módulos. Todos os imports devem usar **subpath exports** explícitos declarados no `package.json` (ex.: `@stack2027/contracts/task`, `@stack2027/auth/policy`, `@stack2027/api/routers/app`), seguindo o padrão de [@stack2027/ui](../packages/ui/README.md).
+O repositório aplica a regra `noBarrelFile` do Ultracite/Biome. Portanto, novos pacotes (`contracts`, `db`, `auth`, `api`) **não devem** usar `index.ts` re-exportando múltiplos módulos. Todos os imports devem usar **subpath exports** explícitos declarados no `package.json` (ex.: `@stack2027/contracts/tasks`, `@stack2027/auth/policy`, `@stack2027/api/routers/app`), seguindo o padrão de [@stack2027/ui](../packages/ui/README.md).
 
 ### Padrões Obrigatórios de Dados e Tabelas (`TanStack Query` + `DataTable`)
 

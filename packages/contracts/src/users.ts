@@ -3,14 +3,19 @@ import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "./auth";
 import { paginationQuerySchema, SORT_DIRECTIONS } from "./pagination";
 import { roleSchema } from "./rbac";
 
-export const USER_SORT_FIELDS = ["name", "email", "role", "createdAt"] as const;
-export type UserSortField = (typeof USER_SORT_FIELDS)[number];
+export const USERS_SORT_FIELDS = [
+  "name",
+  "email",
+  "role",
+  "createdAt",
+] as const;
+export type UsersSortField = (typeof USERS_SORT_FIELDS)[number];
 
 export const userIdSchema = z
   .string()
   .min(1, "Identificador de usuário inválido.");
 
-const userSortFieldSchema = z.enum(USER_SORT_FIELDS, {
+const usersSortFieldSchema = z.enum(USERS_SORT_FIELDS, {
   message: "Campo de ordenação inválido.",
 });
 
@@ -26,11 +31,11 @@ const booleanQuerySchema = z
   .union([z.boolean(), z.enum(["true", "false"])])
   .transform((value) => value === true || value === "true");
 
-export const userFilterSchema = paginationQuerySchema.extend({
+export const usersFilterSchema = paginationQuerySchema.extend({
   q: z.string().trim().max(100).optional(),
   role: roleSchema.optional(),
   banned: booleanQuerySchema.optional(),
-  sortBy: userSortFieldSchema.default("createdAt"),
+  sortBy: usersSortFieldSchema.default("createdAt"),
   sortDir: sortDirectionSchema.default("desc"),
 });
 
@@ -99,7 +104,7 @@ export const userDtoSchema = z.object({
   createdAt: z.iso.datetime({ offset: true }),
 });
 
-export type UserFilterInput = z.infer<typeof userFilterSchema>;
+export type UsersFilterInput = z.infer<typeof usersFilterSchema>;
 export type CreateUserInput = z.infer<typeof createUserSchema>;
 export type UpdateUserRoleInput = z.infer<typeof updateUserRoleSchema>;
 export type ToggleUserBanInput = z.infer<typeof toggleUserBanSchema>;
