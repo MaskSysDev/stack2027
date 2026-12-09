@@ -66,6 +66,8 @@ packages/ui/src/
 - **`forms/auth-form-01`** — composição compartilhada para formulários de autenticação: card, feedback de envio, botão pendente e rodapé por props.
 - **`forms/form-field-01`** — campo de texto acessível com label e feedback de validação, usando `Field`/`Input` do design system.
 - **`forms/password-field-01`** — campo de senha com alternância acessível entre texto mascarado e visível; usa `autocomplete` recebido por props.
+- **`forms/select-field-01`** — campo select reutilizável com label, opções e estado de validação.
+- **`data-table/data-table`**, **`data-table/data-table-column-header`**, **`data-table/data-table-pagination`** e **`data-table/data-table-toolbar`** — composição reutilizável sobre TanStack Table e a primitiva `ui/table`; aceita estado de carregamento/erro/vazio, cabeçalhos ordenáveis, toolbar de busca e paginação manual controlada pela rota.
 - **`blocks/hero-01`** e **`blocks/section-features-01`** — blocos da home, com placeholders e ícones de marca.
 - **`blocks/page-header-01`** — cabeçalho padrão de página do painel com `title`, `description` e `actions`; substitui o markup repetido de `<section><header><h1>`.
 - **`blocks/route-state-01`** — `RouteNotFound01` e `RouteError01`: estados compartilhados de 404 e erro, com ações, reset e detalhes técnicos opcionais.

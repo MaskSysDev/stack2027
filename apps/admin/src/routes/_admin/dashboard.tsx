@@ -1,49 +1,81 @@
-import { ActivityFeed } from "@stack2027/ui/components/blocks/activity-feed";
+import { hasPermission } from "@stack2027/contracts/rbac";
 import { AdminStatCard } from "@stack2027/ui/components/blocks/admin-stat-card";
 import { PageHeader01 } from "@stack2027/ui/components/blocks/page-header-01";
-import { StatList } from "@stack2027/ui/components/blocks/stat-list";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import {
-  dashboardActivity,
-  dashboardMetrics,
-  dashboardSummary,
-} from "@/data/dashboard";
 
 export const Route = createFileRoute("/_admin/dashboard")({
-  // Dados estáticos da fase atual: loader só tipa o contrato que a API
-  // vai cumprir depois, sem servidor nem cache remoto.
-  loader: () => ({
-    activity: dashboardActivity,
-    metrics: dashboardMetrics,
-    summary: dashboardSummary,
-  }),
-  staleTime: Number.POSITIVE_INFINITY,
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(
+      context.trpc.dashboard.summary.queryOptions()
+    ),
   component: DashboardPage,
 });
 
-/** Visão geral com indicadores, atividades e resumo do período. */
+/** Indicadores reais das tarefas pessoais e, quando autorizado, do sistema. */
 function DashboardPage() {
-  const { activity, metrics, summary } = Route.useLoaderData();
+  const { actor, trpc } = Route.useRouteContext();
+  const { data: summary } = useSuspenseQuery(
+    trpc.dashboard.summary.queryOptions()
+  );
+  const canReadGlobal = hasPermission(actor.role, {
+    dashboard: ["read-global"],
+  });
 
   return (
     <section className="space-y-6">
       <PageHeader01
-        description="Indicadores de exemplo. Os valores virão da API quando integrada."
+        description="Acompanhe o andamento das tarefas."
         title="Visão geral"
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {metrics.map((metric) => (
-          <AdminStatCard key={metric.label} {...metric} />
-        ))}
-      </div>
-
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <ActivityFeed items={activity} />
+      <section aria-labelledby="personal-task-metrics">
+        <h2 className="mb-3 text-lg font-semibold" id="personal-task-metrics">
+          Minhas tarefas
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <AdminStatCard
+            hint="Tarefas não arquivadas"
+            label="Total"
+            value={summary.personal.total}
+          />
+          <AdminStatCard
+            hint="A fazer ou em andamento"
+            label="Pendentes"
+            value={summary.personal.pending}
+          />
+          <AdminStatCard
+            hint="Concluídas"
+            label="Concluídas"
+            value={summary.personal.completed}
+          />
         </div>
-        <StatList items={summary} title="Resumo do mês" />
-      </div>
+      </section>
+
+      {canReadGlobal && summary.global ? (
+        <section aria-labelledby="global-task-metrics">
+          <h2 className="mb-3 text-lg font-semibold" id="global-task-metrics">
+            Tarefas do sistema
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <AdminStatCard
+              hint="Inclui tarefas arquivadas"
+              label="Total"
+              value={summary.global.total}
+            />
+            <AdminStatCard
+              hint="A fazer ou em andamento"
+              label="Pendentes"
+              value={summary.global.pending}
+            />
+            <AdminStatCard
+              hint="Concluídas"
+              label="Concluídas"
+              value={summary.global.completed}
+            />
+          </div>
+        </section>
+      ) : null}
     </section>
   );
 }

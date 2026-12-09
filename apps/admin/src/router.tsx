@@ -1,14 +1,20 @@
 import type { AppRouter } from "@stack2027/api/routers/app";
 import { QueryCache, QueryClient } from "@tanstack/react-query";
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 import { createTRPCClient, httpBatchLink } from "@trpc/client";
 import { createTRPCOptionsProxy } from "@trpc/tanstack-react-query";
+import { lazy, Suspense } from "react";
 import { toast } from "sonner";
 
 import { TRPCProvider } from "./lib/trpc";
 import { routeTree } from "./routeTree.gen";
+
+const ReactQueryDevtools = lazy(() =>
+  import("@tanstack/react-query-devtools").then((module) => ({
+    default: module.ReactQueryDevtools,
+  }))
+);
 
 export function getRouter() {
   const queryClient = new QueryClient({
@@ -47,7 +53,9 @@ export function getRouter() {
       <TRPCProvider queryClient={queryClient} trpcClient={trpcClient}>
         {children}
         {import.meta.env.DEV ? (
-          <ReactQueryDevtools buttonPosition="bottom-right" />
+          <Suspense fallback={null}>
+            <ReactQueryDevtools buttonPosition="bottom-right" />
+          </Suspense>
         ) : null}
       </TRPCProvider>
     ),

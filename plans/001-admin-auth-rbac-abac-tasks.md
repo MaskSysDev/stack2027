@@ -1,6 +1,6 @@
 # Plano 001 — Autenticação Better Auth, RBAC + ABAC (`superadmin`, `admin`, `user`) e CRUD de Tasks no `admin`
 
-> **Status:** `Pendente`  
+> **Status:** `Em andamento — Fase 7`
 > **App afetado:** `apps/admin` (AdminSys — porta `3002`)  
 > **Pacotes criados/atualizados:** `@stack2027/contracts`, `@stack2027/db`, `@stack2027/auth`, `@stack2027/api`, `@stack2027/ui` (primitivas/blocos reutilizáveis se faltarem)  
 > **Pré-requisitos:** [plano 000 — Bootstrap de Ambiente e Baseline](./000-bootstrap-environment.md) concluído (Docker, `.env` e `pnpm check` verdes)  
@@ -405,8 +405,8 @@ packages/api/
        - Confirmação de exclusão com `AlertDialog`.
        - Mutations via `useMutation(trpc.task.*.mutationOptions({ onSuccess: () => { queryClient.invalidateQueries({ queryKey: trpc.task.list.queryKey() }); queryClient.invalidateQueries({ queryKey: trpc.dashboard.summary.queryKey() }); } }))` + feedback via `sonner`.
   3. **Rota `/_admin/users.tsx` (TanStack Router + Query + Table):**
-     - Adicionar `beforeLoad` verificando `actor.role === "superadmin" || actor.role === "admin"`. Se for `user`, redirecionar para `/dashboard` sem carregar dados.
-     - Configurar `validateSearch` + `loader` (`ensureQueryData`) + `useQuery` (`placeholderData: keepPreviousData`) + `useReactTable` (`@tanstack/react-table`) com paginação, busca e ordenação server-side.
+     - Verificar no `beforeLoad` ou no início do `loader`, antes de consultar os dados, se `actor.role === "superadmin" || actor.role === "admin"`. Se for `user`, redirecionar para `/dashboard`.
+     - Configurar `validateSearch` + `loader` (`ensureQueryData`) + `useQuery` (`placeholderData: keepPreviousData`) + `useTable` (`@tanstack/react-table`) com paginação, busca e ordenação server-side.
      - Implementar ações condicionadas por `canManageUser`:
        - Modal "Novo usuário" com `@tanstack/react-form` (respeitando papéis que o ator pode criar).
        - Alterar papel (`user` ↔ `admin` somente `superadmin`, etc.).

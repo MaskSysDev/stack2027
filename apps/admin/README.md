@@ -2,7 +2,7 @@
 
 Aplicação administrativa **AdminSys** construída com **TanStack Start**, **TanStack Router**, **React 19** e **Tailwind CSS v4**, consumindo o design system `@stack2027/ui`.
 
-> A infraestrutura funcional já inclui PostgreSQL, Drizzle, Better Auth, RBAC/ABAC e tRPC com TanStack Query. As telas ainda podem usar dados estáticos em `src/data/` até a migração completa das rotas prevista no plano 001.
+> A infraestrutura funcional inclui PostgreSQL, Drizzle, Better Auth, RBAC/ABAC e tRPC com TanStack Query. Dashboard, tarefas e usuários consomem os routers do servidor; a camada compartilhada de tabelas fica em `@stack2027/ui`.
 
 ---
 
@@ -26,9 +26,6 @@ apps/admin/
     ├── lib/
     │   ├── auth-client.ts    # Cliente Better Auth
     │   └── redirect.ts       # Validação de destinos internos após autenticação
-    ├── data/
-    │   ├── dashboard.ts      # Indicadores estáticos do dashboard
-    │   └── users.ts          # Usuários fictícios da tabela
     ├── server/
     │   └── functions/
     │       └── session.ts    # DTO mínimo da sessão para guards e layouts
@@ -43,8 +40,9 @@ apps/admin/
         │   └── register.tsx  # Formulário de cadastro com Better Auth
         └── _admin/
             ├── route.tsx     # Layout pathless: AppShell01 com sidebar, AppHeader01 e menu do usuário
-            ├── dashboard.tsx # Indicadores (PageHeader01 + AdminStatCard)
-            └── users.tsx     # Gestão de usuários (PageHeader01 + UserTable)
+            ├── dashboard.tsx # Métricas pessoais e globais via tRPC
+            ├── tasks.tsx     # CRUD de tarefas com filtros, URL e paginação
+            └── users.tsx     # Gestão paginada de usuários e permissões
 ```
 
 ---
@@ -52,14 +50,14 @@ apps/admin/
 ## Rotas
 
 - `/` — home com os mesmos blocos do SiteSys (`Hero01` + `SectionFeatures01`), acesso ao painel para usuários autenticados e ações de entrar/cadastrar para visitantes.
-- `/dashboard` — cards de indicadores com placeholders para valores ausentes; exige sessão válida.
-- `/tasks` — rota protegida com placeholder; o CRUD de tarefas pertence à Fase 7.
-- `/users` — tabela estática de usuários, acessível a `admin` e `superadmin`; exige sessão válida.
+- `/dashboard` — métricas de tarefas pessoais e, para papéis autorizados, métricas globais; exige sessão válida.
+- `/tasks` — CRUD de tarefas com filtros, ordenação e paginação na URL; permissões de leitura e mutação são verificadas pelo servidor.
+- `/users` — listagem paginada, criação, alteração de papel e banimento; rota disponível a `admin` e `superadmin`, com autorização também aplicada no tRPC.
 - `/login` e `/register` — formulários Better Auth padronizados com componentes compartilhados, validação Zod com feedback por campo, alternância para exibir senhas e retorno apenas para caminhos internos; erros de autenticação permanecem genéricos.
 
 As páginas públicas usam o layout pathless `_home` com `AppShell01` sem sidebar, o mesmo padrão do SiteSys. A home carrega a sessão no servidor e mostra o acesso ao painel para usuários autenticados; visitantes veem as ações de entrar/cadastrar. No mobile, essas ações ficam no rodapé do menu (`mobileFooter`).
 
-As rotas do painel usam o layout pathless `_admin`, que consulta a sessão antes de renderizar, redireciona anônimos e usuários banidos e disponibiliza `session`/`actor` às páginas filhas. O item Usuários e a própria rota são restritos visualmente a `admin`/`superadmin`; a autorização de dados permanece nos endpoints e procedures. O `UserMenu01` usa a sessão real e sua ação Sair encerra a sessão, limpa o cache de queries e invalida o router. O shell mantém colapso no desktop e drawer no mobile; páginas começam com `PageHeader01` e montam o conteúdo sem `Container`.
+As rotas do painel usam o layout pathless `_admin`, que consulta a sessão antes de renderizar, redireciona anônimos e usuários banidos e disponibiliza `session`/`actor` às páginas filhas. A rota de Usuários verifica o papel no loader antes de consultar os dados; a autorização permanece também nos endpoints e procedures. O item Usuários é exibido apenas para `admin`/`superadmin`. O `UserMenu01` usa a sessão real e sua ação Sair encerra a sessão, limpa o cache de queries e invalida o router. O shell mantém colapso no desktop e drawer no mobile; páginas começam com `PageHeader01` e montam o conteúdo sem `Container`.
 
 ## Marca e metadados
 
@@ -132,6 +130,6 @@ O schema Drizzle, as migrations e o seed pertencem ao [plano 001](../../plans/00
 
 ## Convenções e Evolução
 
-- Componentes visuais compartilhados ficam em `packages/ui`; dados e páginas específicas deste app ficam em `src/`.
+- Componentes visuais compartilhados ficam em `packages/ui`; páginas específicas deste app ficam em `src/`. Consultas e mutações das rotas passam por tRPC/TanStack Query.
 - `src/config/site.ts` é a fonte da verdade dos dados públicos do AdminSys. É incluída no bundle do cliente: nunca inserir secrets, tokens, dados privados ou informações de tenant.
-- Componentes visuais recebem dados por props; os dados de dashboard e da tabela de usuários continuam estáticos até as fases de integração tRPC previstas no plano 001.
+- A camada `data-table` compartilhada usa TanStack Table e as primitivas de tabela do design system; filtros, ordenação e paginação das telas são sincronizados com a URL e enviados ao servidor.
