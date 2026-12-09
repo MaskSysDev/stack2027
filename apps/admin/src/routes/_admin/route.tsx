@@ -66,7 +66,7 @@ function AdminLayout() {
 
     return item;
   });
-  const user = {
+  const menuUser = {
     avatarUrl: session.user.image ?? undefined,
     email: session.user.email,
     name: session.user.name,
@@ -108,14 +108,17 @@ function AdminLayout() {
                     variant="ghost"
                   >
                     <Avatar className="size-8">
-                      <AvatarImage alt={user.name} src={user.avatarUrl} />
+                      <AvatarImage
+                        alt={menuUser.name}
+                        src={menuUser.avatarUrl}
+                      />
                       <AvatarFallback>
-                        {getUserInitials(user.name)}
+                        {getUserInitials(menuUser.name)}
                       </AvatarFallback>
                     </Avatar>
                   </Button>
                 }
-                user={user}
+                user={menuUser}
               />
             </>
           }
@@ -127,7 +130,7 @@ function AdminLayout() {
         <AppSidebar01
           brand={appShell01Data.brand}
           navGroups={navGroups}
-          user={user}
+          user={menuUser}
           userMenuItems={menuItems}
         />
       }

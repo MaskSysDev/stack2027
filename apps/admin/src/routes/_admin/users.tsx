@@ -5,13 +5,19 @@ import {
   MIN_PASSWORD_LENGTH,
 } from "@stack2027/contracts/auth";
 import type { Role } from "@stack2027/contracts/rbac";
-import { ROLES, roleSchema } from "@stack2027/contracts/rbac";
+import {
+  RESOURCES,
+  ROLE_PERMISSIONS,
+  ROLES,
+  roleSchema,
+} from "@stack2027/contracts/rbac";
 import type { UserDto, UsersFilterInput } from "@stack2027/contracts/users";
 import {
   createUserSchema,
   toggleUserBanSchema,
   usersFilterSchema,
 } from "@stack2027/contracts/users";
+import { AuthorizationMatrix } from "@stack2027/ui/components/blocks/authorization-matrix";
 import { PageHeader01 } from "@stack2027/ui/components/blocks/page-header-01";
 import { DataTable } from "@stack2027/ui/components/data-table/data-table";
 import { DataTableColumnHeader } from "@stack2027/ui/components/data-table/data-table-column-header";
@@ -535,6 +541,12 @@ function UsersPage() {
       value: role,
     })),
   ];
+  const authorizationMatrixRows = RESOURCES.map((resource) => ({
+    permissions: Object.fromEntries(
+      ROLES.map((role) => [role, ROLE_PERMISSIONS[role][resource] ?? []])
+    ),
+    resource,
+  }));
   const bannedFilterValue =
     search.banned === undefined ? "" : String(search.banned);
   const isBanAction = banTarget !== null && !banTarget.banned;
@@ -631,6 +643,32 @@ function UsersPage() {
         />
         <DataTablePagination table={table} total={total} />
       </div>
+
+      <AuthorizationMatrix
+        actionLabels={{
+          ban: "Banir",
+          create: "Criar",
+          delete: "Excluir",
+          impersonate: "Personificar",
+          list: "Listar",
+          lock: "Bloquear",
+          read: "Ler",
+          "read-global": "Ler global",
+          revoke: "Revogar",
+          "set-password": "Alterar senha",
+          "set-role": "Alterar papel",
+          update: "Atualizar",
+        }}
+        resourceLabels={{
+          dashboard: "Dashboard",
+          session: "Sessões",
+          task: "Tarefas",
+          user: "Usuários",
+        }}
+        roleLabels={userRoleLabels}
+        roles={ROLES}
+        rows={authorizationMatrixRows}
+      />
 
       <UserFormDialog
         createRoles={createRoles}

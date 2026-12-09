@@ -1,6 +1,6 @@
 # Plano 003 - Governança de Roles, Permissões e Autorização
 
-> **Status:** `Em andamento — Fase 2`
+> **Status:** `Em andamento — Fase 4`
 > **App(s) afetado(s):** `apps/admin`
 > **Pacotes afetados:** `packages/contracts`, `packages/auth`, `packages/api`, `packages/ui`
 > **Pré-requisitos:** plano 000 concluído; plano 001 concluído; plano 002 concluído ou em execução com testes estabilizados
@@ -211,7 +211,7 @@ Os contratos devem manter um ponto de extensão claro em `ActorContext` e nos at
 ## 6. Checklist Final de Aceite
 
 - [ ] `pnpm check` aprovado em todo o workspace.
-- [ ] Testes unitários da matriz RBAC e das políticas ABAC aprovados.
+- [x] Testes unitários da matriz RBAC e das políticas ABAC aprovados.
 - [ ] Testes de integração cobrem `401` e `403`.
 - [ ] Mudança de role usa estado atual do banco e hierarquia correta.
 - [ ] Banimento, desbanimento e exclusão possuem proteção contra autoação.
