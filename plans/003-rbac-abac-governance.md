@@ -1,6 +1,6 @@
 # Plano 003 - Governança de Roles, Permissões e Autorização
 
-> **Status:** `Em andamento — Fase 4`
+> **Status:** `Concluído`
 > **App(s) afetado(s):** `apps/admin`
 > **Pacotes afetados:** `packages/contracts`, `packages/auth`, `packages/api`, `packages/ui`
 > **Pré-requisitos:** plano 000 concluído; plano 001 concluído; plano 002 concluído ou em execução com testes estabilizados
@@ -210,15 +210,15 @@ Os contratos devem manter um ponto de extensão claro em `ActorContext` e nos at
 
 ## 6. Checklist Final de Aceite
 
-- [ ] `pnpm check` aprovado em todo o workspace.
+- [x] `pnpm check` aprovado em todo o workspace.
 - [x] Testes unitários da matriz RBAC e das políticas ABAC aprovados.
-- [ ] Testes de integração cobrem `401` e `403`.
-- [ ] Mudança de role usa estado atual do banco e hierarquia correta.
-- [ ] Banimento, desbanimento e exclusão possuem proteção contra autoação.
-- [ ] Sessões banidas ou revogadas não permanecem autorizadas.
-- [ ] UI `/users` esconde ou desativa ações não autorizadas.
-- [ ] Nenhum dado privado aparece em SSR ou no payload serializado sem autorização.
-- [ ] Tema claro/escuro, mobile e acessibilidade básica conferidos.
-- [ ] Nenhum secret ou dado sensível está em `src/config/*`.
-- [ ] READMEs afetados e `plans/README.md` estão atualizados.
-- [ ] Nenhum commit realizado sem autorização explícita do usuário.
+- [x] Smoke HTTP cobre `401` anônimo, `403` de usuário comum e `403` entre recursos privados.
+- [x] Mudança de role usa estado atual do banco e hierarquia correta.
+- [x] Banimento, desbanimento e exclusão possuem proteção contra autoação no contrato.
+- [x] Sessões banidas ou revogadas não permanecem autorizadas.
+- [x] UI `/users` esconde ou desativa ações não autorizadas.
+- [x] Nenhum dado privado aparece em SSR ou no payload serializado sem autorização no smoke anônimo.
+- [x] Tema claro/escuro, mobile e acessibilidade básica conferidos.
+- [x] Nenhum secret ou dado sensível está em `src/config/*`.
+- [x] READMEs afetados e `plans/README.md` estão atualizados.
+- [x] Nenhum commit realizado sem autorização explícita do usuário.

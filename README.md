@@ -32,6 +32,8 @@ stack2027/
 - **[packages/contracts/README.md](./packages/contracts/README.md)** — contratos puros, RBAC/ABAC e schemas
 - **[packages/db/README.md](./packages/db/README.md)** — PostgreSQL local e acesso tipado via Drizzle
 - **[packages/ui/README.md](./packages/ui/README.md)** — design system `@stack2027/ui`, camadas e importações
+- **[packages/auth/README.md](./packages/auth/README.md)** — Better Auth e adaptadores RBAC/ABAC
+- **[packages/api/README.md](./packages/api/README.md)** — contexto e routers tRPC do AdminSys
 
 ### Evolução Planejada
 
@@ -69,7 +71,7 @@ pnpm db:start
 
 Após o banco ficar saudável, aplique as migrations e crie o primeiro `superadmin`:
 
-> **Atenção:** a migration `20261209041802_eager_landau` remove tabelas legadas singulares sem copiar os registros. Execute os comandos abaixo somente em um banco local vazio; antes de usar um banco existente, prepare uma migração de dados e backup revisados.
+> **Atenção:** antes de aplicar migrations em um banco existente, revise a migration atual em `packages/db/src/migrations/` e prepare uma migração de dados com backup quando houver schemas ou tabelas legadas.
 
 ```bash
 pnpm --filter @stack2027/db db:migrate
