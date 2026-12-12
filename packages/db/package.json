@@ -18,7 +18,8 @@
     "db:push": "drizzle-kit push",
     "db:start": "docker compose up -d",
     "db:stop": "docker compose stop",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "test": "vp test run --passWithNoTests"
   },
   "dependencies": {
     "@stack2027/contracts": "workspace:*",

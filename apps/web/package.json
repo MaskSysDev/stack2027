@@ -6,7 +6,9 @@
     "build": "vp build",
     "check-types": "vp build && tsc --noEmit",
     "dev": "vp dev",
-    "serve": "vp preview"
+    "serve": "vp preview",
+    "test": "vp test run --passWithNoTests --exclude='e2e/**'",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@stack2027/ui": "workspace:*",
@@ -22,6 +24,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@playwright/test": "catalog:",
     "@stack2027/config": "workspace:*",
     "@tanstack/react-query-devtools": "catalog:",
     "@tanstack/react-router-devtools": "catalog:",
