@@ -54,4 +54,5 @@ catalog:
   drizzle-kit: 1.0.0-rc.5
   pg: ^8.23.1
   "@types/pg": ^8.23.1
+  "@playwright/test": 1.61.1
   vitest: 5.1.0

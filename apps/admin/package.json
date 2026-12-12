@@ -9,7 +9,8 @@
     "check-types": "vp build && tsc --noEmit",
     "dev": "vp dev",
     "env:generate": "varlock codegen",
-    "serve": "vp preview"
+    "serve": "vp preview",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@stack2027/api": "workspace:*",
@@ -39,6 +40,7 @@
     "zod": "catalog:"
   },
   "devDependencies": {
+    "@playwright/test": "catalog:",
     "@stack2027/config": "workspace:*",
     "@tanstack/react-query-devtools": "catalog:",
     "@tanstack/react-router-devtools": "catalog:",

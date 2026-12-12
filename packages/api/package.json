@@ -11,7 +11,8 @@
     "./routers/user": "./src/routers/user.ts"
   },
   "scripts": {
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "test": "vp test run"
   },
   "dependencies": {
     "@stack2027/auth": "workspace:*",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@stack2027/config": "workspace:*",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }
