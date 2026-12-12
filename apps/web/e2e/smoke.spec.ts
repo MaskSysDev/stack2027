@@ -33,6 +33,29 @@ test.describe("SiteSys smoke", () => {
     expect(restoredHasDark).toBe(initialHasDark);
   });
 
+  test("mantém navegação básica no mobile", async ({ browser }) => {
+    const context = await browser.newContext({
+      hasTouch: true,
+      isMobile: true,
+      viewport: { width: 390, height: 844 },
+    });
+    const page = await context.newPage();
+
+    await page.goto("/");
+    await expect(
+      page.getByRole("heading", { level: 1, name: HOME_HEADING })
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Alternar tema" }).click();
+
+    await page.getByRole("button", { name: "Abrir menu de navegação" }).click();
+    await page.getByRole("link", { name: "Sobre" }).click();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Sobre" })
+    ).toBeVisible();
+
+    await context.close();
+  });
+
   test("navega pelas páginas públicas principais", async ({ page }) => {
     await page.goto("/about");
     await expect(

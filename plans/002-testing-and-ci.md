@@ -1,6 +1,6 @@
 # Plano 002 — Estratégia de Testes e CI
 
-> **Status:** `Em andamento`  
+> **Status:** `Concluído`  
 > **App(s) afetado(s):** `apps/web`, `apps/admin`  
 > **Pacotes afetados:** raiz, `packages/contracts`, `packages/db`, `packages/auth`, `packages/api`, `packages/ui`  
 > **Pré-requisitos:** plano 000 concluído; plano 001 concluído ou em execução com comandos estáveis  
@@ -188,7 +188,7 @@ Cobertura deve proteger comportamento, não atingir um número cego:
 - [x] Integração usa banco limpo e isolado (fixtures criam/limpam dados próprios).
 - [x] Cenários positivos e negativos de RBAC/ABAC estão cobertos.
 - [x] E2E AdminSys passa em desktop e viewport mobile relevante.
-- [x] Smoke E2E SiteSys passa em tema claro e escuro.
+- [x] Smoke E2E SiteSys passa em tema claro e escuro e inclui navegação mobile.
 - [x] Workflow de CI usa lockfile congelado.
 - [x] Node fixado por `.nvmrc` + `engines` e pnpm pelo `packageManager`.
 - [x] CI provisiona PostgreSQL com healthcheck.
@@ -197,4 +197,4 @@ Cobertura deve proteger comportamento, não atingir um número cego:
 - [x] Documentação contém comandos completos de validação.
 - [x] Nenhum commit realizado sem autorização explícita do usuário.
 
-> Nota: a base de CI/E2E e os gates críticos estão implementados; ainda faltam harness DOM/setup comum e ampliação de cobertura (componentes/DB smoke) conforme as fases 2-3 do plano.
+> Nota: a base de CI/E2E e os gates críticos estão implementados. Harness DOM/setup comum e novas suítes de componentes/DB smoke ficam para quando houver código que justifique esses testes (evitar teste artificial).
