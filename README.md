@@ -51,6 +51,8 @@ Novas tabelas físicas usam nomes em inglês, `snake_case` e no plural; arquivos
 
 ## Primeiros Passos
 
+Use a versão do Node indicada em [`.nvmrc`](./.nvmrc) (`>=26 <27`) e o pnpm fixado em `packageManager`.
+
 Instale as dependências a partir da raiz:
 
 ```bash
@@ -148,7 +150,9 @@ Para evitar conflitos entre ferramentas, o repositório adota papéis bem defini
 - `pnpm run build` — gera o build de produção de todos os apps
 - `pnpm run check` — executa `ultracite check` e `check-types` em todo o workspace
 - `pnpm run check-types` — valida tipos TypeScript em todos os pacotes e apps
-- `pnpm test` — executa os testes definidos nos workspaces
+- `pnpm test` — executa os testes definidos nos workspaces (`vp test`)
+- `pnpm run test:watch` — executa testes em modo watch
+- `pnpm run test:e2e` — executa smoke/E2E do `admin` e do `web` (Playwright + Chromium)
 - `pnpm db:start` — sobe o PostgreSQL local (`packages/db/docker-compose.yml`) em background
 - `pnpm db:stop` — para o PostgreSQL local sem remover os dados
 - `pnpm db:down` — remove o container do PostgreSQL; o volume de dados permanece

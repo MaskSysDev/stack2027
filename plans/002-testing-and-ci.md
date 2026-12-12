@@ -1,6 +1,6 @@
 # Plano 002 — Estratégia de Testes e CI
 
-> **Status:** `Pendente`  
+> **Status:** `Em andamento`  
 > **App(s) afetado(s):** `apps/web`, `apps/admin`  
 > **Pacotes afetados:** raiz, `packages/contracts`, `packages/db`, `packages/auth`, `packages/api`, `packages/ui`  
 > **Pré-requisitos:** plano 000 concluído; plano 001 concluído ou em execução com comandos estáveis  
@@ -183,16 +183,18 @@ Cobertura deve proteger comportamento, não atingir um número cego:
 
 ## 5. Checklist de Validação Final
 
-- [ ] `pnpm check` passa no workspace.
-- [ ] Testes unitários passam sem PostgreSQL.
-- [ ] Integração usa banco limpo e isolado.
-- [ ] Cenários positivos e negativos de RBAC/ABAC estão cobertos.
-- [ ] E2E AdminSys passa em desktop e viewport mobile relevante.
-- [ ] Smoke E2E SiteSys passa em tema claro e escuro.
-- [ ] Workflow de CI usa lockfile congelado.
-- [ ] Node fixado por `.nvmrc` + `engines` e pnpm pelo `packageManager`.
-- [ ] CI provisiona PostgreSQL com healthcheck.
-- [ ] Chromium instalado no CI com `playwright install --with-deps` (sem cache de browsers).
-- [ ] Nenhum secret real aparece em workflows, logs ou fixtures.
-- [ ] Documentação contém comandos completos de validação.
-- [ ] Nenhum commit realizado sem autorização explícita do usuário.
+- [x] `pnpm check` passa no workspace.
+- [x] Testes unitários passam sem PostgreSQL (contracts/RBAC-ABAC; workspaces sem suíte usam `--passWithNoTests`).
+- [x] Integração usa banco limpo e isolado (fixtures criam/limpam dados próprios).
+- [x] Cenários positivos e negativos de RBAC/ABAC estão cobertos.
+- [x] E2E AdminSys passa em desktop e viewport mobile relevante.
+- [x] Smoke E2E SiteSys passa em tema claro e escuro.
+- [x] Workflow de CI usa lockfile congelado.
+- [x] Node fixado por `.nvmrc` + `engines` e pnpm pelo `packageManager`.
+- [x] CI provisiona PostgreSQL com healthcheck.
+- [x] Chromium instalado no CI com `playwright install --with-deps` (sem cache de browsers).
+- [x] Nenhum secret real aparece em workflows, logs ou fixtures.
+- [x] Documentação contém comandos completos de validação.
+- [x] Nenhum commit realizado sem autorização explícita do usuário.
+
+> Nota: a base de CI/E2E e os gates críticos estão implementados; ainda faltam harness DOM/setup comum e ampliação de cobertura (componentes/DB smoke) conforme as fases 2-3 do plano.

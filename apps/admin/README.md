@@ -102,6 +102,13 @@ Valide o contrato a partir da raiz:
 pnpm exec varlock load -p apps/admin
 ```
 
+## Testes
+
+- `pnpm --filter admin test` — testes unitários do app (quando existirem; exclui `e2e/`).
+- `pnpm --filter admin test:e2e` — Playwright/Chromium. O config faz `build` + `preview` em `3002` e espera `http://localhost:3002`.
+- Pré-requisitos do E2E: banco local saudável, migrations aplicadas (`pnpm --filter @stack2027/db db:migrate`) e browser Playwright instalado (`pnpm --filter admin exec playwright install chromium`; em Linux, use `--with-deps` quando faltarem libs do sistema).
+- Os testes E2E criam/limpam dados de fixture no banco e usam apenas valores locais de teste.
+
 ## Banco de Dados Local
 
 O PostgreSQL de desenvolvimento é definido em [`packages/db/docker-compose.yml`](../../packages/db/docker-compose.yml): imagem `postgres:18`, container `stack2027-postgres`, database `stack2027`, usuário `postgres`, porta `5432`, volume `stack2027_postgres_data` e healthcheck via `pg_isready`. O `DATABASE_URL` correspondente é o default do `.env.schema`.
@@ -137,6 +144,8 @@ Se a conta já existir como `superadmin`, o comando não altera o banco. Se o e-
 - `pnpm run build` — gera o build de cliente e servidor (`vp build`)
 - `pnpm run serve` — pré-visualiza o build de produção (`vp preview`)
 - `pnpm run check-types` — executa build de rotas/tipos e `tsc --noEmit`
+- `pnpm run test` — executa testes unitários do workspace (quando existirem; exclui `e2e/`)
+- `pnpm run test:e2e` — executa E2E com Playwright/Chromium (`build` + `preview` em `3002`)
 
 ---
 

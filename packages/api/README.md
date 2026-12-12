@@ -21,8 +21,11 @@ Importe pelos subpaths granulares; não use barrel files.
 - Routers administrativos recarregam o alvo antes de avaliar hierarquia ou ABAC.
 - A API retorna `401 UNAUTHORIZED` sem sessão e `403 FORBIDDEN` sem papel ou atributo suficiente.
 
-Comando:
+Comandos:
 
 ```bash
 pnpm --filter @stack2027/api check-types
+pnpm --filter @stack2027/api test
 ```
+
+`test` executa integração com PostgreSQL real (`DATABASE_URL`; por padrão usa o banco local do `plans/000`). Os testes criam/limpam seus próprios dados.

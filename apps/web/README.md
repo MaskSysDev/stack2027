@@ -91,6 +91,8 @@ A aplicação sobe por padrão em `http://localhost:3001`.
 - `pnpm run build` — gera o build de cliente e servidor (`vp build`)
 - `pnpm run serve` — pré-visualiza o build de produção (`vp preview`)
 - `pnpm run check-types` — executa build de rotas/tipos e `tsc --noEmit`
+- `pnpm run test` — executa testes unitários do workspace (quando existirem; exclui `e2e/`)
+- `pnpm run test:e2e` — executa smoke E2E com Playwright/Chromium (`build` + `preview` em `3001`)
 
 ---
 
