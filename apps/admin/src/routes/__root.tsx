@@ -16,6 +16,7 @@ import {
 } from "@tanstack/react-router";
 import type { TRPCOptionsProxy } from "@trpc/tanstack-react-query";
 import { House, LayoutDashboard } from "lucide-react";
+import { Toaster } from "sonner";
 import { siteConfig } from "@/config/site";
 import appCss from "@/styles/globals.css?url";
 
@@ -68,6 +69,7 @@ function RootComponent() {
     <RootDocument language={siteConfig.locale}>
       <ThemeProvider>
         <Outlet />
+        <Toaster richColors />
       </ThemeProvider>
     </RootDocument>
   );
